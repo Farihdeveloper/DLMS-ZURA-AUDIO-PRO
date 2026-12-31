@@ -1,4 +1,4 @@
-ZURA AUDIO PRO V1.7.1 — PWA OFFLINE
+ZURA AUDIO PRO V1.8.0 — PWA OFFLINE
 31 Desember 2026
 DSP core ZURA DLMS V9.8.0 · 2 input × 2 output
 
@@ -22,7 +22,21 @@ Ekstrak lalu jalankan dari folder ekstrak:
     python -m http.server 8080
 Buka http://localhost:8080/ pada Chrome/Edge. HTTPS diperlukan untuk
 akses dari smartphone melalui jaringan; http://alamat-IP-LAN biasa
-bukan secure context PWA. Hosting belum dibuat/dipublikasikan.
+bukan secure context PWA. Paket versi ini belum dipublikasikan; gunakan origin GitHub Pages yang sudah ada.
+
+MEASUREMENT TERARAH
+- Default RTA Mikrofon; pilih mic dan START UKUR.
+- Speaker Alignment / Auto EQ memakai PRE Internal DSP + Mic.
+  Mute output lain, gunakan pink noise dengan level rendah dan ikuti
+  panduan masing-masing mode. Simpan trace dari pengukuran aktual.
+- SPL Meter memerlukan referensi SPL fisik untuk satuan SPL.
+- Lanjutan membuka mode dual channel dan semua kontrol analisis.
+- Pengukuran snapshot 6 detik dan alat lama tetap tersedia melalui
+  panel lipat. Switching mode tidak mengubah DSP/routing/gain/mute,
+  dan diblokir selama pengukuran aktif. Preview tidak auto-apply.
+- Apply tetap mengikuti seluruh pengaman asli V9.8.0. Khusus alignment,
+  trace historis atau konfigurasi yang berbeda hanya dapat digunakan
+  untuk preview jika pengaman asli tidak mengizinkan apply.
 
 CATATAN AUDIO
 - App shell, ikon, DSP dan UI tersedia setelah cache awal selesai.

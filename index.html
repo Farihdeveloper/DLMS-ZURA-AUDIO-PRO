@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ZURA AUDIO PRO · DLMS 2×2 · V1.7.1</title>
+<title>ZURA AUDIO PRO · DLMS 2×2 · V1.8.0</title>
 <meta name="theme-color" content="#202224">
 <meta name="claude:search" content="Simulator DLMS 2x2 di browser. Fader gain dan LED meter dBFS input serta output, PEQ 15 band yang bisa digeser di spektrum, EQ 31 band, compressor, routing input, crossover, delay, limiter, FIR EQ, phase analyzer, measurement, Auto EQ, dan preset.">
 <style>
@@ -1119,6 +1119,74 @@ body[data-pro-page] #pre button{white-space:nowrap}
  body[data-pro-page="tools"] #ed .v71-controls,body[data-pro-page="tools"] #ed .v75-grid{grid-template-columns:minmax(0,1fr)!important}
 }
 
+</style><style id="proMeasureTheme">
+/* Guided measurement, consistent with existing ZURA charcoal/grey + orange UI. */
+body[data-pro-page="tools"] #ed #proMeasurement{width:100%;min-width:0;display:grid;gap:12px;color:#fff}
+#proMeasurement *{box-sizing:border-box;min-width:0}
+#proMeasurement [hidden]{display:none!important}
+#proMeasurement .pro-m-modes{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#proMeasurement .pro-m-mode{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;white-space:normal;text-align:left;min-height:78px;padding:12px;background:#41474e!important;color:#fff!important;border:1px solid #78828b!important;border-radius:7px;font-weight:600}
+#proMeasurement .pro-m-mode strong{font-size:14px;line-height:1.25}
+#proMeasurement .pro-m-mode small{font-size:11px;line-height:1.35;font-weight:500;color:#e3e6e9}
+#proMeasurement .pro-m-mode.on{background:#ff981f!important;color:#141414!important;border-color:#ffbc68!important;box-shadow:inset 0 0 0 1px #ffba5f}
+#proMeasurement .pro-m-mode.on small{color:#252525!important}
+#proMeasurement .pro-m-guide{padding:13px 16px;background:#51565e;border:1px solid #858b92;border-radius:8px}
+#proMeasurement .pro-m-guide h3{margin:0 0 8px;color:#fff!important;font-size:15px}
+#proMeasurement .pro-m-guide ol{margin:0;padding-left:21px;display:grid;gap:5px;font-size:13px;line-height:1.48}
+#proMeasurement .pro-m-guide p{margin:8px 0 0;line-height:1.5}
+#proMeasurement .pro-m-alert:empty{display:none}
+#proMeasurement .pro-m-alert:not(:empty){background:#6b3030;border:1px solid #f08a80;border-radius:6px;padding:10px;color:#fff}
+#proMeasurement .v71-live{min-width:0;width:100%;padding:14px!important;gap:12px}
+#proMeasurement .v71-controls{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(145px,1fr))!important;gap:9px;align-items:end}
+#proMeasurement .v71-controls select,#proMeasurement .v71-controls button{width:100%;min-height:37px}
+#proMeasurement .v71-controls label{display:grid;gap:4px}
+#proMeasurement .v71-actions{display:grid!important;grid-template-columns:1fr 1fr minmax(100px,.65fr);gap:8px}
+#proMeasurement .v71-actions button{min-height:42px;font-weight:800;white-space:normal}
+#proMeasurement .v71-actions #v71Start:not(:disabled){background:#0d873e!important;color:white!important;border-color:#53ca80!important}
+#proMeasurement .v71-actions #v71Stop:not(:disabled){background:#b72230!important;color:white!important;border-color:#ed6070!important}
+#proMeasurement .v71-readouts{grid-template-columns:repeat(4,minmax(0,1fr));gap:7px}
+#proMeasurement.pro-m-rta .v71-readouts,#proMeasurement.pro-m-spl .v71-readouts{grid-template-columns:repeat(2,minmax(0,1fr))}
+#proMeasurement .v71-plot-tabs{display:flex;flex-wrap:wrap;gap:6px}
+#proMeasurement .v71-plot-tabs button{flex:1 1 125px;min-height:36px;white-space:normal}
+#proMeasurement .v71-canvas{width:100%!important;height:clamp(240px,32vw,390px)!important;max-width:100%;display:block}
+#proMeasurement .pro-m-fold{background:#454a52;border:1px solid #848b94;border-radius:7px;padding:0 12px;min-width:0}
+#proMeasurement .pro-m-fold>summary{cursor:pointer;min-height:42px;line-height:1.4;padding:12px 0;font-weight:750;color:#fff!important}
+#proMeasurement .pro-m-fold[open]{padding-bottom:12px}
+#proMeasurement .pro-m-fold[open]>summary{margin-bottom:10px;border-bottom:1px solid #7d858e}
+#proMeasurement .v71-sub,#proMeasurement .v8-measure-check,#proMeasurement .v8-section{max-width:100%;min-width:0}
+#proMeasurement .v71-sub>.row,#proMeasurement .v8-section .row{display:flex!important;flex-wrap:wrap;gap:7px}
+#proMeasurement .v71-sub .row>*{max-width:100%}
+#proMeasurement .v71-sub .row select,#proMeasurement .v71-sub .row input,#proMeasurement input[type=file]{max-width:100%}
+#proMeasurement .v75-grid{grid-template-columns:repeat(auto-fit,minmax(140px,1fr))!important}
+#proMeasurement .v71-sub>strong{display:block;margin-bottom:8px;font-size:14px}
+#proMeasurement .v71-status{overflow-wrap:anywhere}
+@media(max-width:1040px){
+ #proMeasurement .pro-m-modes{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #proMeasurement .pro-m-mode{min-height:72px}
+}
+@media(max-width:640px){
+ #proMeasurement .pro-m-modes{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
+ #proMeasurement .pro-m-mode:last-child{grid-column:1/-1;min-height:52px}
+ #proMeasurement .pro-m-mode{padding:9px;min-height:68px}
+ #proMeasurement .pro-m-mode strong{font-size:13px}
+ #proMeasurement .pro-m-mode small{font-size:10px}
+ #proMeasurement .v71-live{padding:10px!important}
+ #proMeasurement .pro-m-guide{padding:10px 12px}
+ #proMeasurement .pro-m-guide ol{font-size:12px}
+ #proMeasurement .v71-controls{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #proMeasurement .v71-actions{grid-template-columns:1fr 1fr}
+ #proMeasurement .v71-actions #v71Reset{grid-column:1/-1;min-height:32px}
+ #proMeasurement .v71-readouts{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #proMeasurement .v71-plot-tabs button{flex:1 1 110px}
+ #proMeasurement .v71-canvas{height:255px!important}
+ #proMeasurement .v75-grid{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #proMeasurement .v71-sub .row label{flex:1 1 125px}
+ #proMeasurement .v71-sub .row button{white-space:normal}
+}
+@media(max-width:365px){
+ #proMeasurement .v71-controls,#proMeasurement .v75-grid{grid-template-columns:1fr!important}
+}
+
 </style><link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
@@ -1135,7 +1203,7 @@ body[data-pro-page] #pre button{white-space:nowrap}
 </div>
 <button id="proMenuScrim" type="button" aria-label="Tutup menu navigasi" hidden></button>
 <nav id="proRail" aria-label="ZURA PRO navigation">
-<div class="proBrand"><span>ZURA AUDIO <em>PRO</em><small>V1.7.1 · DLMS 2×2</small></span><button id="proMenuClose" type="button" aria-label="Tutup menu">×</button></div>
+<div class="proBrand"><span>ZURA AUDIO <em>PRO</em><small>V1.8.0 · DLMS 2×2</small></span><button id="proMenuClose" type="button" aria-label="Tutup menu">×</button></div>
 <button class="proNav" data-page="home">Overview</button>
 <button class="proNav" data-page="source">Audio source</button>
 <div class="pro-nav-label">INPUT</div>
@@ -1161,7 +1229,7 @@ body[data-pro-page] #pre button{white-space:nowrap}
  <span id="pm" class="mut"></span><div class="header-status"><span id="headerEngine" class="engine-state">STOPPED</span><span id="headerRate" class="mut">DSP belum aktif</span><button id="quickReset" hidden>RESET ENGINE</button></div>
  <button class="v4-danger" id="v4Panic" title="Mute kedua output dan hentikan audio segera" aria-label="Emergency stop: mute kedua output dan hentikan audio">EMERGENCY STOP</button>
 <button id="proStart" type="button">▶ MULAI SUARA</button></header>
-<div id="proTitle"><div><h1 id="proViewTitle">Signal overview</h1><p id="proViewSub">Input, matrix routing dan output dalam satu halaman.</p></div><div id="proQuickChannelWrap"><label for="proQuickChannel">Channel</label><select id="proQuickChannel" aria-label="Pilih channel"><option value="2">IN 1</option><option value="3">IN 2</option><option value="0">OUT 1</option><option value="1">OUT 2</option></select></div><div class="proEngine"><strong>PRO · 1.7.1</strong>DSP core V9.8.0 · 2×2</div></div>
+<div id="proTitle"><div><h1 id="proViewTitle">Signal overview</h1><p id="proViewSub">Input, matrix routing dan output dalam satu halaman.</p></div><div id="proQuickChannelWrap"><label for="proQuickChannel">Channel</label><select id="proQuickChannel" aria-label="Pilih channel"><option value="2">IN 1</option><option value="3">IN 2</option><option value="0">OUT 1</option><option value="1">OUT 2</option></select></div><div class="proEngine"><strong>PRO · 1.8.0</strong>DSP core V9.8.0 · 2×2</div></div>
 <div id="v8Platform" aria-label="Professional audio platform"></div>
 <section id="sourceWorkspace" class="v41-source" aria-label="Sumber audio dan preview tab">
 <div id="sourceControls" data-v701-line="off">
@@ -5157,7 +5225,7 @@ registerProcessor('zura-live-measure',class extends AudioWorkletProcessor{
 });`;
 const v71Modules=new WeakMap(),v71TraceColors=['#c084fc','#fb923c','#a3e635','#f472b6'];
 let v71Session=null,v71Status='Siap · pilih jalur measurement',v71Result=null,v71Candidate=null,v71DelayStatus='Delay referensi tidak mengubah speaker delay.',v71DeviceList=[],v71Memory=[],v71MemSerial=0,v71DrawKey='',v71PaintNode=null,v71Spectro=[],v71SpecConfig='',v71LastSpecResult=null,v71Offset=null,v71Epoch=0;
-const v71Cfg={mode:'internal',device:'',tap:'pre',channel:0,refLane:0,micLane:1,n:16384,div:3,avg:1,mask:.7,lag:0,tab:'rta',phase:'wrapped',peakHold:true,targetOn:false,target:0,slope:0,known:94,name:'',compare:'',auto:false};
+const v71Cfg={mode:'mic',device:'',tap:'pre',channel:0,refLane:0,micLane:1,n:16384,div:3,avg:1,mask:.7,lag:0,tab:'rta',phase:'wrapped',peakHold:true,targetOn:false,target:0,slope:0,known:94,name:'',compare:'',auto:false};
 function v71Text(id,value){const e=$(id);if(e)v5Text(e,String(value));}
 function v71DelayMessage(t){v71DelayStatus=t;v71Text('v71DelayRead',t);}
 function v71SetStatus(t){v71Status=t;v71Text('v71Status',t);}
@@ -5416,15 +5484,15 @@ function v75Panel(){
  const imp=el('input',{type:'file',accept:'.json,application/json',onchange:async e=>{await v75Import(e.target.files?.[0]);e.target.value='';}});
  const cal=el('input',{type:'file',accept:'.txt,.csv',onchange:async e=>{try{const f=e.target.files?.[0];if(!f)return;if(v71Session||mSession||f.size>300000)throw Error('STOP measurement; file maks 300 KB.');mCal=mCalibration(await f.text());mCalName=f.name;v71Result=null;v71Offset=null;v75Plan=null;v75SetMessage('Mic magnitude correction dimuat; START ulang.');mRefresh();}catch(x){v75SetMessage(x.message);}e.target.value='';}});
  return el('div',{className:'v71-sub v75-panel'},
-  el('strong',{textContent:'INTELLIGENT ACOUSTIC TUNING · V9.5'}),
-  el('div',{className:'row'},field('Posisi ukur',el('input',{value:v75Position,maxLength:64,oninput:e=>v75Position=e.target.value})),field('Import trace JSON',imp)),
-  el('div',{className:'v75-grid'},field('Trace A · PEQ / OUT 1',a),field('Trace B · OUT 2',bb),el('label',{className:'v71-check'},el('input',{type:'checkbox',checked:v75Form.multi,onchange:e=>{v75Form.multi=e.target.checked;v75Plan=null;v75Refresh(true);}}),'Median multi-position (semua kompatibel)')),
-  el('div',{className:'v75-grid'},n('lo','PEQ min Hz',20,18000,1),n('hi','PEQ max Hz',40,20000,1),n('cut','Max cut dB',.5,6,.5),n('slope','Target slope dB/oct',-12,12,.1)),
-  el('div',{className:'row'},b('v75Peq','PREVIEW AUTO PEQ',()=>v75Preview('peq')),n('xlo','Overlap min Hz',20,18000,1),n('xhi','Overlap max Hz',40,20000,1),b('v75Align','PREVIEW ALIGNMENT',()=>v75Preview('align'))),
+  el('strong',{textContent:proMActive('align')?'Preview alignment':proMActive('eq')?'Preview Auto PEQ':'Intelligent acoustic tuning'}),
+  el('div',{className:'row',hidden:!proMActive('advanced')},field('Import trace JSON',imp)),
+  el('div',{className:'v75-grid'},field('Trace A · '+(proMActive('eq')?'Output yang diukur':'OUT 1'),a),proMOnly(field('Trace B · OUT 2',bb),'align','advanced'),el('label',{className:'v71-check',hidden:!proMActive('eq','advanced')},el('input',{type:'checkbox',checked:v75Form.multi,onchange:e=>{v75Form.multi=e.target.checked;v75Plan=null;v75Refresh(true);}}),'Median multi-position (semua kompatibel)')),
+  el('div',{className:'v75-grid',hidden:!proMActive('eq','advanced')},n('lo','PEQ min Hz',20,18000,1),n('hi','PEQ max Hz',40,20000,1),n('cut','Max cut dB',.5,6,.5),n('slope','Target slope dB/oct',-12,12,.1)),
+  el('div',{className:'row'},proMOnly(b('v75Peq','PREVIEW AUTO PEQ',()=>v75Preview('peq')),'eq','advanced'),proMOnly(n('xlo','Overlap min Hz',20,18000,1),'align','advanced'),proMOnly(n('xhi','Overlap max Hz',40,20000,1),'align','advanced'),proMOnly(b('v75Align','PREVIEW ALIGNMENT',()=>v75Preview('align')),'align','advanced')),
   el('div',{id:'v75Status',className:'v71-status',role:'status',textContent:v75Message}),el('div',{id:'v75Report',className:'v75-report',textContent:'Belum ada preview.'}),el('canvas',{id:'v75Curve',className:'v75-curve',width:760,height:200,hidden:true,ariaLabel:'Measured, predicted and target PEQ response'}),
   el('div',{className:'row'},b('v75Apply','APPLY · STOP',v75Apply,'on'),b('v75Undo','UNDO TUNING',v75UndoApply)),
-  el('details',{},el('summary',{textContent:'Mic / differential interface calibration'}),el('div',{className:'row'},field('Mic deviasi Hz / dB',cal),b('v75MicReset','RESET MIC CAL',()=>{if(!v71Session&&!mSession){mCal=[];mCalName='';v71Result=null;v71Offset=null;v75Plan=null;mRefresh();v75SetMessage('Mic calibration OFF.');}}),b('v75LoopSave','SAVE LOOPBACK CORRECTION',()=>{if(confirm('Konfirmasi kedua lane menerima sinyal LINE LEVEL identik, gain tetap, tanpa mikrofon dan tanpa output amplifier speaker. Simpan deviasi relatif?'))v75LoopCapture();}),b('v75LoopToggle','INTERFACE CAL OFF',v75LoopToggle)),el('div',{className:'mut',textContent:'Dual input saja: split sinyal line-level identik ke dua lane, koreksi magnitude relatif; tidak mengukur fase atau latency interface. Tidak dipakai pada mic/internal. Koreksi harus diaktifkan ulang dan device/lane/Fs cocok.'})),
-  el('div',{className:'mut',textContent:'PEQ cut-only pada band kosong, maks 5 filter. Apply hanya STOP, OUT link OFF, trace PRE generator pink/white sesi & konfigurasi sama, input processing OFF terkonfirmasi. Trace historis untuk analisis/preview saja. Alignment menambah delay pada OUT lebih awal; tidak auto invert. Verifikasi fisik setelah tuning.'}));
+  el('details',{hidden:!proMActive('advanced')},el('summary',{textContent:'Mic / differential interface calibration'}),el('div',{className:'row'},field('Mic deviasi Hz / dB',cal),b('v75MicReset','RESET MIC CAL',()=>{if(!v71Session&&!mSession){mCal=[];mCalName='';v71Result=null;v71Offset=null;v75Plan=null;mRefresh();v75SetMessage('Mic calibration OFF.');}}),b('v75LoopSave','SAVE LOOPBACK CORRECTION',()=>{if(confirm('Konfirmasi kedua lane menerima sinyal LINE LEVEL identik, gain tetap, tanpa mikrofon dan tanpa output amplifier speaker. Simpan deviasi relatif?'))v75LoopCapture();}),b('v75LoopToggle','INTERFACE CAL OFF',v75LoopToggle)),el('div',{className:'mut',textContent:'Dual input saja: split sinyal line-level identik ke dua lane, koreksi magnitude relatif; tidak mengukur fase atau latency interface. Tidak dipakai pada mic/internal. Koreksi harus diaktifkan ulang dan device/lane/Fs cocok.'})),
+  el('div',{className:'mut',textContent:proMActive('align')?'Preview dengan dua trace PRE koheren. Apply hanya jika pengaman asli mengizinkan; trace historis hanya preview. Delay/polaritas tidak berubah otomatis.':proMActive('eq')?'Cut-only, maks 5 PEQ pada band kosong. Apply perlu STOP, link OUT OFF, trace PRE generator pink/white sesi dan konfigurasi sama, input processing OFF terkonfirmasi.':'PEQ cut-only pada band kosong, maks 5 filter. Apply hanya STOP, OUT link OFF, trace PRE generator pink/white sesi & konfigurasi sama, input processing OFF terkonfirmasi. Trace historis hanya preview. Alignment tidak auto invert.'}));
 }
 
 /* V8 PROFESSIONAL AUDIO PLATFORM — integrated workspaces, project and checks */
@@ -5611,6 +5679,56 @@ function v900ResetCadence(){v8Frames=[];v8FrameLast=null;v8FrameStart=null;v8Fra
 if(document.addEventListener)document.addEventListener('visibilitychange',v900ResetCadence);
 function v8FrameSample(now){if(document.hidden||!Number.isFinite(now)){v900ResetCadence();return;}if(v8FrameLast!==null&&now>v8FrameLast)v8Frames.push(now-v8FrameLast);if(v8FrameStart===null)v8FrameStart=now;v8FrameLast=now;if(now-v8FrameStart>=1000||v8Frames.length>=1000){v8FrameRead=v8FrameStats(v8Frames);v8Frames=[];v8FrameStart=now;}}
 
+// Guided Measurement: UI only, shares the original capture/analysis/planner state.
+const PRO_MEASURE={
+ rta:{title:'RTA Mikrofon',sub:'Respons frekuensi speaker & ruangan',mode:'mic',plot:'rta',plots:['rta','spectro'],steps:['Pilih mikrofon pengukuran.','Putar sinyal uji atau audio pada level rendah.','START UKUR, lihat frekuensi dominan.']},
+ align:{title:'Speaker Alignment',sub:'Bandingkan OUT 1 & OUT 2',mode:'internal',plot:'tf',plots:['tf','phase','ir'],steps:['Pilih OUT yang diukur; mute OUT lainnya secara manual. Gunakan pink noise, compressor/gate/Dynamic EQ OFF.','START UKUR, FIND DELAY, gunakan delay referensi jika valid, lalu simpan trace dengan nama OUT 1 / OUT 2.','STOP UKUR; ulangi untuk OUT lainnya pada posisi mic, gain dan sumber yang sama. Pilih kedua trace di panel alignment untuk preview.']},
+ eq:{title:'Auto EQ',sub:'Preview koreksi PEQ cut-only',mode:'internal',plot:'tf',plots:['tf','phase','rta'],steps:['Pilih OUT, mute OUT lainnya. Gunakan pink noise internal; compressor/gate/Dynamic EQ OFF.','START UKUR. Tunggu data koheren, lalu SIMPAN TRACE.','Pilih trace dan rentang koreksi. PREVIEW, STOP UKUR & STOP SUARA sebelum APPLY jika diizinkan.']},
+ spl:{title:'SPL Meter',sub:'Level akustik dengan referensi fisik',mode:'mic',plot:'spl',plots:['spl'],steps:['Pilih mic, START UKUR.','Untuk dB SPL, masukkan referensi fisik yang diketahui dan kalibrasikan.','Jaga gain mic tetap; tanpa kalibrasi hanya level digital yang valid.']},
+ advanced:{title:'Lanjutan',sub:'Transfer function, dual channel & alat lengkap',mode:null,plot:null,plots:['rta','tf','phase','ir','spectro','spl'],steps:['Pilih mode referensi dan input sesuai perangkat.','Gunakan alat analisis dan trace sesuai kebutuhan.']}
+};
+let proMeasurePurpose='rta',proMeasureMsg='',proMeasureOpened={};
+const proMActive=(...keys)=>keys.includes(proMeasurePurpose);
+function proMOnly(node,...keys){node.hidden=!proMActive(...keys);return node;}
+function proMDetail(key,label,...children){
+ const d=el('details',{className:'pro-m-fold',open:!!proMeasureOpened[key]},el('summary',{textContent:label}),...children);
+ d.ontoggle=()=>{proMeasureOpened[key]=d.open;};return d;
+}
+function proMeasureChoose(key){
+ if(!Object.hasOwn(PRO_MEASURE,key)||key===proMeasurePurpose)return;
+ if(v71Session||mSession){
+  proMeasureMsg='Hentikan pengukuran aktif dahulu (STOP UKUR / BATAL UKUR). Audio utama tidak dihentikan.';
+  v71Text('proMeasureMsg',proMeasureMsg);return;
+ }
+ const next=PRO_MEASURE[key];proMeasurePurpose=key;proMeasureMsg='';
+ if(next.mode){
+  v71Cfg.mode=next.mode;v71Cfg.tap='pre';v71Cfg.tab=next.plot;
+  v71Cfg.lag=0;v71Cfg.auto=false;v71Cfg.compare='';if(key!=='eq')v71Cfg.targetOn=false;
+  v71Result=null;v71Candidate=null;v71Offset=null;v71Spectro=[];v71LastSpecResult=null;v71DrawKey='';
+  v71DelayStatus='Delay referensi tidak mengubah speaker delay.';
+  v71Status='Siap · pilih perangkat pengukuran';
+ }
+ // Never carry a preview of a different task into a guided Apply action.
+ v75PreviewSerial++;if(v75Job){v75Job.cancel();v75Job=null;}v75Plan=null;v75Message='Pilih trace dan buat preview. Tidak ada perubahan DSP otomatis.';
+ render();
+}
+function proMeasurementView(){
+ const meta=PRO_MEASURE[proMeasurePurpose],items=mView(),live=items.shift();
+ const selector=el('div',{className:'pro-m-modes',id:'proMeasureModes',role:'group',ariaLabel:'Jenis pengukuran'},
+  ...Object.entries(PRO_MEASURE).map(([key,opt])=>{
+   const b=el('button',{id:'proMeasure_'+key,type:'button',className:'pro-m-mode'+(key===proMeasurePurpose?' on':''),onclick:()=>proMeasureChoose(key)},
+   el('strong',{textContent:opt.title}),el('small',{textContent:opt.sub}));
+   b.setAttribute('aria-pressed',String(key===proMeasurePurpose));return b;
+  }));
+ const guide=el('section',{className:'pro-m-guide'},el('h3',{textContent:'Cara menggunakan · '+meta.title}),
+  el('ol',{},...meta.steps.map(t=>el('li',{textContent:t}))),
+  el('p',{className:'mut',textContent:proMActive('align','eq')?'Mode PRE membandingkan sebelum DSP OUT dengan mikrofon. Mute, routing dan gain tetap Anda kontrol. Preview bukan jaminan hasil; ukur ulang.':proMActive('spl')?'Tanpa referensi SPL fisik, jangan anggap dBFS sebagai dB SPL.':'Mikrofon pengukuran tidak diteruskan ke speaker.'}));
+ const snapshot=proMDetail('snapshot','Pengukuran snapshot 6 detik & alat lama',...items);
+ if(mSession)snapshot.open=true;
+ return [el('section',{id:'proMeasurement',className:'pro-m-workspace pro-m-'+proMeasurePurpose},
+  selector,el('div',{id:'proMeasureMsg',role:'status',className:'pro-m-alert',textContent:proMeasureMsg}),guide,live,snapshot)];
+}
+
 function v71View(){
  const sel=(id,key,items,cb=()=>{})=>{const e=el('select',{id,ariaLabel:id},...items.map(([value,label])=>el('option',{value:String(value),textContent:label})));e.value=String(v71Cfg[key]);e.onchange=()=>{v71Cfg[key]=typeof v71Cfg[key]==='number'?+e.value:e.value;cb();};return e;};
  const num=(id,key,min,max,step,cb=()=>{})=>{const e=el('input',{id,type:'number',min,max,step,value:v71Cfg[key],ariaLabel:id});e.onchange=()=>{const x=+e.value;if(e.value!==''&&Number.isFinite(x)&&x>=min&&x<=max){v71Cfg[key]=x;cb(x);}e.value=String(v71Cfg[key]);};return e;};
@@ -5620,36 +5738,37 @@ function v71View(){
  const tabs=[['rta','RTA'],['tf','MAGNITUDE / COHERENCE'],['phase','PHASE / GD'],['ir','LIVE IR'],['spectro','SPECTROGRAM'],['spl','SPL']];
  const choose=key=>{v71Cfg.tab=key;v71DrawKey='';for(const [k] of tabs){const e=$('v71Tab'+k);if(e){e.classList.toggle('on',k===key);e.setAttribute('aria-pressed',String(k===key));}}};
  const p=el('section',{id:'v71Live',className:'v71-live'},
-  el('div',{className:'v71-heading'},el('h3',{textContent:'LIVE ACOUSTIC MEASUREMENT'}),el('span',{className:'mut',textContent:'Isolated capture · Worker analysis'})),
+  el('div',{className:'v71-heading'},el('h3',{textContent:PRO_MEASURE[proMeasurePurpose].title}),el('span',{className:'mut',textContent:proMActive('align','eq')?'Internal DSP + Mic · PRE':proMActive('advanced')?'Live capture · modul V9.8.0':'Mic pengukuran · live'})),
   el('div',{className:'v71-controls'},
-   f('', 'Mode referensi',sel('v71Mode','mode',[['internal','Internal DSP + Mic'],['mic','Mic RTA / SPL saja'],['dual','Dual channel interface (L/R)']],()=>{v71Result=null;v71Offset=null;v71Candidate=null;v71DrawKey='';v71RefreshControls();})),
-   f('','Input measurement',sel('v71Device','device',[['','Default input sistem'],...v71DeviceList.map(d=>[d.id,d.label])],()=>{v71Offset=null;v71Result=null;v71DrawKey='';})),
+   proMOnly(f('', 'Mode referensi',sel('v71Mode','mode',[['internal','Internal DSP + Mic'],['mic','Mic RTA / SPL saja'],['dual','Dual channel interface (L/R)']],()=>{v71Result=null;v71Offset=null;v71Candidate=null;v71DrawKey='';v71RefreshControls();})),'advanced'),
+   f('','Mikrofon / input ukur',sel('v71Device','device',[['','Default input sistem'],...v71DeviceList.map(d=>[d.id,d.label])],()=>{v71Offset=null;v71Result=null;v71DrawKey='';})),
    b('v71RefreshInput','REFRESH INPUT',v71Devices),
    f('v71OutField','OUT ukur',sel('v71Output','channel',[[0,'OUT 1 · '+NM[0]],[1,'OUT 2 · '+NM[1]]])),
-   f('v71TapField','Titik referensi',sel('v71Tap','tap',[['pre','Sebelum DSP OUT (termasuk DSP)'],['post','Sesudah DSP OUT (akustik)']])),
+   el('div',{hidden:!proMActive('advanced')},f('v71TapField','Titik referensi',sel('v71Tap','tap',[['pre','Sebelum DSP OUT (termasuk DSP)'],['post','Sesudah DSP OUT (akustik)']]))),
    f('v71RefField','Channel referensi',sel('v71RefLane','refLane',[[0,'L / 1'],[1,'R / 2']])),
    f('v71MicField','Channel mic',sel('v71MicLane','micLane',[[0,'L / 1'],[1,'R / 2']])),
-   f('','FFT',sel('v71FFT','n',[[8192,'8192'],[16384,'16384'],[32768,'32768']])),
-   f('','Resolusi RTA / TF',sel('v71Div','div',[[3,'1/3 octave'],[6,'1/6 octave'],[12,'1/12 octave'],[24,'1/24 octave']],v71Options)),
-   f('','Averaging',sel('v71Avg','avg',[[.25,'0.25 s'],[1,'1 s'],[3,'3 s'],[10,'10 s']],v71Options)),
-   f('','Coherence mask',sel('v71Mask','mask',[[.3,'30%'],[.5,'50%'],[.7,'70%'],[.85,'85%'],[.95,'95%']],v71Options)),check('v71Peak','peakHold','RTA peak hold',()=>v71DrawKey='')),
-  el('div',{className:'row v71-actions'},b('v71Start','▶ START MEASUREMENT',v71Start,'on'),b('v71Stop','■ STOP MEASUREMENT',()=>v71Stop('Measurement STOP')),b('v71Reset','RESET AVERAGE',()=>v71Reset())),
+   f('','Resolusi tampilan',sel('v71Div','div',[[3,'1/3 octave'],[6,'1/6 octave'],[12,'1/12 octave'],[24,'1/24 octave']],v71Options)),
+   f('','Perataan grafik',sel('v71Avg','avg',[[.25,'0.25 s'],[1,'1 s'],[3,'3 s'],[10,'10 s']],v71Options))),
+  proMDetail('analysis','Pengaturan analisis lanjutan (FFT, coherence, peak)',el('div',{className:'v71-controls'},f('','FFT',sel('v71FFT','n',[[8192,'8192'],[16384,'16384'],[32768,'32768']])),
+   f('','Coherence mask',sel('v71Mask','mask',[[.3,'30%'],[.5,'50%'],[.7,'70%'],[.85,'85%'],[.95,'95%']],v71Options)),check('v71Peak','peakHold','RTA peak hold',()=>v71DrawKey='')),el('div',{className:'mut',textContent:'FFT lebih besar memberi resolusi frekuensi lebih rapat, dengan beban lebih tinggi. Coherence hanya berlaku untuk transfer function.'})),
+  proMOnly(proMDetail('check','Cek kesiapan pengukuran (output, routing, pemrosesan)',v8PreflightView()),'align','eq','advanced'),
+  el('div',{className:'row v71-actions'},b('v71Start','▶ START UKUR',v71Start,'on'),b('v71Stop','■ STOP UKUR',()=>{v71Stop('Measurement STOP');proMeasureMsg='';v71Text('proMeasureMsg','');}),b('v71Reset','RESET AVERAGE',()=>v71Reset())),
   el('div',{id:'v71Status',className:'v71-status',role:'status',textContent:v71Status}),el('div',{id:'v71DeviceInfo',className:'mut',textContent:'Input belum aktif.'}),
-  el('div',{className:'v71-readouts'},...['REF dBFS','MIC dBFS','FFT / AVERAGES','COHERENT BANDS'].map((t,i)=>el('div',{},el('small',{textContent:t}),el('strong',{id:'v71Read'+i,textContent:'—'})))),
-  el('div',{className:'row v71-plot-tabs'},...tabs.map(([k,label])=>{const e=b('v71Tab'+k,label,()=>choose(k),v71Cfg.tab===k?'on':'');e.setAttribute('aria-pressed',String(v71Cfg.tab===k));return e;})),
+  el('div',{className:'v71-readouts'},...['REF dBFS','MIC dBFS','FFT / AVERAGES','COHERENT BANDS'].map((t,i)=>el('div',{hidden:proMActive('rta','spl')&&(i===0||i===3)},el('small',{textContent:t}),el('strong',{id:'v71Read'+i,textContent:'—'})))),
+  el('div',{className:'row v71-plot-tabs'},...tabs.map(([k,label])=>{const e=b('v71Tab'+k,label,()=>choose(k),v71Cfg.tab===k?'on':'');e.setAttribute('aria-pressed',String(v71Cfg.tab===k));e.hidden=!PRO_MEASURE[proMeasurePurpose].plots.includes(k);return e;})),
   el('canvas',{id:'v71Canvas',width:760,height:320,className:'v71-canvas',ariaLabel:'Live acoustic analysis graph'}),
   el('div',{id:'v71PlotLegend',className:'mut',textContent:'Grafik hanya dari sampel aktual.'}),
-  el('div',{className:'v71-sub'},el('strong',{textContent:'REFERENCE DELAY / PHASE'}),
-   el('div',{className:'row'},f('','Delay referensi (ms)',num('v71Lag','lag',-250,250,.01,v71SetLag)),b('v71Find','FIND DELAY',v71FindDelay),b('v71UseDelay','USE REFERENCE DELAY',v71UseDelay),check('v71Auto','auto','Auto track (reference saja)'),f('','Phase',sel('v71Phase','phase',[['wrapped','Residual wrapped'],['total','Total wrapped'],['unwrap','Residual unwrapped'],['gd','Group delay (ms)']],()=>v71DrawKey=''))),
+  el('div',{className:'v71-sub',hidden:!proMActive('align','eq','advanced')},el('strong',{textContent:'Delay referensi / fase'}),
+   el('div',{className:'row'},f('','Delay referensi (ms)',num('v71Lag','lag',-250,250,.01,v71SetLag)),b('v71Find','FIND DELAY',v71FindDelay),b('v71UseDelay','PAKAI DELAY REFERENSI',v71UseDelay),check('v71Auto','auto','Auto track (reference saja)'),f('','Phase',sel('v71Phase','phase',[['wrapped','Residual wrapped'],['total','Total wrapped'],['unwrap','Residual unwrapped'],['gd','Group delay (ms)']],()=>v71DrawKey=''))),
    el('div',{id:'v71DelayRead',className:'mut',textContent:v71DelayStatus})),
-  el('div',{className:'v71-sub'},el('strong',{textContent:'SPL CALIBRATION'}),
+  el('div',{className:'v71-sub',hidden:!proMActive('spl','advanced')},el('strong',{textContent:'Kalibrasi SPL fisik'}),
    el('div',{className:'row'},f('','SPL referensi diketahui (dB)',num('v71Known','known',40,130,.1)),b('v71Calibrate','CALIBRATE SPL',v71Calibrate),b('v71ClearSPL','RESET Leq',()=>v71Session?.worker?.postMessage({type:'spl'})),b('v71Uncal','HAPUS OFFSET',()=>{v71Offset=null;v71DrawKey='';})),
    el('div',{id:'v71SplRead',className:'v71-spl',textContent:'dBFS digital; SPL belum terkalibrasi.'}),
    el('div',{className:'mut',textContent:'Gunakan calibrator/reference SPL fisik (mis. 94 dB calibrator mic), bukan menaikkan volume speaker untuk kalibrasi. Gain mic harus tetap. A/C berbasis spektrum (estimasi), Fast/Slow/Leq Z digital setelah offset. Leq hanya sampel valid yang diterima. Bukan sound level meter tersertifikasi.'})),
-  el('div',{className:'v71-sub'},el('strong',{textContent:'TRACE MEMORY & TARGET'}),
-   el('div',{className:'row'},field('Nama trace',el('input',{id:'v71Name',value:v71Cfg.name,placeholder:'Posisi / Before / After',maxLength:64,oninput:e=>{v71Cfg.name=e.target.value;}})),b('v71Save','SAVE TRACE',v71Save),sel('v71Compare','compare',[['','Tanpa overlay'],...v71Memory.map(m=>[m.id,m.name])],()=>v71DrawKey=''),b('v71Delete','DELETE TRACE',v75Delete),b('v71Export','EXPORT LIVE',v71Export),b('v75Export','EXPORT TRACES',v75Export),el('span',{id:'v71MemoryCount',className:'mut',textContent:v71Memory.length+'/24 trace · '+v75Storage})),
-   el('div',{className:'row'},check('v71TargetOn','targetOn','Target curve',()=>v71DrawKey=''),f('','Target 1 kHz (dB)',num('v71Target','target',-60,40,.5,()=>v71DrawKey='')),f('','Slope dB/oct',num('v71Slope','slope',-12,12,.1,()=>v71DrawKey='')))),
-  v8PreflightView(),v75Panel(),v8VerifyView(),el('div',{className:'mut',textContent:'Mic tidak masuk jalur speaker. Internal TF: satu OUT aktif, compressor/gate/Dynamic EQ OFF. Line-In/Mix perlu perangkat mic terpisah. Dual channel: stereo terkonfirmasi browser, referensi dan mic berbeda lane. RTA/dual dapat berjalan tanpa START audio utama. Snapshot Measurement lama juga tersedia di bawah.'}));
+  el('div',{className:'v71-sub',hidden:proMActive('spl')},el('strong',{textContent:'Simpan & bandingkan hasil'}),
+   el('div',{className:'row'},proMOnly(field('Posisi mic',el('input',{value:v75Position,maxLength:64,oninput:e=>v75Position=e.target.value})),'align','eq','advanced'),field('Nama trace',el('input',{id:'v71Name',value:v71Cfg.name,placeholder:'Posisi / Before / After',maxLength:64,oninput:e=>{v71Cfg.name=e.target.value;}})),b('v71Save','SIMPAN TRACE',v71Save),sel('v71Compare','compare',[['','Tanpa overlay'],...v71Memory.map(m=>[m.id,m.name])],()=>v71DrawKey=''),proMOnly(b('v71Delete','HAPUS TRACE',v75Delete),'advanced'),proMOnly(b('v71Export','EXPORT LIVE',v71Export),'advanced'),proMOnly(b('v75Export','EXPORT TRACES',v75Export),'advanced'),el('span',{id:'v71MemoryCount',className:'mut',textContent:v71Memory.length+'/24 trace · '+v75Storage})),
+   el('div',{className:'row',hidden:!proMActive('eq','advanced')},check('v71TargetOn','targetOn','Target curve',()=>v71DrawKey=''),f('','Target 1 kHz (dB)',num('v71Target','target',-60,40,.5,()=>v71DrawKey='')),f('','Slope dB/oct',num('v71Slope','slope',-12,12,.1,()=>v71DrawKey='')))),
+  proMOnly(v75Panel(),'align','eq','advanced'),proMOnly(proMDetail('verify','Bandingkan hasil sebelum / sesudah',v8VerifyView()),'rta','align','eq','advanced'),el('div',{className:'mut',hidden:!proMActive('advanced'),textContent:'Mic tidak masuk jalur speaker. Internal TF: satu OUT aktif, compressor/gate/Dynamic EQ OFF. Line-In/Mix perlu perangkat mic terpisah. Dual channel: stereo terkonfirmasi browser, referensi dan mic berbeda lane. RTA/dual dapat berjalan tanpa START audio utama. Snapshot Measurement lama juga tersedia di bawah.'}));
  // defer refresh until appended; render() calls mRefresh immediately afterward.
  return p;
 }
@@ -6403,7 +6522,7 @@ function render(){
   ed.replaceChildren(...proPeqView());
  }else if(tab===5)ed.replaceChildren(...presetView());
  else if(tab===6)ed.replaceChildren(...proPhaseView());
- else if(tab===7)ed.replaceChildren(...mView());
+ else if(tab===7)ed.replaceChildren(...proMeasurementView());
  else if(tab===8)ed.replaceChildren(...proAdvancedView());
  else if(tab===9)ed.replaceChildren(...v3CalView());
  else if(tab===10)ed.replaceChildren(...v3RtaView());
@@ -7237,7 +7356,7 @@ $('v980Check').onclick=()=>v980RunCheck(false);
 $('v980Export').onclick=()=>v980RunCheck(true);
 
 </script><style id="proMobileFix">
-/* V1.7.1: resolve legacy mobile page selectors AFTER all original inline styles.
+/* V1.8.0: resolve legacy mobile page selectors AFTER all original inline styles.
    A single real live RTA/PEQ canvas and one set of actual DSP module controls. */
 @media(max-width:1099px){
  body[data-pro-page="channel"][data-v41-page] .main>.v62-screen{display:contents!important}
@@ -7332,7 +7451,7 @@ body[data-pro-page] [hidden][hidden]{display:none!important}
  setMenu(false);
  
  const names={home:['Signal overview','Input, matrix routing dan output dalam satu halaman.'],source:['Audio source','Pilih sumber, perangkat input dan output.'],system:['System','Pengaturan, diagnostik, channel copy dan persiapan hardware.']};
- const toolNames={5:['Preset library','Simpan, muat, import dan export preset DSP.'],7:['Measurement','Pengukuran dan kalibrasi menggunakan modul V9.8.0.'],9:['Calibration','Referensi pengukuran dan pengaturan level.'],10:['RTA Live / Bass','Analisis spektrum dan frekuensi channel terpilih.']};
+ const toolNames={5:['Preset library','Simpan, muat, import dan export preset DSP.'],7:['Measurement','Pilih tujuan pengukuran; kontrol lanjutan tersedia bila diperlukan.'],9:['Calibration','Referensi pengukuran dan pengaturan level.'],10:['RTA Live / Bass','Analisis spektrum dan frekuensi channel terpilih.']};
  const navs=Array.from(rail.querySelectorAll('.proNav'));
  const modules={0:'Parametric EQ',1:'Crossover',2:'Delay / Limit',3:'Graphic EQ',4:'Compressor',6:'Phase / FIR',8:'Advanced dynamics'};
  for (const [n,name] of Object.entries(modules)) {
@@ -7447,7 +7566,7 @@ body[data-pro-page] [hidden][hidden]{display:none!important}
     channel.port1.onmessage=e=>{clearTimeout(timer);resolve(e.data);channel.port1.close();};
     navigator.serviceWorker.controller.postMessage({type:'ZURA_OFFLINE_CHECK'},[channel.port2]);
    });
-   msg(result?.ready&&result?.release==='V1.7.1'?'OFFLINE SIAP · V1.7.1'+(installed()?' · terinstal':''):'Offline belum terverifikasi untuk versi ini; buka ulang saat suara berhenti.');
+   msg(result?.ready&&result?.release==='V1.8.0'?'OFFLINE SIAP · V1.8.0'+(installed()?' · terinstal':''):'Offline belum terverifikasi untuk versi ini; buka ulang saat suara berhenti.');
   }catch(e){msg('Status offline tidak dapat diverifikasi.');}
  }
  check.addEventListener('click',verifyOffline);
