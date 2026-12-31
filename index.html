@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ZURA AUDIO PRO · DLMS 2×2 · V1.7.0</title>
+<title>ZURA AUDIO PRO · DLMS 2×2 · V1.7.1</title>
 <meta name="theme-color" content="#202224">
 <meta name="claude:search" content="Simulator DLMS 2x2 di browser. Fader gain dan LED meter dBFS input serta output, PEQ 15 band yang bisa digeser di spektrum, EQ 31 band, compressor, routing input, crossover, delay, limiter, FIR EQ, phase analyzer, measurement, Auto EQ, dan preset.">
 <style>
@@ -1074,8 +1074,8 @@ body[data-pro-page] #pre button{white-space:nowrap}
  body[data-pro-page="channel"] #eqCard .v62-focus>div{padding:5px!important}
  body[data-pro-page="channel"] #eqCard .v62-focus small{font-size:9px!important}
  body[data-pro-page="channel"] #eqCard .v62-focus strong{font-size:12px!important}
- body[data-pro-page="channel"] .v62-screen>.module-tabs{display:flex!important;flex-wrap:nowrap!important;overflow-x:auto!important;overflow-y:hidden!important;gap:7px!important;scrollbar-width:thin;scrollbar-color:#ff931e #33383f;overscroll-behavior-x:contain;padding:7px!important}
- body[data-pro-page="channel"] .module-tabs button:not([data-v802-state]){flex:0 0 auto!important;padding:8px 12px!important;min-height:44px!important;font-size:12px!important;white-space:nowrap!important}
+ body[data-pro-page="channel"] .v62-screen>.module-tabs{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr));overflow:visible!important;gap:7px!important;padding:7px!important}
+ body[data-pro-page="channel"] .module-tabs button:not([data-v802-state]){padding:8px!important;min-height:44px!important;font-size:12px!important;white-space:normal!important}
  body[data-pro-page="channel"] .module-tabs button.on:not([data-v802-state]){transform:none!important;box-shadow:inset 0 -3px 0 #a95b0d!important}
  body[data-pro-page] #ed{padding:10px!important}
  body[data-pro-page] #ed .pro-two,body[data-pro-page] #ed .pro-comp-layout,
@@ -1135,7 +1135,7 @@ body[data-pro-page] #pre button{white-space:nowrap}
 </div>
 <button id="proMenuScrim" type="button" aria-label="Tutup menu navigasi" hidden></button>
 <nav id="proRail" aria-label="ZURA PRO navigation">
-<div class="proBrand"><span>ZURA AUDIO <em>PRO</em><small>V1.7.0 · DLMS 2×2</small></span><button id="proMenuClose" type="button" aria-label="Tutup menu">×</button></div>
+<div class="proBrand"><span>ZURA AUDIO <em>PRO</em><small>V1.7.1 · DLMS 2×2</small></span><button id="proMenuClose" type="button" aria-label="Tutup menu">×</button></div>
 <button class="proNav" data-page="home">Overview</button>
 <button class="proNav" data-page="source">Audio source</button>
 <div class="pro-nav-label">INPUT</div>
@@ -1146,7 +1146,7 @@ body[data-pro-page] #pre button{white-space:nowrap}
 <button class="proNav" data-page="channel" data-channel="1" style="--pro-dot:#f472b6">OUT 2</button>
 <div class="pro-nav-label">WORKSPACE</div>
 <button class="proNav" data-page="tools" data-module="5">Presets</button>
-<button class="proNav" data-page="tools" data-module="10">RTA / Bass</button>
+<button class="proNav" data-page="tools" data-module="10">RTA Live / Bass</button>
 <button class="proNav" data-page="tools" data-module="7">Measurement</button>
 <button class="proNav" data-page="tools" data-module="9">Calibration</button>
 <button class="proNav" data-page="system">System</button>
@@ -1161,7 +1161,7 @@ body[data-pro-page] #pre button{white-space:nowrap}
  <span id="pm" class="mut"></span><div class="header-status"><span id="headerEngine" class="engine-state">STOPPED</span><span id="headerRate" class="mut">DSP belum aktif</span><button id="quickReset" hidden>RESET ENGINE</button></div>
  <button class="v4-danger" id="v4Panic" title="Mute kedua output dan hentikan audio segera" aria-label="Emergency stop: mute kedua output dan hentikan audio">EMERGENCY STOP</button>
 <button id="proStart" type="button">▶ MULAI SUARA</button></header>
-<div id="proTitle"><div><h1 id="proViewTitle">Signal overview</h1><p id="proViewSub">Input, matrix routing dan output dalam satu halaman.</p></div><div id="proQuickChannelWrap"><label for="proQuickChannel">Channel</label><select id="proQuickChannel" aria-label="Pilih channel"><option value="2">IN 1</option><option value="3">IN 2</option><option value="0">OUT 1</option><option value="1">OUT 2</option></select></div><div class="proEngine"><strong>PRO · 1.7.0</strong>DSP core V9.8.0 · 2×2</div></div>
+<div id="proTitle"><div><h1 id="proViewTitle">Signal overview</h1><p id="proViewSub">Input, matrix routing dan output dalam satu halaman.</p></div><div id="proQuickChannelWrap"><label for="proQuickChannel">Channel</label><select id="proQuickChannel" aria-label="Pilih channel"><option value="2">IN 1</option><option value="3">IN 2</option><option value="0">OUT 1</option><option value="1">OUT 2</option></select></div><div class="proEngine"><strong>PRO · 1.7.1</strong>DSP core V9.8.0 · 2×2</div></div>
 <div id="v8Platform" aria-label="Professional audio platform"></div>
 <section id="sourceWorkspace" class="v41-source" aria-label="Sumber audio dan preview tab">
 <div id="sourceControls" data-v701-line="off">
@@ -7236,7 +7236,65 @@ function v980RunCheck(doExport=false){
 $('v980Check').onclick=()=>v980RunCheck(false);
 $('v980Export').onclick=()=>v980RunCheck(true);
 
-</script><script>
+</script><style id="proMobileFix">
+/* V1.7.1: resolve legacy mobile page selectors AFTER all original inline styles.
+   A single real live RTA/PEQ canvas and one set of actual DSP module controls. */
+@media(max-width:1099px){
+ body[data-pro-page="channel"][data-v41-page] .main>.v62-screen{display:contents!important}
+ body[data-pro-page="channel"][data-v41-page] .main>.v62-deck{display:flex!important;grid-area:fader!important;position:static!important;min-width:0!important}
+ body[data-pro-page="channel"][data-v41-page] #eqCard:not([hidden]){
+  display:flex!important;flex-direction:column!important;grid-area:chart!important;
+  width:100%!important;min-width:0!important;max-width:100%!important;min-height:0!important;
+  box-sizing:border-box!important;overflow:visible!important;
+ }
+ body[data-pro-page="channel"][data-v41-page] #eqCard #cv{
+  display:block!important;width:100%!important;max-width:100%!important;
+  height:clamp(210px,34dvh,340px)!important;min-height:0!important;max-height:none!important;flex:none!important;
+ }
+ body[data-pro-page="channel"][data-v41-page] #eqCard.expanded #cv{height:clamp(260px,60dvh,580px)!important;min-height:0!important}
+ body[data-pro-page="channel"][data-v41-page] #eqCard .v63-graphbar{display:flex!important;align-items:center!important;flex-wrap:wrap!important;gap:6px!important}
+ body[data-pro-page="channel"][data-v41-page] #eqCard .v63-graph-actions{display:flex!important;flex-wrap:wrap!important;gap:6px!important;min-width:0!important}
+ body[data-pro-page="channel"][data-v41-page] #eqCard #v63RtaState{display:inline-flex!important;min-height:22px!important;color:#e1e5e8}
+ body[data-pro-page="channel"][data-v41-page] #eqCard #v63RtaState[data-live="true"]{color:#9effac!important}
+ body[data-pro-page="channel"][data-v41-page] .v62-screen>.module-tabs{
+  grid-area:tabs!important;display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr))!important;
+  grid-auto-flow:row!important;align-items:stretch!important;justify-items:stretch!important;
+  overflow:visible!important;max-width:100%!important;min-width:0!important;width:100%!important;
+  box-sizing:border-box!important;gap:7px!important;padding:7px!important;
+ }
+ body[data-pro-page="channel"][data-v41-page] .v62-screen>.module-tabs>button:not([hidden]){
+  min-width:0!important;width:100%!important;max-width:100%!important;
+  min-height:44px!important;height:auto!important;white-space:normal!important;line-height:1.25!important;
+  justify-content:center!important;align-items:center!important;text-align:center!important;padding:7px!important;
+  box-sizing:border-box!important;transform:none!important;
+ }
+ body[data-pro-page="channel"][data-v41-page] .v62-screen>.module-tabs>button>.v662-menu-label{
+  display:block!important;text-align:center!important;white-space:normal!important;overflow-wrap:anywhere!important;
+ }
+ body[data-pro-page="channel"][data-v41-page] .v62-screen>.v65-process-stack{grid-area:editor!important;display:flex!important;flex-direction:column!important;min-width:0!important}
+ body[data-pro-page="tools"][data-pro-module="10"] #proQuickChannelWrap{display:flex!important;flex-direction:column;gap:3px;max-width:46%;flex:0 1 180px}
+ body[data-pro-page="tools"][data-pro-module="10"] #proQuickChannel{width:100%;min-width:0;min-height:42px!important}
+ body[data-pro-page="tools"][data-pro-module="10"] #proTitle .proEngine{display:none!important}
+ body[data-pro-page="tools"][data-pro-module="10"] #ed #v41RtaCanvas{display:block!important;width:100%!important;min-width:0!important;height:clamp(220px,38dvh,360px)!important}
+}
+@media(max-width:700px){
+ body[data-pro-page="channel"][data-v41-page] .main{
+  display:grid!important;grid-template-columns:minmax(0,1fr)!important;grid-template-areas:"chart" "tabs" "fader" "editor"!important;
+ }
+ body[data-pro-page="channel"][data-v41-page] #eqCard #cv{height:clamp(205px,32dvh,280px)!important;min-height:0!important}
+ body[data-pro-page="channel"][data-v41-page] #eqCard.expanded #cv{height:clamp(260px,60dvh,580px)!important}
+ body[data-pro-page="channel"][data-v41-page] .v62-screen>.module-tabs{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body[data-pro-page="channel"][data-v41-page] .v62-screen>.module-tabs>button:not([hidden]){font-size:12px!important;min-height:46px!important;padding:8px 5px!important}
+ body[data-pro-page="channel"][data-v41-page] .v62-screen>.module-tabs>#t8:not([hidden]){grid-column:1/-1}
+ body[data-pro-page="channel"][data-v41-page] .v62-screen>.module-tabs>button.on:not([data-v802-state]){transform:none!important;box-shadow:inset 0 -3px 0 #a95b0d!important}
+}
+@media(min-width:500px) and (max-width:700px){
+ body[data-pro-page="channel"][data-v41-page] .v62-screen>.module-tabs{grid-template-columns:repeat(3,minmax(0,1fr))!important}
+}
+/* Do not resurrect a hidden menu, graph, or disabled-feature panel. */
+body[data-pro-page] [hidden][hidden]{display:none!important}
+
+</style><script>
 /* Navigation only; original parameter handlers continue to own DSP state. */
 (function(){
  const body=document.body, rail=document.getElementById('proRail');
@@ -7274,7 +7332,7 @@ $('v980Export').onclick=()=>v980RunCheck(true);
  setMenu(false);
  
  const names={home:['Signal overview','Input, matrix routing dan output dalam satu halaman.'],source:['Audio source','Pilih sumber, perangkat input dan output.'],system:['System','Pengaturan, diagnostik, channel copy dan persiapan hardware.']};
- const toolNames={5:['Preset library','Simpan, muat, import dan export preset DSP.'],7:['Measurement','Pengukuran dan kalibrasi menggunakan modul V9.8.0.'],9:['Calibration','Referensi pengukuran dan pengaturan level.'],10:['RTA / Bass','Analisis spektrum dan frekuensi.']};
+ const toolNames={5:['Preset library','Simpan, muat, import dan export preset DSP.'],7:['Measurement','Pengukuran dan kalibrasi menggunakan modul V9.8.0.'],9:['Calibration','Referensi pengukuran dan pengaturan level.'],10:['RTA Live / Bass','Analisis spektrum dan frekuensi channel terpilih.']};
  const navs=Array.from(rail.querySelectorAll('.proNav'));
  const modules={0:'Parametric EQ',1:'Crossover',2:'Delay / Limit',3:'Graphic EQ',4:'Compressor',6:'Phase / FIR',8:'Advanced dynamics'};
  for (const [n,name] of Object.entries(modules)) {
@@ -7315,14 +7373,6 @@ $('v980Export').onclick=()=>v980RunCheck(true);
   for(const o of Array.from(quick.children)){const n=Number(o.value);if(Number.isInteger(n)&&NM[n]!==undefined)o.textContent=NM[n];}
  
  }
- function revealModule(){
-  if(page!=='channel')return;
-  const active=$('t'+tab),strip=active?.parentElement;
-  if(!strip||!active.getBoundingClientRect||!strip.getBoundingClientRect)return;
-  const a=active.getBoundingClientRect(),b=strip.getBoundingClientRect();
-  if(a.left<b.left)strip.scrollLeft+=(a.left-b.left-7);
-  else if(a.right>b.right)strip.scrollLeft+=(a.right-b.right+7);
- }
  function show(p,c,n){
   if(menuOpen)setMenu(false,true);
   page=p;body.dataset.proPage=p;
@@ -7332,7 +7382,7 @@ $('v980Export').onclick=()=>v980RunCheck(true);
   else {v41SetPage('source',false);if(p==='system'){if(v3Mode==='basic'){$('v3Mode').value='advanced';$('v3Mode').onchange();} $('systemPanel').open=true;}}
   refresh();
   window.scrollTo?.(0,0);
-  requestAnimationFrame(()=>{revealModule();draw();v8XRefresh(true);});
+  requestAnimationFrame(()=>{draw();v8XRefresh(true);});
  }
  v8Navigate=function(p){
   if(p==='mixer'||p==='routing')show('home');
@@ -7340,14 +7390,18 @@ $('v980Export').onclick=()=>v980RunCheck(true);
   else if(p==='measurement')show('tools',undefined,7);
   else if(p==='project')show('tools',undefined,5);
  };
- quick.addEventListener('change',()=>show('channel',Number(quick.value)));
+ quick.addEventListener('change',()=>{
+  const c=Number(quick.value);
+  if(page==='tools'&&toolModule===10){previousPick(c);$('t10').onclick();refresh();requestAnimationFrame(()=>v3UpdateRta(true));}
+  else show('channel',c);
+ });
  $('proMobilePanic').addEventListener('click',()=>$('v4Panic').click());
  mobileStart.addEventListener('click',()=>go.click());
  for(const b of navs)b.addEventListener('click',()=>show(b.dataset.page,b.dataset.channel===undefined?undefined:Number(b.dataset.channel),Number(b.dataset.module)));
  for(const n of Object.keys(modules)){
   const b=$('t'+n),old=b.onclick;
   b.onclick=function(...args){const from=tab;old.apply(this,args);if(page==='channel'){
-   selectedModule=Number(n);refresh();requestAnimationFrame(()=>{revealModule();draw();});
+   selectedModule=Number(n);refresh();requestAnimationFrame(()=>{draw();});
    if(from!==tab&&!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches){
     const ed=$('ed');ed.getAnimations?.().forEach(a=>a.cancel());ed.animate?.([{opacity:.76,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:145,easing:'ease-out'});
    }
@@ -7393,7 +7447,7 @@ $('v980Export').onclick=()=>v980RunCheck(true);
     channel.port1.onmessage=e=>{clearTimeout(timer);resolve(e.data);channel.port1.close();};
     navigator.serviceWorker.controller.postMessage({type:'ZURA_OFFLINE_CHECK'},[channel.port2]);
    });
-   msg(result?.ready&&result?.release==='V1.7.0'?'OFFLINE SIAP · V1.7.0'+(installed()?' · terinstal':''):'Offline belum terverifikasi untuk versi ini; buka ulang saat suara berhenti.');
+   msg(result?.ready&&result?.release==='V1.7.1'?'OFFLINE SIAP · V1.7.1'+(installed()?' · terinstal':''):'Offline belum terverifikasi untuk versi ini; buka ulang saat suara berhenti.');
   }catch(e){msg('Status offline tidak dapat diverifikasi.');}
  }
  check.addEventListener('click',verifyOffline);
