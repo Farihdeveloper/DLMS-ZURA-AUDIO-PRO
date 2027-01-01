@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ZURA AUDIO PRO · DLMS 2×2 · V2.0.0 DEV · B003</title>
+<title>ZURA AUDIO PRO · DLMS 2×2 · V2.0.0 FINAL</title>
 <meta name="theme-color" content="#202224">
 <meta name="claude:search" content="Simulator DLMS 2x2 di browser. Fader gain dan LED meter dBFS input serta output, PEQ 15 band yang bisa digeser di spektrum, EQ 31 band, compressor, routing input, crossover, delay, limiter, FIR EQ, phase analyzer, measurement, Auto EQ, dan preset.">
 <style>
@@ -1227,7 +1227,7 @@ body[data-pro-page] #proAppearance .pro-theme-choice:focus-visible{outline:2px s
 </div>
 <button id="proMenuScrim" type="button" aria-label="Tutup menu navigasi" hidden></button>
 <nav id="proRail" aria-label="ZURA PRO navigation">
-<div class="proBrand"><span>ZURA AUDIO <em>PRO</em><small>V2.0.0 DEV · B003 · DLMS 2×2</small></span><button id="proMenuClose" type="button" aria-label="Tutup menu">×</button></div>
+<div class="proBrand"><span>ZURA AUDIO <em>PRO</em><small>V2.0.0 FINAL · DLMS 2×2</small></span><button id="proMenuClose" type="button" aria-label="Tutup menu">×</button></div>
 <button class="proNav" data-page="home">Overview</button>
 <button class="proNav" data-page="source">Audio source</button>
 <div class="pro-nav-label">INPUT</div>
@@ -1254,7 +1254,7 @@ body[data-pro-page] #proAppearance .pro-theme-choice:focus-visible{outline:2px s
  <span id="pm" class="mut"></span><div class="header-status"><span id="headerEngine" class="engine-state">STOPPED</span><span id="headerRate" class="mut">DSP belum aktif</span><button id="quickReset" hidden>RESET ENGINE</button></div>
  <button class="v4-danger" id="v4Panic" title="Mute kedua output dan hentikan audio segera" aria-label="Emergency stop: mute kedua output dan hentikan audio">EMERGENCY STOP</button>
 <button id="proStart" type="button">▶ MULAI SUARA</button></header>
-<div id="proTitle"><div><h1 id="proViewTitle">Signal overview</h1><p id="proViewSub">Input, matrix routing dan output dalam satu halaman.</p></div><div id="proQuickChannelWrap"><label for="proQuickChannel">Channel</label><select id="proQuickChannel" aria-label="Pilih channel"><option value="2">IN 1</option><option value="3">IN 2</option><option value="0">OUT 1</option><option value="1">OUT 2</option></select></div><div class="proEngine"><strong>PRO · 2.0.0 DEV B003</strong>DSP core V9.8.0 · 2×2</div></div>
+<div id="proTitle"><div><h1 id="proViewTitle">Signal overview</h1><p id="proViewSub">Input, matrix routing dan output dalam satu halaman.</p></div><div id="proQuickChannelWrap"><label for="proQuickChannel">Channel</label><select id="proQuickChannel" aria-label="Pilih channel"><option value="2">IN 1</option><option value="3">IN 2</option><option value="0">OUT 1</option><option value="1">OUT 2</option></select></div><div class="proEngine"><strong>PRO · 2.0.0 FINAL</strong>DSP core V9.8.0 · 2×2</div></div>
 <div id="v8Platform" aria-label="Professional audio platform"></div>
 <section id="sourceWorkspace" class="v41-source" aria-label="Sumber audio dan preview tab">
 <div id="sourceControls" data-v701-line="off">
@@ -1318,7 +1318,7 @@ body[data-pro-page] #proAppearance .pro-theme-choice:focus-visible{outline:2px s
  </div>
  <p class="mut" style="margin:8px 0 0">Android: gunakan menu browser → Instal aplikasi / Tambahkan ke layar utama. iPhone/iPad: Safari → Bagikan → Tambahkan ke Layar Utama. Audio dari sumber eksternal membutuhkan izin dan dukungan perangkat.</p>
 </section>
-<section class="pro-dev-report" aria-label="Laporan pengujian versi"><h3>V2.0.0 DEV · BUILD 002</h3><div id="proBuildInfo">DSP Core V9.8.0 · build evaluasi, belum final</div><div class="row"><button id="proDiagnosticsExport" type="button">EXPORT DIAGNOSTIK</button></div><p id="proDiagnosticsResult" class="mut" role="status">Ekspor status engine, sample rate, cadence visual, dan counter untuk evaluasi bug. Tanpa rekaman audio, label perangkat, atau preset.</p></section>
+<section class="pro-dev-report" aria-label="Laporan pengujian versi"><h3>V2.0.0 FINAL</h3><div id="proBuildInfo">DSP Core V9.8.0 · rilis V2.0.0 · basis B005</div><div class="row"><button id="proDiagnosticsExport" type="button">EXPORT DIAGNOSTIK</button></div><p id="proDiagnosticsResult" class="mut" role="status">Ekspor status engine, sample rate, cadence visual, dan counter untuk evaluasi bug. Tanpa rekaman audio, label perangkat, atau preset.</p></section>
  <div class="engine-panel">
   <span id="audioInfo" class="mut">Audio: belum aktif</span>
   <span id="health">Frames 0 • Fault 0 • Reject 0</span>
@@ -4243,7 +4243,8 @@ $('au').onclick=async()=>{
 };
 function sourceChanged(){
  const k=$('kind').value,wasLine=!!(v669LineRequest||v669LineStream),changedKind=k!==v7PreviousKind;v7PreviousKind=k;
- if(wasLine&&(changedKind||!v7HasLine(k)||k==='mix'))v434IdleStop(); // close the gate before any new-source packet or file selection
+ const manualRestart=changedKind&&(running||v434Starting);
+ if(manualRestart||wasLine&&(changedKind||!v7HasLine(k)||k==='mix'))v434IdleStop(); // close old path before configuring the new source
  mCancel("Sumber audio berubah.");v4SourceState(k==='file'?(selectedFile?'File siap':'File belum dipilih'):k==='tab'?'Tab belum tersambung':v7HasLine(k)?(k==='mix'?'Mix belum tersambung':'Line-In belum tersambung'):'Generator siap');v850NewSource();
  $('linePanel').hidden=!v7HasLine(k);$('sourceControls').setAttribute('data-v701-line',v7HasLine(k)?'on':'off');if($('v7MixPanel'))$('v7MixPanel').hidden=k!=='mix';if(v7HasLine(k))v669RefreshInputs(false);else v669DeviceEpoch++;
  const t=$('kind').value==='tab';$('tab').hidden=!t;$('file').hidden=!v7HasFile($('kind').value);$('sourceFreq').hidden=$('kind').value!=='sine';$('sourceLevel').hidden=$('testTime').hidden=!generatedKind($('kind').value);updatePlaylistUI();refreshSeek();
@@ -4254,6 +4255,7 @@ function sourceChanged(){
  else if(v7HasFile($('kind').value)&&!selectedFile)notice('Pilih file audio dulu.');
  else if(v7HasFile($('kind').value)){fileStatus(running?'menyiapkan':'siap • klik MULAI SUARA');}
  else notice('Sumber: '+$('kind').selectedOptions[0].textContent);
+ if(manualRestart)notice('Sumber diganti · audio STOP. Cek level/output, lalu klik MULAI SUARA.','warn');
 }
 $('kind').onchange=()=>sourceChanged();$('freq').onchange=()=>send();
 $('file').onchange=()=>{
@@ -4549,6 +4551,13 @@ function v971TipZone(db){
  return v972Zone(db);
 }
 function v971Count(db){return Math.max(0,Math.ceil(v972Percent(db)*.36-1e-10));}
+function proLedStableCount(db,previous){
+ const exact=v971Count(db);
+ if(!Number.isFinite(db)||db<=-72||db>=0||!Number.isInteger(previous)||Math.abs(exact-previous)!==1)return exact;
+ if(exact>previous&&db<-72+2*previous+.22)return previous;
+ if(exact<previous&&db>-72+2*exact-.22)return previous;
+ return exact;
+}
 function v971ResetTransient(s){s.v971Peak=-Infinity;s.v971PeakUntil=0;}
 function v971Step(s,raw,now,dt,active){
  if(!active){s.shown=-Infinity;s.hold=0;v971ResetTransient(s);return;}
@@ -4564,7 +4573,7 @@ function v971Step(s,raw,now,dt,active){
  }
 }
 function v971Paint(s){
- const count=v971Count(s.shown),tip=count-1,peakCount=v971Count(s.v971Peak),peak=peakCount>count?peakCount-1:-1;
+ const count=proLedStableCount(s.shown,s.ledCount),tip=count-1,peakCount=v971Count(s.v971Peak),peak=peakCount>count?peakCount-1:-1;
  const tipZone=count?v971TipZone(s.shown):'off',peakZone=peak>=0?v971TipZone(s.v971Peak):'off';
  // Cache the requested presentation, including hue changes within one 2 dB segment.
  const key=[count,tipZone,peak,peakZone].join('|');
@@ -5787,7 +5796,7 @@ function v75Panel(){
   el('div',{className:'row'},proMOnly(b('v75Peq','PREVIEW AUTO PEQ',()=>v75Preview('peq')),'eq','advanced'),proMOnly(n('xlo','Overlap min Hz',20,18000,1),'align','phase','advanced'),proMOnly(n('xhi','Overlap max Hz',40,20000,1),'align','phase','advanced'),proMOnly(b('v75Align','PREVIEW ALIGNMENT',()=>v75Preview('align')),'align','phase','advanced')),
   proMOnly(proPairView(),'align','phase'),el('div',{id:'v75Status',className:'v71-status',role:'status',textContent:v75Message}),el('div',{id:'v75Report',className:'v75-report',textContent:'Belum ada preview.'}),el('canvas',{id:'v75Curve',className:'v75-curve',width:760,height:200,hidden:true,ariaLabel:'Measured, predicted and target PEQ response'}),
   el('div',{className:'row'},b('v75Apply','APPLY · STOP',v75Apply,'on'),b('v75Undo','UNDO TUNING',v75UndoApply)),
-  el('details',{hidden:!proMActive('advanced')},el('summary',{textContent:'Mic / differential interface calibration'}),el('div',{className:'row'},field('Mic deviasi Hz / dB',cal),b('v75MicReset','RESET MIC CAL',()=>{if(!v71Session&&!mSession){mCal=[];mCalName='';v71Result=null;v71Offset=null;v75Plan=null;mRefresh();v75SetMessage('Mic calibration OFF.');}}),b('v75LoopSave','SAVE LOOPBACK CORRECTION',()=>{if(confirm('Konfirmasi kedua lane menerima sinyal LINE LEVEL identik, gain tetap, tanpa mikrofon dan tanpa output amplifier speaker. Simpan deviasi relatif?'))v75LoopCapture();}),b('v75LoopToggle','INTERFACE CAL OFF',v75LoopToggle)),el('div',{className:'mut',textContent:'Dual input saja: split sinyal line-level identik ke dua lane, koreksi magnitude relatif; tidak mengukur fase atau latency interface. Tidak dipakai pada mic/internal. Koreksi harus diaktifkan ulang dan device/lane/Fs cocok.'})),
+  el('details',{id:'proCalMicFold',hidden:!proMActive('advanced'),open:!!proMeasureOpened.miccal,ontoggle:e=>{proMeasureOpened.miccal=e.target.open;}},el('summary',{textContent:'Mic / differential interface calibration'}),el('div',{className:'row'},field('Mic deviasi Hz / dB',cal),b('v75MicReset','RESET MIC CAL',()=>{if(!v71Session&&!mSession){mCal=[];mCalName='';v71Result=null;v71Offset=null;v75Plan=null;mRefresh();v75SetMessage('Mic calibration OFF.');}}),b('v75LoopSave','SAVE LOOPBACK CORRECTION',()=>{if(confirm('Konfirmasi kedua lane menerima sinyal LINE LEVEL identik, gain tetap, tanpa mikrofon dan tanpa output amplifier speaker. Simpan deviasi relatif?'))v75LoopCapture();}),b('v75LoopToggle','INTERFACE CAL OFF',v75LoopToggle)),el('div',{className:'mut',textContent:'Dual input saja: split sinyal line-level identik ke dua lane, koreksi magnitude relatif; tidak mengukur fase atau latency interface. Tidak dipakai pada mic/internal. Koreksi harus diaktifkan ulang dan device/lane/Fs cocok.'})),
   el('div',{className:'mut',textContent:proMActive('align','phase')?'Preview dengan dua trace PRE koheren. Apply hanya jika pengaman asli mengizinkan; trace historis hanya preview. Delay/polaritas tidak berubah otomatis.':proMActive('eq')?'Cut-only, maks 5 PEQ pada band kosong. Apply perlu STOP, link OUT OFF, trace PRE generator pink/white sesi dan konfigurasi sama, input processing OFF terkonfirmasi.':'PEQ cut-only pada band kosong, maks 5 filter. Apply hanya STOP, OUT link OFF, trace PRE generator pink/white sesi & konfigurasi sama, input processing OFF terkonfirmasi. Trace historis hanya preview. Alignment tidak auto invert.'}));
 }
 
@@ -6017,19 +6026,25 @@ function proMeasureReadiness(force=false){
  const now=performance.now();if(!force&&now-proMeasureReadyAt<250)return;proMeasureReadyAt=now;
  const mic=!!navigator.mediaDevices?.getUserMedia&&typeof Worker==='function'&&typeof AudioWorkletNode==='function';
  const c=v71Cfg.channel,internal=v71Cfg.mode==='internal',dual=v71Cfg.mode==='dual',items=[];
- items.push(['Mic / capture',mic?'ready':'wait',mic?'API SIAP':'HTTPS / API belum tersedia']);
+ items.push(['Mic / capture',mic?'ready':'wait',mic?'API tersedia · izin saat START':'Gunakan HTTPS / browser yang mendukung']);
  if(internal){
-  const live=running&&ctx?.state==='running'&&engineMode==='AudioWorklet'&&!recoveryReason,solo=!cfg[c][MUTE]&&!!cfg[1-c][MUTE],linear=!cfg[c][C_ON]&&!advEnabled(advancedSettings[c])&&!compLink[0],route=!!routing[c]?.some(x=>x.on);
+  const live=running&&ctx?.state==='running'&&engineMode==='AudioWorklet'&&!recoveryReason,solo=!cfg[c][MUTE]&&!!cfg[1-c][MUTE],linear=!cfg[c][C_ON]&&!advEnabled(advancedSettings[c])&&!compLink[0],route=v71Cfg.tap==='post'||!!routing[c]?.some((x,i)=>x.on&&!cfg[i+2][MUTE]);
+  const wide=!['sine','sweep'].includes($('kind').value),rateOK=!!ctx&&ctx.sampleRate>=32000&&ctx.sampleRate<=96000;
+  items.push(['Sample rate',!live?'na':rateOK?'ready':'wait',!live?'32–96 kHz saat DSP aktif':rateOK?ctx.sampleRate+' Hz':'Pilih 32–96 kHz di System']);
+  items.push(['Konfigurasi',!live?'na':v8ConfigReady()?'ready':'wait',!live?'START DSP dahulu':v8ConfigReady()?'DSP ACK':'Tunggu konfigurasi DSP']);
+  items.push(['Sinyal uji',wide?'ready':'wait',wide?'Broadband · cek level':'Gunakan pink noise, bukan sinus/sweep']);
   items.push(['DSP',live?'ready':'wait',live?'RUNNING':'START audio']);
   items.push(['OUT',solo?'ready':'wait',solo?'Satu OUT aktif':'Aktifkan satu OUT, mute lainnya']);
   items.push(['Dynamics',linear?'ready':'wait',linear?'Linear':'Nonaktifkan dynamics/link']);
-  items.push(['Routing',route?'ready':'wait',route?'Ada jalur':'Pilih sumber ke OUT']);
- }else if(dual)items.push(['Input','na',v71Cfg.refLane!==v71Cfg.micLane?'Lane terpisah · verifikasi saat START':'Pilih lane yang berbeda']);
+  items.push(['Routing',route?'ready':'wait',route?'Ada jalur referensi':'Aktifkan routing dan IN sumber']);
+ }else if(dual)items.push(['Input',v71Cfg.refLane!==v71Cfg.micLane?'ready':'wait',v71Cfg.refLane!==v71Cfg.micLane?'Lane terpisah · verifikasi saat START':'Pilih lane yang berbeda']);
  else items.push(['Sumber','na',running?'Audio utama aktif':'Sinyal dari speaker eksternal boleh']);
  const state=v71Session?.active?'LIVE':v71Session?'MEMBUKA MIC':mSession?'SNAPSHOT AKTIF':'SIAP MULAI';
  items.push(['Status',v71Session?.active?'ready':'na',state]);
  const key=JSON.stringify(items);if(root===proMeasureReadiness.node&&key===proMeasureReadiness.key)return;proMeasureReadiness.node=root;proMeasureReadiness.key=key;
  root.replaceChildren(...items.map(([label,state,value])=>el('span',{textContent:label+' · '+value})));
+ const summary=$('proMeasureNext');
+ if(summary){const waiting=items.filter(x=>x[1]==='wait');v5Text(summary,waiting.length?'Cek sebelum START: '+waiting.map(x=>x[0]).join(', ')+'.':v71Session?.active?'Pengukuran live · tunggu hasil stabil sebelum simpan trace.':'Kesiapan awal sesuai · klik START UKUR untuk validasi input.');}
  // el helper sets element attributes differently across versions; use direct dataset safely.
  for(let i=0;i<items.length;i++)root.children[i].dataset.state=items[i][1];
 }
@@ -6069,6 +6084,7 @@ function proPcMakePulse(fs,lo,hi){
  for(let i=0;i<L;i++)p[i]/=peak;return p;
 }
 let proPcMatchCache=null;
+function proPcPeriod(fs,pulseLength){return Math.min(Math.round(fs*.4),Math.floor((32768-pulseLength)/2));}
 function proPcMatch(x,p,fs,period){
  const bad=(reason,extra={})=>({sign:0,reason,...extra});
  if(!x||!p||p.length<5||x.length<p.length+period||!Number.isFinite(fs))return bad('Menunggu sampel mikrofon');
@@ -6077,9 +6093,9 @@ function proPcMatch(x,p,fs,period){
  const micDb=20*Math.log10(Math.max(1e-12,rms));if(rms<.00003)return bad('Sinyal mic terlalu pelan',{micDb});
  const L=p.length,N=x.length,n=mPow2(N+L-1);
  if(!proPcMatchCache||proPcMatchCache.n!==n||proPcMatchCache.p!==p){
-  const re=new Float64Array(n),im=new Float64Array(n);re.set(p);mFFT(re,im);let energy=0;for(const v of p)energy+=v*v;proPcMatchCache={n,p,re,im,energy};
+  const re=new Float64Array(n),im=new Float64Array(n);re.set(p);mFFT(re,im);let energy=0;for(const v of p)energy+=v*v;proPcMatchCache={n,p,re,im,energy,ar:new Float64Array(n),ai:new Float64Array(n),power:new Float64Array(N+1)};
  }
- const q=proPcMatchCache,ar=new Float64Array(n),ai=new Float64Array(n),power=new Float64Array(N+1);
+ const q=proPcMatchCache,ar=q.ar,ai=q.ai;if(q.power.length!==N+1)q.power=new Float64Array(N+1);const power=q.power;ar.fill(0);ai.fill(0);power[0]=0;
  let mean=0;for(const v of x)mean+=v;mean/=N;
  for(let i=0;i<N;i++){ar[i]=x[i]-mean;power[i+1]=power[i]+ar[i]*ar[i];}
  mFFT(ar,ai);
@@ -6092,8 +6108,8 @@ function proPcMatch(x,p,fs,period){
  // matching click is not established by a single arbitrary transient.
  const tolerance=Math.max(2,Math.round(fs*.002)),repeat=[];
  for(const dir of [-1,1]){
-  const center=at+dir*period;if(center-tolerance<0||center+tolerance>M)continue;
-  let best=-Infinity;for(let i=center-tolerance;i<=center+tolerance;i++)best=Math.max(best,sign*ar[i]);repeat.push(best/pk);
+  const center=at+dir*period;if(center<0||center>M)continue;
+  let best=-Infinity;for(let i=Math.max(0,center-tolerance);i<=Math.min(M,center+tolerance);i++)best=Math.max(best,sign*ar[i]);repeat.push(best/pk);
  }
  // Plot the significant lobe region, with the exact center sample
  // included. Avoid a wide decimated waveform missing a narrow impulse.
@@ -6106,7 +6122,7 @@ function proPcMatch(x,p,fs,period){
  for(let i=first;i<=last;i+=step)ids.push(i);if(!ids.includes(mid))ids.push(mid);if(!ids.includes(last))ids.push(last);ids.sort((a,b)=>a-b);
  for(const i of ids)plot.push([(i-first)/Math.max(1,last-first),p[i],(x[at+i]-mean)/Math.max(1e-12,localPeak)]);
  const data={micDb,score,ratio,prominence,plot,gain};
- if(score<.22||prominence<4||ratio<1.12||gain<.00005||repeat.some(v=>v<.18))return bad('Respons belum konsisten — dekatkan mic atau tambah level sedikit',data);
+ if(score<.22||prominence<4||ratio<1.12||gain<.00005||!repeat.length||repeat.some(v=>v<.18))return bad('Respons belum konsisten — dekatkan mic atau tambah level sedikit',data);
  return {sign,reason:'Pulsa terdeteksi',...data};
 }
 
@@ -6120,14 +6136,20 @@ const proPcVisible=()=>document.body?.dataset?.proTool==='phasecheck';
 function proPcSay(msg){proPcMsg=msg;v71Text('proPcStatus',msg);}
 function proPcMainIdle(){return !running&&!v434Starting&&!initPromise&&!v434SinkBusy&&!v6Closing&&!v669LineRequest&&(!ctx||ctx.state==='suspended'||ctx.state==='closed');}
 function proPcState(state,note){proPcResultState=state;proPcResultNote=note;proPcRefresh();}
+function proPcInvalidate(note='Pengaturan berubah · START TES untuk hasil baru.',state='idle',s=proPcSession){
+ proPcLast=null;if(s){s.plot=null;s.prev=0;s.streak=0;s.micDb=null;}
+ proPcState(state,note);
+}
 async function proPcDevices(quiet=false){
  if(proPcSession)return;
  try{
   if(!navigator.mediaDevices?.enumerateDevices)return;
   const ds=await v6Bound(()=>navigator.mediaDevices.enumerateDevices(),'Daftar perangkat');if(proPcSession||!proPcVisible())return;
   const list=k=>ds.filter(d=>d.kind===k&&d.deviceId&&d.deviceId!=='default').map((d,i)=>({id:d.deviceId,label:d.label||((k==='audioinput'?'Mic ':'Output ')+(i+1))}));
-  proPcInputs=list('audioinput');proPcOutputs=list('audiooutput');if(proPcDevice&&!proPcInputs.some(d=>d.id===proPcDevice))proPcDevice='';
+  proPcInputs=list('audioinput');proPcOutputs=list('audiooutput');const previousEndpoint=proPcDevice+'|'+proPcSink;
+  if(proPcDevice&&!proPcInputs.some(d=>d.id===proPcDevice))proPcDevice='';
   if(!['','@main'].includes(proPcSink)&&!proPcOutputs.some(d=>d.id===proPcSink))proPcSink='@main';
+  if(previousEndpoint!==proPcDevice+'|'+proPcSink)proPcInvalidate('Perangkat berubah · ukur ulang.');
   const i=$('proPcDevice'),o=$('proPcSink');if(!i||!o)return;
   i.replaceChildren(el('option',{value:'',textContent:'Default sistem'}),...proPcInputs.map(d=>el('option',{value:d.id,textContent:d.label})));i.value=proPcDevice;
   o.replaceChildren(el('option',{value:'@main',textContent:'Ikuti Audio Source'}),el('option',{value:'',textContent:'Default sistem'}),...proPcOutputs.map(d=>el('option',{value:d.id,textContent:d.label})));o.value=proPcSink;
@@ -6144,6 +6166,7 @@ function proPcEnd(s,msg,fail=false){
  if(s.worker){s.worker.onmessage=s.worker.onerror=null;s.worker.terminate();}
  if(s.workerURL)URL.revokeObjectURL(s.workerURL);
  if(s.context){s.context.onstatechange=null;if('onsinkchange' in s.context)s.context.onsinkchange=null;try{Promise.resolve(s.context.close()).catch(()=>{});}catch(_){}}
+ if(fail)proPcLast=null;
  proPcResultState=fail?'uncertain':proPcLast?.sign>0?'positive':proPcLast?.sign<0?'negative':'idle';
  proPcResultNote=fail?msg:proPcLast?.sign?'Hasil terakhir · tes berhenti.':'Tes berhenti.';
  proPcSay(msg);proPcRefresh();if(proPcVisible())void proPcDevices(true);
@@ -6156,8 +6179,8 @@ function proPcWorkerSource(){
 function proPcAccept(s,d){
  if(proPcSession!==s||s.phase!=='capture'||d.job!==s.pending)return;
  s.pending=0;clearTimeout(s.jobTimer);
- if(d.error){proPcLast=null;s.plot=null;s.prev=0;s.streak=0;proPcState('uncertain','Analisis gagal: '+d.error);return;}
- if(s.sentAt<s.validAfter||performance.now()-s.sentAt>1600){s.prev=0;s.streak=0;return;}
+ if(d.error){proPcInvalidate('Analisis gagal: '+d.error,'uncertain',s);return;}
+ if(s.sentAt<s.validAfter||performance.now()-s.sentAt>1600){proPcInvalidate('Menunggu sampel terbaru…','waiting',s);return;}
  const r=d.r||{};s.lastUpdate=performance.now();s.results++;s.micDb=r.micDb;s.plot=r.plot;
  if(r.sign!==s.prev){s.prev=r.sign;s.streak=1;}else s.streak++;
  // Two successive matching snapshots; no stale definite sign during transition.
@@ -6178,16 +6201,17 @@ function proPcAnalyzeTick(s){
    s.jobTimer=setTimeout(()=>{if(proPcSession!==s)return;proPcFallback(s,'Analisis worker lambat; beralih ke analisis lokal.');},3500);
    s.worker.postMessage(d,[x.buffer]);
   }else{proPcAccept(s,{job,r:proPcMatch(x,s.pulse,s.fs,s.period)});}
- }catch(e){s.pending=0;proPcState('uncertain','Analisis gagal: '+e.message);}
+ }catch(e){s.pending=0;clearTimeout(s.jobTimer);proPcInvalidate('Analisis gagal: '+e.message,'uncertain',s);}
 }
 function proPcFallback(s,msg){
  if(proPcSession!==s)return;clearTimeout(s.jobTimer);s.pending=0;
  if(s.worker){s.worker.onmessage=s.worker.onerror=null;s.worker.terminate();s.worker=null;}
- if(s.workerURL){URL.revokeObjectURL(s.workerURL);s.workerURL=null;}s.sentPulse=false;proPcSay(msg);
+ if(s.workerURL){URL.revokeObjectURL(s.workerURL);s.workerURL=null;}s.sentPulse=false;proPcInvalidate('Menunggu analisis baru…','waiting',s);proPcSay(msg);
 }
 function proPcLevel(db){
- proPcDb=clamp(Number.isFinite(db)?db:-20,-40,-6);const s=proPcSession;
- if(s?.gain&&s.context.state==='running'){const t=s.context.currentTime;s.gain.gain.cancelScheduledValues(t);s.gain.gain.setTargetAtTime(10**(proPcDb/20),t,.025);s.validAfter=performance.now()+1000;s.prev=0;s.streak=0;proPcLast=null;if(s.phase==='capture'){proPcResultState='waiting';proPcResultNote='Level berubah · menunggu respons pulsa baru.';}}
+ const next=clamp(Number.isFinite(db)?db:-20,-40,-6);proPcDb=next;const s=proPcSession;
+ if(s?.gain&&s.context.state==='running'){const t=s.context.currentTime;s.gain.gain.cancelScheduledValues(t);s.gain.gain.setTargetAtTime(10**(proPcDb/20),t,.025);s.validAfter=performance.now()+1000;if(s.phase==='capture')proPcInvalidate('Level berubah · menunggu respons pulsa baru.','waiting',s);}
+ else if(!s)proPcInvalidate();
  proPcRefresh();
 }
 async function proPcStart(withMic=true){
@@ -6212,8 +6236,8 @@ async function proPcStart(withMic=true){
   else s.routeNote=sink?'output sistem (pilihan khusus tidak didukung)':'output sistem';
   check();s.fs=own.sampleRate;
   const [lo,hi]=PRO_PC_RANGES[proPcRange];s.pulse=proPcMakePulse(s.fs,lo,Math.min(hi,s.fs*.47));
-  // Analyser snapshot always spans >= one complete pulse+period, even at 96 kHz.
-  s.period=Math.min(Math.round(s.fs*.4),Math.floor((32768-s.pulse.length)*.84));
+  // Analyser snapshot spans >= two periods plus a complete pulse, even at 96 kHz.
+  s.period=proPcPeriod(s.fs,s.pulse.length);
   if(s.period<s.pulse.length+Math.round(s.fs*.02))throw Error('Rentang pulsa tidak didukung pada sample rate ini.');
   const buffer=own.createBuffer(2,s.period,s.fs);
   for(let c=0;c<2;c++)if(proPcSide==='b'||proPcSide===(c?'r':'l'))buffer.getChannelData(c).set(s.pulse);
@@ -6268,7 +6292,7 @@ function proPcToolbar(){
 }
 function proPcTick(){
  const s=proPcSession,now=performance.now();
- if(s?.phase==='capture'&&s.lastUpdate&&now-s.lastUpdate>2500&&proPcLast){proPcLast=null;s.prev=0;s.streak=0;proPcState('waiting','Menunggu hasil terbaru…');}
+ if(s?.phase==='capture'&&s.lastUpdate&&now-s.lastUpdate>2500&&(proPcLast||s.plot))proPcInvalidate('Menunggu hasil terbaru…','waiting',s);
  // Live graphs maintain native refresh; labels and control state only need
  // refresh on state transitions or at 8 Hz, not every physical display frame.
  if(now-proPcUiAt>=125){proPcUiAt=now;proPcRefresh();}
@@ -6297,6 +6321,14 @@ function proPcCanvasPrepare(id){
  const g=cv.getContext('2d');if(!g)return null;g.setTransform(d,0,0,d,0,0);g.fillStyle='#090b0e';g.fillRect(0,0,w,h);return {g,w,h};
 }
 let proPcSpectrumStamp='',proPcWaveStamp='';
+const proPcBinCache=new Map();
+function proPcSpectrumBins(width,fs,fft,lo,hi,len){
+ const key=[width,fs,fft,lo,hi,len].join('|');if(proPcBinCache.has(key))return proPcBinCache.get(key);
+ const bins=new Int32Array((Math.floor(width)+1)*2),hz=fs/fft;
+ for(let i=0;i<=width;i++){const f=lo*(hi/lo)**(i/width),f2=lo*(hi/lo)**((i+1)/width),j=Math.floor(f/hz);bins[i*2]=j;bins[i*2+1]=Math.min(len,Math.max(j+1,Math.ceil(f2/hz)));}
+ if(proPcBinCache.size>=8)proPcBinCache.delete(proPcBinCache.keys().next().value);
+ proPcBinCache.set(key,bins);return bins;
+}
 function proPcSpectrumDraw(){
  const cv=$('proPcSpectrum'),s=proPcSession,live=!!s?.refAnalyser;if(!cv)return;
  const key=[cv.clientWidth,cv.clientHeight,v5Dpr(),proPcRange,live].join('|');if(!live&&cv===proPcSpectrumNode&&key===proPcSpectrumStamp)return;proPcSpectrumNode=cv;proPcSpectrumStamp=key;
@@ -6305,20 +6337,21 @@ function proPcSpectrumDraw(){
  const band=PRO_PC_RANGES[proPcRange];g.fillStyle='#162a27';g.fillRect(fx(band[0]),T,fx(Math.min(hi,band[1]))-fx(band[0]),B-T);g.font='11px system-ui';
  for(let v=0;v>=floor;v-=20){g.fillStyle='#293542';g.fillRect(L,fy(v),R-L,1);g.fillStyle='#bbc4ca';g.fillText(String(v),4,fy(v)+4);}
  for(const f of [20,50,100,200,500,1000,2000,5000,10000,20000]){if(f>hi)continue;g.fillStyle='#293542';g.fillRect(fx(f),T,1,B-T);if(w>440||[20,100,500,1000,5000,20000].includes(f)){g.fillStyle='#bbc4ca';g.fillText(f>=1000?f/1000+'k':String(f),Math.min(R-20,fx(f)),B+15);}}
- const trace=(a,buf,color)=>{if(!a||!buf)return;try{a.getFloatFrequencyData(buf);}catch(_){return;}g.strokeStyle=color;g.lineWidth=1.5;g.beginPath();const hz=fs/a.fftSize;
-  for(let i=0;i<=R-L;i++){const f=lo*(hi/lo)**(i/(R-L)),f2=lo*(hi/lo)**((i+1)/(R-L)),j=Math.floor(f/hz),end=Math.min(buf.length,Math.max(j+1,Math.ceil(f2/hz)));let v=floor;for(let k=j;k<end;k++)if(Number.isFinite(buf[k]))v=Math.max(v,buf[k]);if(i===0)g.moveTo(L+i,fy(v));else g.lineTo(L+i,fy(v));}g.stroke();};
+ const trace=(a,buf,color)=>{if(!a||!buf)return;try{a.getFloatFrequencyData(buf);}catch(_){return;}g.strokeStyle=color;g.lineWidth=1.5;g.beginPath();
+  const bins=proPcSpectrumBins(R-L,fs,a.fftSize,lo,hi,buf.length);
+  for(let i=0;i<bins.length/2;i++){let v=floor;for(let k=bins[i*2];k<bins[i*2+1];k++)if(Number.isFinite(buf[k]))v=Math.max(v,buf[k]);if(i===0)g.moveTo(L+i,fy(v));else g.lineTo(L+i,fy(v));}g.stroke();};
  if(live){trace(s.refAnalyser,s.specRef,'#67a4ff');trace(s.micAnalyser,s.specMic,'#56e797');}else{g.fillStyle='#b9c4cc';g.fillText('Spectrum live saat pulsa / mic aktif',L+8,T+23);}
 }
 function proPcWaveDraw(){
  const cv=$('proPcWave'),s=proPcSession,r=s?.plot||proPcLast?.plot;if(!cv)return;
- const key=[cv.clientWidth,cv.clientHeight,v5Dpr(),s?.results||0,proPcResultState,r?.length||0].join('|');if(cv===proPcWaveDraw.cv&&key===proPcWaveStamp)return;proPcWaveDraw.cv=cv;proPcWaveStamp=key;
+ const key=[cv.clientWidth,cv.clientHeight,v5Dpr(),s?.results||0,proPcResultState,r?.length||0].join('|');if(cv===proPcWaveDraw.cv&&key===proPcWaveStamp&&proPcWaveDraw.plot===r)return;proPcWaveDraw.cv=cv;proPcWaveDraw.plot=r;proPcWaveStamp=key;
  const f=proPcCanvasPrepare('proPcWave');if(!f)return;const {g,w,h}=f,L=9,R=w-9,T=9,B=h-9;g.fillStyle='#36414b';g.fillRect(L,(T+B)/2,R-L,1);
  if(!r?.length){g.fillStyle='#b9c4cc';g.font='11px system-ui';g.fillText('Belum ada respons pulsa',L+8,T+19);return;}
  for(const [j,color] of [[1,'#67a4ff'],[2,'#56e797']]){g.strokeStyle=color;g.lineWidth=1.5;g.beginPath();for(let i=0;i<r.length;i++){const x=L+r[i][0]*(R-L),y=T+(1-clamp(r[i][j],-1,1))*.5*(B-T);if(!i)g.moveTo(x,y);else g.lineTo(x,y);}g.stroke();}
 }
 function proPhaseCheckerView(){
  const b=(id,label,fn,cls='')=>el('button',{id,type:'button',textContent:label,onclick:fn,className:cls});
- const select=(id,label,data,val,change)=>{const a=el('select',{id,ariaLabel:label},...data.map(([k,v])=>el('option',{value:k,textContent:v})));a.value=val;a.onchange=()=>{if(!proPcSession)change(a.value);};return field(label,a);};
+ const select=(id,label,data,val,change)=>{const a=el('select',{id,ariaLabel:label},...data.map(([k,v])=>el('option',{value:k,textContent:v})));a.value=val;a.onchange=()=>{if(!proPcSession&&!proPcBoot&&a.value!==val){val=a.value;change(a.value);proPcInvalidate();}};return field(label,a);};
  const level=el('input',{id:'proPcDb',type:'range',min:-40,max:-6,step:1,value:proPcDb,ariaLabel:'Level puncak pulsa dBFS',oninput:e=>proPcLevel(+e.target.value)});
  return [el('section',{id:'proPcRoot',className:'pro-anal-panel'},
  el('div',{className:'pro-anal-head'},el('h3',{textContent:'PHASE CHECKER · DIRECT PULSE'}),el('span',{className:'mut',textContent:'Bypass DSP · output langsung'})),
@@ -6375,6 +6408,7 @@ function v71View(){
    f('','Coherence mask',sel('v71Mask','mask',[[.3,'30%'],[.5,'50%'],[.7,'70%'],[.85,'85%'],[.95,'95%']],v71Options)),check('v71Peak','peakHold','RTA peak hold',()=>v71DrawKey='')),el('div',{className:'mut',textContent:'FFT lebih besar memberi resolusi frekuensi lebih rapat, dengan beban lebih tinggi. Coherence hanya berlaku untuk transfer function.'})),
   proMOnly(proMDetail('check','Cek kesiapan pengukuran (output, routing, pemrosesan)',v8PreflightView()),'align','eq','phase','advanced'),
   el('div',{id:'proMeasureReady',className:'pro-m-ready',ariaLabel:'Kesiapan pengukuran'}),
+  el('div',{id:'proMeasureNext',className:'pro-m-next',role:'status',textContent:'Periksa kesiapan sebelum START UKUR.'}),
   el('div',{className:'row v71-actions'},b('v71Start','▶ START UKUR',v71Start,'on'),b('v71Stop','■ STOP UKUR',()=>{v71Stop('Measurement STOP');proMeasureMsg='';v71Text('proMeasureMsg','');}),b('v71Reset','RESET AVERAGE',()=>v71Reset())),
   el('div',{id:'v71Status',className:'v71-status',role:'status',textContent:v71Status}),el('div',{id:'v71DeviceInfo',className:'mut',textContent:'Input belum aktif.'}),
   el('div',{className:'v71-readouts'},...['REF dBFS','MIC dBFS','FFT / AVERAGES','COHERENT BANDS'].map((t,i)=>el('div',{hidden:proMActive('rta','sub','spl')&&(i===0||i===3)},el('small',{textContent:t}),el('strong',{id:'v71Read'+i,textContent:'—'})))),
@@ -6400,11 +6434,15 @@ function v71Frame(){
  proMeasureReadiness();v75DrawCurve();proPairDraw();const cv=$('v71Canvas');if(!cv||document.hidden||!v668Visible('v71Canvas',cv)||v41Mobile()&&v41Page!=='process')return;
  const stored=!v71Session?v71Memory.find(t=>t.id===v71Cfg.compare):null,r=stored||v71Result,s=v71Session,d=v5Dpr(),w=cv.clientWidth,h=cv.clientHeight;if(w<100||h<100)return;
  const fmt=(v,n=1)=>Number.isFinite(v)?v.toFixed(n):'—';
+ const offset=v71Offset?.db,unit=Number.isFinite(offset)?' dB SPL':' dBFS',read=v=>Number.isFinite(v)?(v+(offset??0)).toFixed(1)+unit:'—';
+ const readAt=performance.now();if(v71Frame.readNode!==cv||v71Frame.readResult!==r||v71Frame.readOffset!==offset||!Number.isFinite(v71Frame.readAt)||readAt-v71Frame.readAt>=100){
+ v71Frame.readNode=cv;v71Frame.readResult=r;v71Frame.readOffset=offset;v71Frame.readAt=readAt;
  v71Text('v71DeviceInfo',s?.active?'Capture '+s.context.sampleRate+' Hz · channels '+(s.actualChannels??'tidak dilaporkan')+' · '+(s.browserProcessingKnown?'AGC/NS/AEC terkonfirmasi OFF':'status pemrosesan input tidak lengkap')+' · dropped '+s.drops+(s.interfaceActive?' · Interface cal ON':''):stored?'STORED TRACE · '+stored.name:'Input tidak aktif.');
  v71Text('v71Read0',fmt(r?.refRms));v71Text('v71Read1',fmt(r?.micRms));
  v71Text('v71Read2',r?.n?r.n+' / '+r.frames+(r.effective?' (EW '+r.effective.toFixed(1)+')':''):'—');v71Text('v71Read3',r?.bands?(r.goodBands??r.bands.filter(b=>b.db!==null).length)+' / '+r.bands.length+(r.seconds?' · '+r.seconds.toFixed(1)+' s':''):'—');
- const spl=r?.spl,offset=v71Offset?.db,unit=Number.isFinite(offset)?' dB SPL':' dBFS',read=v=>Number.isFinite(v)?(v+(offset??0)).toFixed(1)+unit:'—';
+ const spl=r?.spl;
  v71Text('v71SplRead',spl?'Z '+read(spl.z)+'  ·  A '+read(spl.a)+'  ·  C '+read(spl.c)+'  ·  Fast '+read(spl.fast)+'  ·  Slow '+read(spl.slow)+'  ·  Leq Z '+read(spl.leq)+'  ('+fmt(spl.seconds,0)+' s)'+(s&&!s.browserProcessingKnown?' • browser tidak mengonfirmasi semua DSP input OFF':''):'dBFS digital; SPL belum terkalibrasi.');
+ }
  const tab=v71Cfg.tab,cmp=v71Memory.find(m=>m.id===v71Cfg.compare),same=cmp&&!stored&&r?.fs===cmp.fs&&r?.n===cmp.n&&r?.div===cmp.div&&s?.mode===cmp.mode&&v75Scope(s)===cmp.scope&&(tab!=='phase'||v71Cfg.phase==='total'||r.lag===cmp.lag)&&(cmp.mode!=='internal'||s.channel===cmp.channel&&s.tap===cmp.tap)&&cmp.cal===v75Hash(s.calKey||''),key=[w,h,d,tab,v71Cfg.phase,v71Cfg.peakHold,v71Cfg.targetOn,v71Cfg.target,v71Cfg.slope,v71Cfg.compare,offset].join('|');
  if(!stored&&r?.bands?.length&&r!==v71LastSpecResult){const cfg=[r.fs,r.div,r.bands.length].join('|');if(cfg!==v71SpecConfig){v71SpecConfig=cfg;v71Spectro=[];}v71LastSpecResult=r;v71Spectro.push(r.bands.map(b=>b.rta));if(v71Spectro.length>90)v71Spectro.shift();}
  if(v71PaintNode===cv&&v71DrawKey===key&&v71Frame.last===r)return;v71PaintNode=cv;v71DrawKey=key;v71Frame.last=r;
@@ -6801,10 +6839,10 @@ function proTargetPresets(){
 }
 function proCalView(){
  const old=v3CalView();
- const go=(key)=>{if(v71Session||mSession)return notice('STOP UKUR terlebih dahulu.','warn');const n=[...$('proRail').querySelectorAll('.proNav')].find(n=>n.dataset.page==='tools'&&n.dataset.module==='7');n?.click();proMeasureChoose(key);};
+ const go=(key)=>{if(v71Session||mSession)return notice('STOP UKUR terlebih dahulu.','warn');if(key==='advanced')proMeasureOpened.miccal=true;const n=[...$('proRail').querySelectorAll('.proNav')].find(n=>n.dataset.page==='tools'&&n.dataset.module==='7');n?.click();proMeasureChoose(key);if(key==='advanced'){const fold=$('proCalMicFold');if(fold){fold.open=true;proMeasureOpened.miccal=true;fold.scrollIntoView?.({block:'start',behavior:'auto'});}}};
  return [el('section',{className:'pro-anal-panel'},el('h3',{textContent:'Calibration · pilih kebutuhan'}),el('div',{className:'pro-cal-cards'},
  el('button',{className:'pro-cal-card',type:'button',onclick:()=>go('spl')},el('strong',{textContent:'SPL meter'}),el('small',{textContent:'Referensi SPL fisik yang diketahui; tanpa referensi tampil dBFS.'})),
- el('button',{className:'pro-cal-card',type:'button',onclick:()=>go('advanced')},el('strong',{textContent:'Mic / interface'}),el('small',{textContent:'File kalibrasi mikrofon dan interface; buka Measurement Lanjutan.'})),
+ el('button',{id:'proCalMicShortcut',className:'pro-cal-card',type:'button',onclick:()=>go('advanced')},el('strong',{textContent:'Mic / interface'}),el('small',{textContent:'File kalibrasi mikrofon dan interface; buka Measurement Lanjutan.'})),
  el('button',{className:'pro-cal-card',type:'button',onclick:()=>go('align')},el('strong',{textContent:'Delay speaker'}),el('small',{textContent:'Ukur arrival dan bandingkan trace; preview sebelum Apply.'}))),
  el('p',{className:'mut',textContent:'Kalibrasi tidak diperlukan untuk sekadar mendengarkan DSP. Nilai akustik absolut dan voltase perlu instrumen referensi.'})),
  el('details',{className:'pro-anal-panel',open:false},el('summary',{textContent:'Pengaturan manual level / voltase / jarak (lanjutan)'}),...old)];
@@ -7149,7 +7187,10 @@ function proDial(p,c,label){
  knob.setAttribute('role','slider');knob.setAttribute('aria-label',NM[c]+' '+label);
  knob.setAttribute('aria-valuemin',displayParam(p,d.mn));knob.setAttribute('aria-valuemax',displayParam(p,max));
  const num=control(p,c);num.id='proDialValue'+p;knob.id='proDial'+p;const write=v=>{if(v3Locked||c!==ch)return;wsEditF(c,p,d.k===0?Math.round(v):v);changed('param:'+c+':'+p);paint();};
- const paint=()=>{const v=cfg[c][p],t=norm(v);knob.style.setProperty?.('--dial-angle',String(-135+270*t)+'deg');knob.style.setProperty?.('--dial-fill',String(t*270)+'deg');knob.setAttribute('aria-valuenow',isSlope?6*XO_ORDER[v]:displayParam(p,v));if(isSlope){knob.setAttribute('aria-valuemin',6*XO_ORDER[allowed()[0]]);knob.setAttribute('aria-valuemax',48);xoSyncSelect(num,p,c);num.value=String(v);}if(d.k===0)knob.setAttribute('aria-valuetext',d.l[v]);};
+ let lastDialPaint='';
+ const paint=()=>{const v=cfg[c][p],t=norm(v),key=[v,t,isSlope?allowed().join(','):''].join('|');
+  if(key===lastDialPaint)return;lastDialPaint=key;
+  knob.style.setProperty?.('--dial-angle',String(-135+270*t)+'deg');knob.style.setProperty?.('--dial-fill',String(t*270)+'deg');v668Attr(knob,'aria-valuenow',isSlope?6*XO_ORDER[v]:displayParam(p,v));if(isSlope){v668Attr(knob,'aria-valuemin',6*XO_ORDER[allowed()[0]]);v668Attr(knob,'aria-valuemax',48);xoSyncSelect(num,p,c);num.value=String(v);}if(d.k===0)v668Attr(knob,'aria-valuetext',d.l[v]);};
  let drag=null;
  knob.onpointerdown=e=>{if(v3Locked||(e.button!==undefined&&e.button!==0))return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:norm(cfg[c][p])};knob.setPointerCapture(e.pointerId);};
  knob.onpointermove=e=>{if(drag&&drag.id===e.pointerId)write(val(drag.t+((drag.y-e.clientY)+(e.clientX-drag.x)*.6)/180));};
@@ -8575,7 +8616,7 @@ body[data-pro-tool="phasecheck"] #proMobileStart:disabled,body[data-pro-tool="ph
 @media(max-width:360px){#proMeasurement .v71-controls{grid-template-columns:1fr!important}#proPcRoot .pro-pc-level{flex-wrap:wrap}#proPcRoot .pro-pc-level input{min-width:120px}}
 @media(prefers-reduced-motion:reduce){#proMeasurement .pro-m-mode,#proPcRoot .pro-pc-main-result,.proNav,#ed>button{transition:none!important}}
 </style><script id="proRelease200">/* Release evaluation: no preset, personal identifiers, media names or raw audio. */
-const PRO_RELEASE=Object.freeze({version:'2.0.0',stage:'DEV',build:3,token:'V2.0.0-DEV-B003',core:'9.8.0'});
+const PRO_RELEASE=Object.freeze({version:'2.0.0',stage:'FINAL',build:5,token:'V2.0.0-FINAL',core:'9.8.0'});
 function proDevReport(){
  const safe=v=>Number.isFinite(v)?v:null;
  const s=proPcSession;const c=ctx?.state;
@@ -8592,10 +8633,10 @@ function proDevReport(){
 }
 function proDevReportInit(){
  const b=$('proDiagnosticsExport');if(!b)return;
- b.onclick=()=>{try{pDownload('ZURA-PRO-V2.0.0-DEV-B003-diagnostics.json',proDevReport());v71Text('proDiagnosticsResult','Laporan dibuat. Kirim bersama deskripsi kendala dan screenshot bila diperlukan.');}catch(e){v71Text('proDiagnosticsResult','Laporan gagal dibuat: '+e.message);}};
+ b.onclick=()=>{try{pDownload('ZURA-PRO-V2.0.0-FINAL-diagnostics.json',proDevReport());v71Text('proDiagnosticsResult','Laporan dibuat. Kirim bersama deskripsi kendala dan screenshot bila diperlukan.');}catch(e){v71Text('proDiagnosticsResult','Laporan gagal dibuat: '+e.message);}};
 }
 proDevReportInit();
-</script><style id="proB003">#proRail .proNav[data-module="7"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2012h3l2-7%204%2014%204-11%202%204h3%22%2F%3E%3Cpath%20d%3D%22M3%203v18h18%22%2F%3E%3C%2Fsvg%3E")}#proRail .proNav[data-module="9"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%207h16M4%2012h16M4%2017h16%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%227%22%20r%3D%222%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2212%22%20r%3D%222%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2217%22%20r%3D%222%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E")}#proRail .proNav[data-page="phasecheck"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M6%2012h4m-2-2v4m6-2h4%22%2F%3E%3C%2Fsvg%3E")}#proRail .proNav[data-page="workspace"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%209h18M10%209v12%22%2F%3E%3C%2Fsvg%3E")}/* Larger typography for operator controls, not global page enlargement. */
+</script><style id="proB005">#proRail .proNav[data-module="7"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2012h3l2-7%204%2014%204-11%202%204h3%22%2F%3E%3Cpath%20d%3D%22M3%203v18h18%22%2F%3E%3C%2Fsvg%3E")}#proRail .proNav[data-module="9"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%207h16M4%2012h16M4%2017h16%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%227%22%20r%3D%222%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2212%22%20r%3D%222%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2217%22%20r%3D%222%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E")}#proRail .proNav[data-page="phasecheck"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M6%2012h4m-2-2v4m6-2h4%22%2F%3E%3C%2Fsvg%3E")}#proRail .proNav[data-page="workspace"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%209h18M10%209v12%22%2F%3E%3C%2Fsvg%3E")}/* Larger typography for operator controls, not global page enlargement. */
 body[data-pro-page="channel"][data-v41-page] .v62-screen>.module-tabs>button:not([hidden]),
 body[data-pro-page="channel"] .module-tabs button:not([data-v802-state]){
  font-size:clamp(13px,1.02vw,16px)!important;font-weight:800!important;line-height:1.25!important;letter-spacing:0!important;min-height:46px!important;white-space:normal!important;overflow-wrap:normal!important;
@@ -8641,8 +8682,8 @@ body[data-pro-page] #wsPanel .ws-link-group{grid-column:1/-1;display:grid!import
  #wsPanel .ws-link-options label{min-height:43px}
 }
 @media(max-width:360px){#wsPanel .ws-link-options{grid-template-columns:minmax(0,1fr)}}
-</style><style id="proMobileB003">
-/* B003 — keep DSP titles and control groups independent at every viewport. */
+</style><style id="proMobileB005">
+/* B005 — keep DSP titles and control groups independent at every viewport. */
 body[data-pro-page] #ed .pro-dsp-head>h3,
 body[data-pro-page] #ed .pro-block-title>h3,
 body[data-pro-page] #ed .pro-ch-head>h3{
@@ -8721,7 +8762,53 @@ body[data-pro-page] #ed .pro-head-controls .pro-comp-head-status{overflow-wrap:b
 @media(max-width:340px){
  body[data-pro-page] #ed .pro-advanced-pane .pro-section{grid-template-columns:minmax(0,1fr)}
 }
-</style><script>
+</style>
+<style id="proFinalB005">
+/* Stable, responsive panels: preserve ZURA custom theme and status colors. */
+body[data-pro-page] #ed .pro-dsp-head,body[data-pro-page] #ed .pro-block-title,body[data-pro-page] #ed .v71-heading{min-width:0;flex-wrap:wrap;gap:10px}
+body[data-pro-page] #ed .pro-head-controls>*{max-width:100%;min-width:0}
+body[data-pro-page] #ed .pro-dsp-head h3,body[data-pro-page] #ed .pro-block-title h3,#proPcRoot .pro-anal-head h3{word-break:normal!important;overflow-wrap:break-word!important;white-space:normal!important}
+#proMeasurement .pro-m-next{background:var(--zura-c202329,#202329);border:1px solid var(--zura-c747b83,#747b83);border-radius:6px;padding:10px 12px;font-size:13px;line-height:1.45;color:#fff}
+#proMeasurement .pro-m-ready{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,100%),1fr));gap:7px}
+#proMeasurement .pro-m-ready>span{min-width:0;white-space:normal;overflow-wrap:break-word;line-height:1.4}
+#proMeasurement .pro-m-mode small{font-size:12px;font-weight:600;line-height:1.4}
+#proMeasurement .pro-m-mode strong{font-size:15px}
+#proMeasurement .v71-status,#proPcRoot .pro-anal-status{line-height:1.5;overflow-wrap:break-word}
+#proMeasurement .v71-heading h3,#proPcRoot .pro-anal-head h3{font-size:16px!important;font-weight:800;line-height:1.35}
+#proPcRoot .pro-pc-main-result{min-width:0;overflow-wrap:break-word}
+#proPcRoot .pro-pc-reference span{overflow-wrap:break-word!important;line-height:1.45}
+#proPcRoot .pro-pc-smallbar>*{min-width:0;overflow-wrap:break-word}
+#proCalMicFold{scroll-margin-top:100px;overflow-wrap:break-word}
+#proCalMicFold>.row{flex-wrap:wrap;gap:8px}
+#proCalMicFold input,#proCalMicFold select,#proCalMicFold button{max-width:100%;min-width:0}
+.pro-cal-card{min-width:0;white-space:normal!important;word-break:normal;overflow-wrap:break-word}
+.pro-cal-card strong{font-size:16px!important;font-weight:800}
+.pro-cal-card small{font-size:13px!important;line-height:1.45}
+
+body[data-pro-page] button.pro-m-mode,body[data-pro-page] .module-tabs button,body[data-pro-page] .pro-subtabs button,body[data-pro-page] #proRail .proNav{transition:background-color .12s ease,border-color .12s ease,box-shadow .12s ease,color .12s ease}
+body[data-pro-page] .module-tabs button:focus-visible,body[data-pro-page] .pro-subtabs button:focus-visible,body[data-pro-page] #proRail button:focus-visible,body[data-pro-page] #ed .pro-dial:focus-visible{outline:2px solid var(--zura-theme-accent,#ff931e);outline-offset:2px}
+@media(max-width:760px){
+ #proMeasurement .v71-controls{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #proMeasurement .v71-controls>*,#proMeasurement .v71-sub .row>*{min-width:0;max-width:100%;word-break:normal}
+ #proMeasurement .v71-controls label,#proMeasurement .v71-sub label{font-size:13px!important;line-height:1.4;white-space:normal}
+ #proMeasurement select,#proMeasurement input:not([type=checkbox]):not([type=range]):not([type=file]),#proPcRoot select{font-size:16px!important;min-height:44px}
+ #proMeasurement .v71-actions button,#proPcRoot .pro-pc-actions button,#proPcRoot .pro-pc-reference button{min-height:44px}
+ #proMeasurement .v71-readouts{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ #proMeasurement .v71-readouts strong{overflow-wrap:break-word;white-space:normal}
+ #proMeasurement .pro-m-mode{min-height:82px}
+ #proMeasurement .pro-m-mode:last-child{min-height:56px}
+ #proMeasurement .pro-m-guide ol{font-size:13px}
+ #proMeasurement .pro-m-fold summary{font-size:14px;line-height:1.45}
+ #proPcRoot .pro-anal-head{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+ #proPcRoot .pro-pc-smallbar{flex-wrap:wrap;gap:6px}
+ #proPcRoot .pro-pc-simple-controls>label:last-child{grid-column:1/-1}
+ #proPcRoot .pro-pc-main-result strong{font-size:clamp(23px,6.5vw,38px)!important}
+ body[data-pro-page="source"] #sourceControls button,body[data-pro-page="source"] #sourceControls select{min-height:42px}
+}
+@media(max-width:350px){#proMeasurement .v71-controls,#proMeasurement .pro-m-modes,#proPcRoot .pro-pc-simple-controls{grid-template-columns:minmax(0,1fr)!important}}
+@media(prefers-reduced-motion:reduce){body[data-pro-page] button.pro-m-mode,body[data-pro-page] .module-tabs button,body[data-pro-page] .pro-subtabs button,body[data-pro-page] #proRail .proNav{transition:none}}
+</style>
+<script>
 (function(){
  const status=document.getElementById('proPwaStatus'),install=document.getElementById('proInstallPwa'),check=document.getElementById('proCheckPwa'),update=document.getElementById('proUpdatePwa');
  if(!status||!install||!check)return;
@@ -8748,7 +8835,7 @@ body[data-pro-page] #ed .pro-head-controls .pro-comp-head-status{overflow-wrap:b
     channel.port1.onmessage=e=>{clearTimeout(timer);resolve(e.data);channel.port1.close();};
     navigator.serviceWorker.controller.postMessage({type:'ZURA_OFFLINE_CHECK'},[channel.port2]);
    });
-   msg(result?.ready&&result?.release==='V2.0.0_DEV_B003'?'OFFLINE SIAP · V2.0.0 DEV B003'+(installed()?' · terinstal':''):result?.ready&&result.release?'Build cache berbeda. STOP suara lalu buka ulang aplikasi.':'Offline belum terverifikasi; buka ulang saat suara berhenti.');
+   msg(result?.ready&&result?.release==='V2.0.0_FINAL'?'OFFLINE SIAP · V2.0.0 FINAL'+(installed()?' · terinstal':''):result?.ready&&result.release?'Build cache berbeda. STOP suara lalu buka ulang aplikasi.':'Offline belum terverifikasi; buka ulang saat suara berhenti.');
   }catch(e){msg('Status offline tidak dapat diverifikasi.');}
  }
  check.addEventListener('click',verifyOffline);

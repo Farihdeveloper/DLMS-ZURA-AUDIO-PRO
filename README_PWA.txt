@@ -1,6 +1,8 @@
-ZURA AUDIO PRO V2.0.0 DEV · BUILD 003 — PWA OFFLINE
-1 Januari 2027
+ZURA AUDIO PRO V2.0.0 FINAL — PWA OFFLINE
+2 Januari 2027
 DSP core ZURA DLMS V9.8.0 · 2 input × 2 output
+Rilis final berdasarkan B005, tanpa perubahan DSP atau fitur.
+Pengujian perangkat fisik, latensi dan instalasi aktual belum terverifikasi.
 
 PAKAI SEBAGAI PWA (ANDROID / TABLET / iOS)
 1. Ekstrak ZIP seluruhnya. Jangan hanya buka index.html melalui file://.
@@ -24,7 +26,20 @@ Buka http://localhost:8080/ pada Chrome/Edge. HTTPS diperlukan untuk
 akses dari smartphone melalui jaringan; http://alamat-IP-LAN biasa
 bukan secure context PWA. Paket versi ini belum dipublikasikan; gunakan origin GitHub Pages yang sudah ada.
 
-PENYEMPURNAAN V2.0.0 DEV B003
+FINAL OPTIMIZATION & STABILITY — BUILD 005
+- Basis B003; player link YouTube eksperimental B004 tidak diteruskan. Share Tab desktop tetap.
+- Pilih sumber berbeda saat RUNNING -> STOP, cek level/output, START ulang manual.
+- Meter LED: hysteresis visual 0.22 dB; readout audio tetap aktual.
+- Rotary: skip repaint nilai/opsi yang sama; cache pemetaan bin Phase Checker.
+- Phase Checker: minimal dua pulsa per snapshot + dua pembacaan konsisten, reuse FFT workspace, invalidasi hasil lama saat perubahan/timeout.
+- Measurement: cek sample rate, ACK, sumber broadband, routing dan input secara eksplisit.
+- Layout mobile: kontrol measurement/phase lebih mudah dibaca; area sentuh 44 px.
+- Calibration: shortcut Mic/interface membuka langsung panel kalibrasi, tanpa mengubah DSP.
+- Evaluasi digital, bukan jaminan audio/latensi fisik atau 60 fps di perangkat.
+- PASS 480 konfigurasi crossover, 2960 pembanding kompleks, 40 uji cutoff aktual; PEQ 5 frekuensi; 16 uji respons phase/delay/FIR/all-pass; 4 sample rate delay; 4 mode limiter; 96 snapshot polaritas dan 48 penolakan sinyal.
+- Regresi DOM/WebAudio terkontrol, integritas PWA dan cache lulus. Browser fisik/akustik masih perlu uji.
+
+PENYEMPURNAAN BUILD 003
 - Header DSP responsif: judul terpisah dari tombol, tab 2×2 pada layar kecil.
 - Compressor: link dan status terstruktur, detector pada baris tersendiri.
 - Advanced Dynamics: field dua kolom, satu kolom pada layar sangat sempit.
@@ -46,7 +61,7 @@ PENYEMPURNAAN BUILD SEBELUMNYA
   Readout tabel diperbarui terpisah untuk mengurangi DOM churn.
 - Appearance: export/import tema, validasi dan Apply manual.
 - System: EXPORT DIAGNOSTIK JSON tanpa media, device ID, atau preset.
-- PWA: build B003 memiliki cache ID sendiri, cek update manual tanpa reload otomatis.
+- PWA: rilis FINAL memiliki cache ID sendiri, cek update manual tanpa reload otomatis.
 
 ANALYSIS EDITION
 - Phase Checker: pulsa band-pass langsung dari AudioBufferSource
@@ -93,7 +108,7 @@ MEASUREMENT TERARAH
   untuk preview jika pengaman asli tidak mengizinkan apply.
 
 UX SEJAK V1.9.1
-- System > Appearance > Color Theme: enam preset + Custom Theme.
+- System > Appearance > Color Theme: ZURA (Default) dan Custom Theme.
 - Pilih 6 warna (accent, background, panel, border, rotary, fader) via picker,
   HEX atau RGB, dengan 6 slot nama tersimpan. Warna ekstrem diadaptasi
   agar teks tetap terbaca. Slot dan tema tersimpan lokal, terpisah dari DSP.
