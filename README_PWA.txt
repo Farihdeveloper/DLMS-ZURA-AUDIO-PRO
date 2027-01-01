@@ -1,5 +1,5 @@
-ZURA AUDIO PRO V1.9.0 — PWA OFFLINE
-31 Desember 2026
+ZURA AUDIO PRO V2.0.0 DEV · BUILD 001 — PWA OFFLINE
+1 Januari 2027
 DSP core ZURA DLMS V9.8.0 · 2 input × 2 output
 
 PAKAI SEBAGAI PWA (ANDROID / TABLET / iOS)
@@ -24,6 +24,47 @@ Buka http://localhost:8080/ pada Chrome/Edge. HTTPS diperlukan untuk
 akses dari smartphone melalui jaringan; http://alamat-IP-LAN biasa
 bukan secure context PWA. Paket versi ini belum dipublikasikan; gunakan origin GitHub Pages yang sudah ada.
 
+PENYEMPURNAAN V2.0.0 DEV B001
+- Phase Checker: pembanding referensi opsional, deteksi kesiapan perangkat,
+  transport header mengikuti tes yang aktif, wave zoom lobe dan status raw mic.
+- Measurement: panduan dapat dilipat, indikator kesiapan sesuai mode;
+  shortcut RTA DSP ke pengukuran mic, worksheet kalibrasi lanjutan dilipat.
+- RTA: cache geometri band octave; visual native rAF dipertahankan.
+  Readout tabel diperbarui terpisah untuk mengurangi DOM churn.
+- Appearance: export/import paket enam slot tema, validasi dan Apply manual.
+- System: EXPORT DIAGNOSTIK JSON tanpa media, device ID, atau preset.
+- PWA: build B001 memiliki cache ID sendiri, cek update manual tanpa reload otomatis.
+
+ANALYSIS EDITION
+- Phase Checker: pulsa band-pass langsung dari AudioBufferSource
+  ke output perangkat (bypass DSP software, tidak bergantung AudioWorklet).
+  Pilih rentang, kiri/kanan/keduanya, mikrofon dan level (-40 hingga -6
+  dBFS peak; default -20). Mulai dari volume amplifier kecil, gunakan
+  crossover/proteksi hardware sesuai driver. TEST SUARA memakai generator
+  tanpa mic; START TES mengaktifkan pulsa dan mic kontinu, STOP mengakhiri.
+  Audio utama dihentikan jika masih aktif. Tidak ada monitor mic ke speaker.
+  Spectrum dan waveform aktual; matched correlation dari snapshot mic
+  diulang ~450 ms, dua hasil konsisten untuk tanda +/-. Bukan bukti absolut
+  kabel atau sudut fase. Hasil lemah/ambigu/clip -> TIDAK YAKIN.
+  Mic processing jika tidak terkonfirmasi OFF -> indikasi saja.
+  Emergency/keluar menu/halaman tersembunyi menghentikan tes. Worker
+  opsional; fallback analisis lokal. Tidak mengubah preset/setting DSP.
+  Perangkat output mengikuti Audio Source jika didukung; dapat pilih
+  default sistem melalui panel Perangkat output. Mic memerlukan izin.
+  48 pengujian sintetis 4 rentang, 3 Fs dan 2 offset, kedua polaritas;
+  tes fisik/browsing aktual masih diperlukan.
+- RTA Live/Bass: power averaging OFF/0.25/1/3/10 s, FREEZE/RESUME dan
+  overlay antarchannel 2x2. Freeze adalah snapshot visual, bukan data live
+  untuk ekspor. Channel, sumber, resolusi atau Fs berubah -> kembali LIVE.
+- Measurement: Phase & Impulse dan Subwoofer Tuning (20–250 Hz); pilih
+  dua trace OUT PRE kompatibel untuk grafik total phase dan IR residual.
+  Target curve preset Flat/tilt -0.5/-1/-2 dB/oct relatif terhadap 1 kHz.
+  Target hanya panduan visual; tidak mengubah processing.
+- Speaker Alignment / Auto EQ memakai preview asli dan guard APPLY/STOP.
+  Calibration: shortcut SPL, Mic/Interface, Delay; worksheet lama tetap ada.
+- Uji lifecycle UI/worker menggunakan test harness;
+  bukan pengukuran nyata atau performa perangkat fisik.
+
 MEASUREMENT TERARAH
 - Default RTA Mikrofon; pilih mic dan START UKUR.
 - Speaker Alignment / Auto EQ memakai PRE Internal DSP + Mic.
@@ -38,8 +79,20 @@ MEASUREMENT TERARAH
   trace historis atau konfigurasi yang berbeda hanya dapat digunakan
   untuk preview jika pengaman asli tidak mengizinkan apply.
 
-TEMA V1.9.0
-- System > Appearance > Color Theme: enam tema warna.
+UX SEJAK V1.9.1
+- System > Appearance > Color Theme: enam preset + Custom Theme.
+- Pilih 6 warna (accent, background, panel, border, rotary, fader) via picker,
+  HEX atau RGB, dengan 6 slot nama tersimpan. Warna ekstrem diadaptasi
+  agar teks tetap terbaca. Slot dan tema tersimpan lokal, terpisah dari DSP.
+- PEQ: sentuh band, kemudian geser 2 jari bersama ke atas untuk bandwidth
+  lebih lebar (Q lebih rendah), ke bawah untuk lebih sempit (Q lebih tinggi).
+  Geser satu jari untuk frekuensi/gain; scroll halaman di luar grafik.
+- Workspace: COPY / STORE saat audio aktif, perubahan link / PASTE / UNDO /
+  REDO / RECALL A-B saat STOP dan pengukuran selesai, mute dipertahankan.
+- Tampilan Simple / Advanced; FOKUS GRAFIK untuk area PEQ besar,
+  KELUAR FOKUS atau Escape untuk kembali, EMERGENCY STOP tetap tersedia.
+- Visual full refresh native rAF, DPR hingga 3, transisi ringan.
+- Uji perangkat fisik diperlukan untuk memverifikasi gesture dan FPS.
 - Pilihan disimpan lokal terpisah dari preset audio. Default ZURA Orange.
 - Ganti tema saat audio berjalan tanpa mengubah DSP atau transport.
 - LED level, indikator ON/OFF, warna channel dan grafik DSP tetap.
@@ -79,6 +132,15 @@ CATATAN AUDIO
 - Untuk update gunakan satu paket lengkap, jangan campur versi. Worker
   menyimpan shell versi utuh; tidak memuat ulang halaman yang sedang jalan.
 - PWA bukan APK native dan bukan firmware ESP32.
+
+CHECKLIST EVALUASI (BELUM FINAL)
+- Audio source, output, file/USB/Line-In, start/stop/emergency pada perangkat.
+- Phase Checker: TEST SUARA dahulu; tes speaker normal dan terbalik dengan
+  referensi yang sama; cek mic, rentang, dan gain rendah.
+- Measurement, RTA, calibration: cek mode pilihan dan trace aktual.
+- Desktop/tablet/hp: RTA/PEQ, gesture Q dua jari, double-tap fader, tema,
+  menu DSP, preset dan Workspace; export diagnostik jika ditemukan bug.
+- PWA: update seluruh paket, cek offline, start ulang dari ikon.
 
 PEMERIKSAAN
 Logika pemilihan sumber, navigasi, grafik/DSP numerik, paket dan SW
