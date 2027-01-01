@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ZURA AUDIO PRO · DLMS 2×2 · V2.0.0 DEV · B002</title>
+<title>ZURA AUDIO PRO · DLMS 2×2 · V2.0.0 DEV · B003</title>
 <meta name="theme-color" content="#202224">
 <meta name="claude:search" content="Simulator DLMS 2x2 di browser. Fader gain dan LED meter dBFS input serta output, PEQ 15 band yang bisa digeser di spektrum, EQ 31 band, compressor, routing input, crossover, delay, limiter, FIR EQ, phase analyzer, measurement, Auto EQ, dan preset.">
 <style>
@@ -1227,7 +1227,7 @@ body[data-pro-page] #proAppearance .pro-theme-choice:focus-visible{outline:2px s
 </div>
 <button id="proMenuScrim" type="button" aria-label="Tutup menu navigasi" hidden></button>
 <nav id="proRail" aria-label="ZURA PRO navigation">
-<div class="proBrand"><span>ZURA AUDIO <em>PRO</em><small>V2.0.0 DEV · B002 · DLMS 2×2</small></span><button id="proMenuClose" type="button" aria-label="Tutup menu">×</button></div>
+<div class="proBrand"><span>ZURA AUDIO <em>PRO</em><small>V2.0.0 DEV · B003 · DLMS 2×2</small></span><button id="proMenuClose" type="button" aria-label="Tutup menu">×</button></div>
 <button class="proNav" data-page="home">Overview</button>
 <button class="proNav" data-page="source">Audio source</button>
 <div class="pro-nav-label">INPUT</div>
@@ -1254,7 +1254,7 @@ body[data-pro-page] #proAppearance .pro-theme-choice:focus-visible{outline:2px s
  <span id="pm" class="mut"></span><div class="header-status"><span id="headerEngine" class="engine-state">STOPPED</span><span id="headerRate" class="mut">DSP belum aktif</span><button id="quickReset" hidden>RESET ENGINE</button></div>
  <button class="v4-danger" id="v4Panic" title="Mute kedua output dan hentikan audio segera" aria-label="Emergency stop: mute kedua output dan hentikan audio">EMERGENCY STOP</button>
 <button id="proStart" type="button">▶ MULAI SUARA</button></header>
-<div id="proTitle"><div><h1 id="proViewTitle">Signal overview</h1><p id="proViewSub">Input, matrix routing dan output dalam satu halaman.</p></div><div id="proQuickChannelWrap"><label for="proQuickChannel">Channel</label><select id="proQuickChannel" aria-label="Pilih channel"><option value="2">IN 1</option><option value="3">IN 2</option><option value="0">OUT 1</option><option value="1">OUT 2</option></select></div><div class="proEngine"><strong>PRO · 2.0.0 DEV B002</strong>DSP core V9.8.0 · 2×2</div></div>
+<div id="proTitle"><div><h1 id="proViewTitle">Signal overview</h1><p id="proViewSub">Input, matrix routing dan output dalam satu halaman.</p></div><div id="proQuickChannelWrap"><label for="proQuickChannel">Channel</label><select id="proQuickChannel" aria-label="Pilih channel"><option value="2">IN 1</option><option value="3">IN 2</option><option value="0">OUT 1</option><option value="1">OUT 2</option></select></div><div class="proEngine"><strong>PRO · 2.0.0 DEV B003</strong>DSP core V9.8.0 · 2×2</div></div>
 <div id="v8Platform" aria-label="Professional audio platform"></div>
 <section id="sourceWorkspace" class="v41-source" aria-label="Sumber audio dan preview tab">
 <div id="sourceControls" data-v701-line="off">
@@ -7086,7 +7086,10 @@ function v801CrossoverModel(mobileConsole=false){
 
 /* Compact DSP editor presentation. All controls use V9.8 parameter handlers. */
 let proPeqScroll=[0,0,0,0],proDials=[],proTimeMode='delay',proPhaseMode='fir',proAdvMode=0;
-function proHead(name,...items){return el('div',{className:'pro-dsp-head'},el('h3',{textContent:name+' · '+NM[ch]}),...items);}
+function proHead(name,...items){
+ const title=el('h3',{textContent:name+' · '+NM[ch]});
+ return el('div',{className:'pro-dsp-head'},title,...(items.length?[el('div',{className:'pro-head-controls'},...items)]:[]));
+}
 function proDetails(title,...nodes){return el('details',{className:'pro-dsp-details'},el('summary',{textContent:title}),...nodes);}
 function proFocusPeq(c,b){
  if(v3Locked||c!==ch||!Number.isInteger(b)||b<0||b>=15)return;
@@ -7203,7 +7206,12 @@ function proTimeView(){
 function proCompView(){
  const c=ch,parts=compView(),oldComp=parts[6],curve=oldComp.children[1],live=parts[5];
  const dials=[['Threshold · dBFS',1],['Ratio',2],['Attack · ms',3],['Release · ms',4],['Knee · dB',5],['Makeup · dB',6]].map(([label,k])=>proDial(C_ON+k,c,label));
- return [proHead('Compressor',v802CfgButton(C_ON,c,'Compressor ON/OFF',true),parts[1],parts[3]),
+ parts[1].className+=' pro-comp-head-link';
+ parts[1].children[1].className+=' pro-comp-head-status';
+ parts[3].className+=' pro-comp-head-detector';
+ const head=proHead('Compressor',v802CfgButton(C_ON,c,'Compressor ON/OFF',true),parts[1],parts[3]);
+ head.children[1].className+=' pro-comp-controls';
+ return [head,
   el('div',{className:'pro-comp-layout'},el('section',{className:'pro-module-block'},curve),el('section',{className:'pro-module-block pro-dial-row'},...dials)),
   proDetails('Riwayat sinyal & penjelasan',live,parts[2],parts[4])];
 }
@@ -7255,7 +7263,7 @@ function render(){
  }
  v64QuickRender();sync();refreshPresetState();wsRefresh();v3ModeSync();v3Refresh();if(tab===7){mRefresh();mVoltageRead();}if(tab===5)pProfileRefresh();v8Refresh(true);
 }
-const chHead=(title,on)=>el('div',{className:'row'},el('h3',{style:'margin:0'},title+' ',v802Tag(el('span',{className:'v802-channel-name',textContent:NM[ch]}),ch)),
+const chHead=(title,on)=>el('div',{className:'row pro-ch-head'},el('h3',{style:'margin:0'},title+' ',v802Tag(el('span',{className:'v802-channel-name',textContent:NM[ch]}),ch)),
  ...ORD.map(n=>v802Selected(el('button',{type:'button',textContent:NM[n],onclick:()=>pick(n)}),n,n===ch)),
  on===undefined?'':v802CfgButton(on,ch,title+' on/off',true));
 function geqView(){
@@ -8567,7 +8575,7 @@ body[data-pro-tool="phasecheck"] #proMobileStart:disabled,body[data-pro-tool="ph
 @media(max-width:360px){#proMeasurement .v71-controls{grid-template-columns:1fr!important}#proPcRoot .pro-pc-level{flex-wrap:wrap}#proPcRoot .pro-pc-level input{min-width:120px}}
 @media(prefers-reduced-motion:reduce){#proMeasurement .pro-m-mode,#proPcRoot .pro-pc-main-result,.proNav,#ed>button{transition:none!important}}
 </style><script id="proRelease200">/* Release evaluation: no preset, personal identifiers, media names or raw audio. */
-const PRO_RELEASE=Object.freeze({version:'2.0.0',stage:'DEV',build:2,token:'V2.0.0-DEV-B002',core:'9.8.0'});
+const PRO_RELEASE=Object.freeze({version:'2.0.0',stage:'DEV',build:3,token:'V2.0.0-DEV-B003',core:'9.8.0'});
 function proDevReport(){
  const safe=v=>Number.isFinite(v)?v:null;
  const s=proPcSession;const c=ctx?.state;
@@ -8584,10 +8592,10 @@ function proDevReport(){
 }
 function proDevReportInit(){
  const b=$('proDiagnosticsExport');if(!b)return;
- b.onclick=()=>{try{pDownload('ZURA-PRO-V2.0.0-DEV-B002-diagnostics.json',proDevReport());v71Text('proDiagnosticsResult','Laporan dibuat. Kirim bersama deskripsi kendala dan screenshot bila diperlukan.');}catch(e){v71Text('proDiagnosticsResult','Laporan gagal dibuat: '+e.message);}};
+ b.onclick=()=>{try{pDownload('ZURA-PRO-V2.0.0-DEV-B003-diagnostics.json',proDevReport());v71Text('proDiagnosticsResult','Laporan dibuat. Kirim bersama deskripsi kendala dan screenshot bila diperlukan.');}catch(e){v71Text('proDiagnosticsResult','Laporan gagal dibuat: '+e.message);}};
 }
 proDevReportInit();
-</script><style id="proB002">#proRail .proNav[data-module="7"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2012h3l2-7%204%2014%204-11%202%204h3%22%2F%3E%3Cpath%20d%3D%22M3%203v18h18%22%2F%3E%3C%2Fsvg%3E")}#proRail .proNav[data-module="9"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%207h16M4%2012h16M4%2017h16%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%227%22%20r%3D%222%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2212%22%20r%3D%222%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2217%22%20r%3D%222%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E")}#proRail .proNav[data-page="phasecheck"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M6%2012h4m-2-2v4m6-2h4%22%2F%3E%3C%2Fsvg%3E")}#proRail .proNav[data-page="workspace"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%209h18M10%209v12%22%2F%3E%3C%2Fsvg%3E")}/* Larger typography for operator controls, not global page enlargement. */
+</script><style id="proB003">#proRail .proNav[data-module="7"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2012h3l2-7%204%2014%204-11%202%204h3%22%2F%3E%3Cpath%20d%3D%22M3%203v18h18%22%2F%3E%3C%2Fsvg%3E")}#proRail .proNav[data-module="9"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%207h16M4%2012h16M4%2017h16%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%227%22%20r%3D%222%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2212%22%20r%3D%222%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2217%22%20r%3D%222%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E")}#proRail .proNav[data-page="phasecheck"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M6%2012h4m-2-2v4m6-2h4%22%2F%3E%3C%2Fsvg%3E")}#proRail .proNav[data-page="workspace"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%209h18M10%209v12%22%2F%3E%3C%2Fsvg%3E")}/* Larger typography for operator controls, not global page enlargement. */
 body[data-pro-page="channel"][data-v41-page] .v62-screen>.module-tabs>button:not([hidden]),
 body[data-pro-page="channel"] .module-tabs button:not([data-v802-state]){
  font-size:clamp(13px,1.02vw,16px)!important;font-weight:800!important;line-height:1.25!important;letter-spacing:0!important;min-height:46px!important;white-space:normal!important;overflow-wrap:normal!important;
@@ -8633,6 +8641,86 @@ body[data-pro-page] #wsPanel .ws-link-group{grid-column:1/-1;display:grid!import
  #wsPanel .ws-link-options label{min-height:43px}
 }
 @media(max-width:360px){#wsPanel .ws-link-options{grid-template-columns:minmax(0,1fr)}}
+</style><style id="proMobileB003">
+/* B003 — keep DSP titles and control groups independent at every viewport. */
+body[data-pro-page] #ed .pro-dsp-head>h3,
+body[data-pro-page] #ed .pro-block-title>h3,
+body[data-pro-page] #ed .pro-ch-head>h3{
+ flex:1 0 190px!important;min-width:min(100%,190px)!important;max-width:100%;
+ white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;
+ line-height:1.35!important;
+}
+body[data-pro-page] #ed .pro-head-controls{
+ display:flex;flex:0 1 auto;flex-wrap:wrap;align-items:center;gap:8px;
+ min-width:0;max-width:100%;overflow-wrap:normal;
+}
+body[data-pro-page] #ed .pro-head-controls>*{min-width:0;max-width:100%}
+body[data-pro-page] #ed .pro-head-controls button,
+body[data-pro-page] #ed .pro-block-title button,
+body[data-pro-page] #ed .pro-ch-head button{
+ white-space:normal!important;word-break:normal!important;overflow-wrap:break-word!important;
+}
+body[data-pro-page] #ed .pro-head-controls .pro-comp-head-link{flex-wrap:wrap;min-width:0}
+body[data-pro-page] #ed .pro-head-controls .pro-comp-head-status{overflow-wrap:break-word;white-space:normal}
+@media(max-width:1050px){
+ body[data-pro-page] #ed .pro-dsp-head,
+ body[data-pro-page] #ed .pro-block-title,
+ body[data-pro-page] #ed .pro-ch-head{gap:9px!important;align-items:center}
+ body[data-pro-page] #ed .pro-dsp-head>h3,
+ body[data-pro-page] #ed .pro-block-title>h3,
+ body[data-pro-page] #ed .pro-ch-head>h3{
+  flex:0 0 100%!important;min-width:0!important;width:100%;margin:0!important;
+  font-size:16px!important;line-height:1.35!important;
+ }
+ body[data-pro-page] #ed .pro-head-controls{
+  flex:1 1 100%;width:100%;align-items:center;gap:8px;
+ }
+ body[data-pro-page] #ed .pro-head-controls .pro-subtabs{
+  display:grid!important;flex:1 1 100%;width:100%;gap:7px;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+ }
+ body[data-pro-page] #ed .pro-head-controls .pro-subtabs>button{
+  min-width:0!important;width:100%;min-height:44px!important;padding:8px 6px!important;
+  line-height:1.25!important;
+ }
+ body[data-pro-page] #ed .pro-head-controls .pro-subtabs>button:last-child:nth-child(odd){grid-column:1/-1}
+ body[data-pro-page] #ed .pro-head-controls.pro-comp-controls{
+  display:grid!important;grid-template-columns:auto minmax(0,1fr);align-items:start;
+ }
+ body[data-pro-page] #ed .pro-comp-controls>button{min-width:64px;min-height:44px!important}
+ body[data-pro-page] #ed .pro-comp-controls .pro-comp-head-link{
+  display:flex;flex-direction:column;align-items:stretch;gap:5px;
+  width:100%;min-width:0;
+ }
+ body[data-pro-page] #ed .pro-comp-controls .pro-comp-head-link>button{width:100%;min-height:44px!important}
+ body[data-pro-page] #ed .pro-comp-controls .pro-comp-head-status{font-size:12px;line-height:1.35}
+ body[data-pro-page] #ed .pro-comp-controls .pro-comp-head-detector{
+  grid-column:1/-1;display:grid!important;grid-template-columns:minmax(0,1fr) minmax(110px,1fr);
+  width:100%;align-items:center;gap:8px!important;font-size:14px!important;
+ }
+ body[data-pro-page] #ed .pro-comp-head-detector select{width:100%!important;min-width:0!important;min-height:44px!important}
+ body[data-pro-page] #ed .pro-advanced-pane .pro-section{
+  display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px 10px;align-items:end;min-width:0;
+ }
+ body[data-pro-page] #ed .pro-advanced-pane .pro-section>:not(.f){grid-column:1/-1;min-width:0}
+ body[data-pro-page] #ed .pro-advanced-pane .pro-section>h3{
+  margin:0!important;white-space:normal;word-break:normal;overflow-wrap:break-word;line-height:1.35;
+ }
+ body[data-pro-page] #ed .pro-advanced-pane .pro-section>button{justify-self:start;min-height:44px!important;max-width:100%}
+ body[data-pro-page] #ed .pro-advanced-pane .pro-section>.f{
+  display:flex!important;align-items:stretch!important;align-self:stretch;
+  justify-content:space-between;min-width:0!important;max-width:100%!important;
+  width:100%;margin:0!important;box-sizing:border-box;
+  word-break:normal;overflow-wrap:break-word;line-height:1.35!important;
+ }
+ body[data-pro-page] #ed .pro-advanced-pane .pro-section>.f input{
+  width:100%!important;min-width:0!important;min-height:42px!important;box-sizing:border-box;font-size:15px!important;
+ }
+ body[data-pro-page] #ed .pro-advanced-pane .pro-section>canvas{width:100%!important;max-width:100%!important}
+}
+@media(max-width:340px){
+ body[data-pro-page] #ed .pro-advanced-pane .pro-section{grid-template-columns:minmax(0,1fr)}
+}
 </style><script>
 (function(){
  const status=document.getElementById('proPwaStatus'),install=document.getElementById('proInstallPwa'),check=document.getElementById('proCheckPwa'),update=document.getElementById('proUpdatePwa');
@@ -8660,7 +8748,7 @@ body[data-pro-page] #wsPanel .ws-link-group{grid-column:1/-1;display:grid!import
     channel.port1.onmessage=e=>{clearTimeout(timer);resolve(e.data);channel.port1.close();};
     navigator.serviceWorker.controller.postMessage({type:'ZURA_OFFLINE_CHECK'},[channel.port2]);
    });
-   msg(result?.ready&&result?.release==='V2.0.0_DEV_B002'?'OFFLINE SIAP · V2.0.0 DEV B002'+(installed()?' · terinstal':''):result?.ready&&result.release?'Build cache berbeda. STOP suara lalu buka ulang aplikasi.':'Offline belum terverifikasi; buka ulang saat suara berhenti.');
+   msg(result?.ready&&result?.release==='V2.0.0_DEV_B003'?'OFFLINE SIAP · V2.0.0 DEV B003'+(installed()?' · terinstal':''):result?.ready&&result.release?'Build cache berbeda. STOP suara lalu buka ulang aplikasi.':'Offline belum terverifikasi; buka ulang saat suara berhenti.');
   }catch(e){msg('Status offline tidak dapat diverifikasi.');}
  }
  check.addEventListener('click',verifyOffline);
