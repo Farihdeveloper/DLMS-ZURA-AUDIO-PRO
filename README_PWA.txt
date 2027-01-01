@@ -1,4 +1,4 @@
-ZURA AUDIO PRO V2.0.0 DEV · BUILD 001 — PWA OFFLINE
+ZURA AUDIO PRO V2.0.0 DEV · BUILD 002 — PWA OFFLINE
 1 Januari 2027
 DSP core ZURA DLMS V9.8.0 · 2 input × 2 output
 
@@ -24,16 +24,24 @@ Buka http://localhost:8080/ pada Chrome/Edge. HTTPS diperlukan untuk
 akses dari smartphone melalui jaringan; http://alamat-IP-LAN biasa
 bukan secure context PWA. Paket versi ini belum dipublikasikan; gunakan origin GitHub Pages yang sudah ada.
 
-PENYEMPURNAAN V2.0.0 DEV B001
+PENYEMPURNAAN V2.0.0 DEV B002
+- PEQ: pilihan strip dan grafik sinkron dua arah.
+- Ikon Measurement, Calibration, Phase Checker dan Workspace unik.
+- Font DSP diperbesar; slope 6–48 dB/oct untuk BW/Bessel, 12/24/36/48 untuk LR.
+- Channel Link: 12 kelompok parameter, pilihan terpisah per pasangan. Routing/mute tetap independen.
+- Hanya dua tema: ZURA dan Custom Theme (warna HEX/RGB bebas; backup lama dipertahankan).
+- Core V9.8.0 asli; slope baru tidak didukung firmware ESP32 lama.
+
+PENYEMPURNAAN BUILD SEBELUMNYA
 - Phase Checker: pembanding referensi opsional, deteksi kesiapan perangkat,
   transport header mengikuti tes yang aktif, wave zoom lobe dan status raw mic.
 - Measurement: panduan dapat dilipat, indikator kesiapan sesuai mode;
   shortcut RTA DSP ke pengukuran mic, worksheet kalibrasi lanjutan dilipat.
 - RTA: cache geometri band octave; visual native rAF dipertahankan.
   Readout tabel diperbarui terpisah untuk mengurangi DOM churn.
-- Appearance: export/import paket enam slot tema, validasi dan Apply manual.
+- Appearance: export/import tema, validasi dan Apply manual.
 - System: EXPORT DIAGNOSTIK JSON tanpa media, device ID, atau preset.
-- PWA: build B001 memiliki cache ID sendiri, cek update manual tanpa reload otomatis.
+- PWA: build B002 memiliki cache ID sendiri, cek update manual tanpa reload otomatis.
 
 ANALYSIS EDITION
 - Phase Checker: pulsa band-pass langsung dari AudioBufferSource
