@@ -1,4 +1,4 @@
-ZURA AUDIO PRO V1.8.2 — PWA OFFLINE
+ZURA AUDIO PRO V1.9.0 — PWA OFFLINE
 31 Desember 2026
 DSP core ZURA DLMS V9.8.0 · 2 input × 2 output
 
@@ -38,7 +38,13 @@ MEASUREMENT TERARAH
   trace historis atau konfigurasi yang berbeda hanya dapat digunakan
   untuk preview jika pengaman asli tidak mengizinkan apply.
 
-PROTEKSI OUTPUT V1.8.2
+TEMA V1.9.0
+- System > Appearance > Color Theme: enam tema warna.
+- Pilihan disimpan lokal terpisah dari preset audio. Default ZURA Orange.
+- Ganti tema saat audio berjalan tanpa mengubah DSP atau transport.
+- LED level, indikator ON/OFF, warna channel dan grafik DSP tetap.
+
+PROTEKSI OUTPUT (SEJAK V1.8.2)
 - Pada START output digital ditahan 20 ms lalu naik dengan ramp 65 ms;
   normal STOP turun ke nol 45 ms. Tidak menambah buffer saat playback stabil.
 - Emergency STOP, fault dan perubahan output terdeteksi tetap tutup gate
