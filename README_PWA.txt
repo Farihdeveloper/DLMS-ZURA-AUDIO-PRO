@@ -1,7 +1,9 @@
-ZURA AUDIO PRO V2.0.0 FINAL — PWA OFFLINE
+ZURA AUDIO PRO V2.1.1 — PWA OFFLINE
 2 Januari 2027
 DSP core ZURA DLMS V9.8.0 · 2 input × 2 output
-Rilis final berdasarkan B005, tanpa perubahan DSP atau fitur.
+Basis V2.1.0; aksen kontrol IN/OUT, fader, knob, panel DSP, PEQ/GEQ dan routing mengikuti tema aktif.
+Palet plot tetap terpisah; warna indikator audio tidak berubah. Navigasi GEQ tetap hanya menggeser bank.
+DSP core, preset dan penyimpanan tetap kompatibel.
 Pengujian perangkat fisik, latensi dan instalasi aktual belum terverifikasi.
 
 PAKAI SEBAGAI PWA (ANDROID / TABLET / iOS)
@@ -34,7 +36,7 @@ FINAL OPTIMIZATION & STABILITY — BUILD 005
 - Phase Checker: minimal dua pulsa per snapshot + dua pembacaan konsisten, reuse FFT workspace, invalidasi hasil lama saat perubahan/timeout.
 - Measurement: cek sample rate, ACK, sumber broadband, routing dan input secara eksplisit.
 - Layout mobile: kontrol measurement/phase lebih mudah dibaca; area sentuh 44 px.
-- Calibration: shortcut Mic/interface membuka langsung panel kalibrasi, tanpa mengubah DSP.
+- V2.1.0: 24 segmen LED per frekuensi, RMS estimasi dari channel post-DSP, FFT 32768 khusus GEQ; panel Calibration terpisah dihapus. Mic correction tetap tersedia di Measurement Lanjutan.
 - Evaluasi digital, bukan jaminan audio/latensi fisik atau 60 fps di perangkat.
 - PASS 480 konfigurasi crossover, 2960 pembanding kompleks, 40 uji cutoff aktual; PEQ 5 frekuensi; 16 uji respons phase/delay/FIR/all-pass; 4 sample rate delay; 4 mode limiter; 96 snapshot polaritas dan 48 penolakan sinyal.
 - Regresi DOM/WebAudio terkontrol, integritas PWA dan cache lulus. Browser fisik/akustik masih perlu uji.
@@ -46,7 +48,7 @@ PENYEMPURNAAN BUILD 003
 
 PENYEMPURNAAN BUILD 002
 - PEQ: pilihan strip dan grafik sinkron dua arah.
-- Ikon Measurement, Calibration, Phase Checker dan Workspace unik.
+- Ikon Measurement, Phase Checker dan Workspace unik.
 - Font DSP diperbesar; slope 6–48 dB/oct untuk BW/Bessel, 12/24/36/48 untuk LR.
 - Channel Link: 12 kelompok parameter, pilihan terpisah per pasangan. Routing/mute tetap independen.
 - Hanya dua tema: ZURA dan Custom Theme (warna HEX/RGB bebas; backup lama dipertahankan).
@@ -56,12 +58,12 @@ PENYEMPURNAAN BUILD SEBELUMNYA
 - Phase Checker: pembanding referensi opsional, deteksi kesiapan perangkat,
   transport header mengikuti tes yang aktif, wave zoom lobe dan status raw mic.
 - Measurement: panduan dapat dilipat, indikator kesiapan sesuai mode;
-  shortcut RTA DSP ke pengukuran mic, worksheet kalibrasi lanjutan dilipat.
+  shortcut RTA DSP ke pengukuran mic; koreksi mic di Measurement lanjutan.
 - RTA: cache geometri band octave; visual native rAF dipertahankan.
   Readout tabel diperbarui terpisah untuk mengurangi DOM churn.
 - Appearance: export/import tema, validasi dan Apply manual.
 - System: EXPORT DIAGNOSTIK JSON tanpa media, device ID, atau preset.
-- PWA: rilis FINAL memiliki cache ID sendiri, cek update manual tanpa reload otomatis.
+- PWA: rilis V2.1.1 memiliki cache ID sendiri, cek update manual tanpa reload otomatis.
 
 ANALYSIS EDITION
 - Phase Checker: pulsa band-pass langsung dari AudioBufferSource
@@ -89,7 +91,7 @@ ANALYSIS EDITION
   Target curve preset Flat/tilt -0.5/-1/-2 dB/oct relatif terhadap 1 kHz.
   Target hanya panduan visual; tidak mengubah processing.
 - Speaker Alignment / Auto EQ memakai preview asli dan guard APPLY/STOP.
-  Calibration: shortcut SPL, Mic/Interface, Delay; worksheet lama tetap ada.
+  Measurement: SPL, Mic/Interface, Delay tetap tersedia; worksheet manual Calibration terpisah dihapus.
 - Uji lifecycle UI/worker menggunakan test harness;
   bukan pengukuran nyata atau performa perangkat fisik.
 
@@ -165,7 +167,7 @@ CHECKLIST EVALUASI (BELUM FINAL)
 - Audio source, output, file/USB/Line-In, start/stop/emergency pada perangkat.
 - Phase Checker: TEST SUARA dahulu; tes speaker normal dan terbalik dengan
   referensi yang sama; cek mic, rentang, dan gain rendah.
-- Measurement, RTA, calibration: cek mode pilihan dan trace aktual.
+- Measurement, RTA, Graphic EQ LED: cek mode pilihan dan trace aktual.
 - Desktop/tablet/hp: RTA/PEQ, gesture Q dua jari, double-tap fader, tema,
   menu DSP, preset dan Workspace; export diagnostik jika ditemukan bug.
 - PWA: update seluruh paket, cek offline, start ulang dari ikon.

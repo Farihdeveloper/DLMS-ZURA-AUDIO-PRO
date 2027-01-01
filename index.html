@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ZURA AUDIO PRO · DLMS 2×2 · V2.0.0 FINAL</title>
+<title>ZURA AUDIO PRO · DLMS 2×2 · V2.1.1</title>
 <meta name="theme-color" content="#202224">
 <meta name="claude:search" content="Simulator DLMS 2x2 di browser. Fader gain dan LED meter dBFS input serta output, PEQ 15 band yang bisa digeser di spektrum, EQ 31 band, compressor, routing input, crossover, delay, limiter, FIR EQ, phase analyzer, measurement, Auto EQ, dan preset.">
 <style>
@@ -256,7 +256,7 @@ body[data-pro-page] [hidden]{display:none!important}
 #proRail .pro-nav-label{font-size:10px;font-weight:700;color:#969a9b;letter-spacing:1.5px;margin:12px 10px 0}
 #proRail .proNav{display:flex;align-items:center;gap:10px;text-align:left;justify-content:flex-start;background:transparent;border:1px solid transparent;border-radius:8px;min-height:42px;color:#ddd;box-shadow:none;padding:9px 10px;white-space:nowrap;font-size:13px}
 #proRail .proNav::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--zura-c777,#777);flex:none}
-#proRail .proNav[data-channel]::before{background:var(--pro-dot)}
+#proRail .proNav[data-channel]::before{background:currentColor}
 #proRail .proNav[aria-current="page"]{background:var(--zura-c3a3229,#3a3229);border-color:var(--zura-c735535,#735535);color:var(--zura-cffca89,#ffca89)}
 #proRail .proNav:hover{background:var(--zura-c373839,#373839)}
 #proRail .proBottom{margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:18px;border-top:1px solid var(--zura-c444,#444)}
@@ -308,7 +308,7 @@ body[data-pro-page="channel"][data-pro-module]:not([data-pro-module="0"]) #eqCar
 body[data-pro-page="channel"] .v62-screen>.module-tabs{display:flex!important;flex-wrap:wrap!important;flex-direction:row!important;gap:6px!important;order:1!important;width:100%!important;position:static!important;background:var(--zura-c202223,#202223)!important;border:1px solid var(--zura-c414345,#414345)!important;padding:7px!important;border-radius:9px!important}
 body[data-pro-page] .module-tabs button{display:inline-flex!important;align-items:center!important;justify-content:center!important;gap:5px!important;flex:1 1 100px!important;min-width:0!important;min-height:34px!important;font-size:11px!important;padding:6px 8px!important;white-space:normal!important}
 body[data-pro-page] .module-tabs button>span[aria-hidden]{display:none!important}
-body[data-pro-page] .module-tabs #t5,body[data-pro-page] .module-tabs #t7,body[data-pro-page] .module-tabs #t9,body[data-pro-page] .module-tabs #t10,body[data-pro-page] .module-tabs #v64Overview{display:none!important}
+body[data-pro-page] .module-tabs #t5,body[data-pro-page] .module-tabs #t7,body[data-pro-page] .module-tabs #t10,body[data-pro-page] .module-tabs #v64Overview{display:none!important}
 body[data-pro-page] .v62-screen #v64Gate,body[data-pro-page] .v62-screen #v64Dyn{display:none!important}
 body[data-pro-page] .v62-screen .v65-process-stack{display:flex!important;flex-direction:column!important;order:2!important;gap:12px!important;width:100%!important}
 body[data-pro-page] .v62-screen #ed{display:block!important;width:100%!important;max-height:none!important;contain:none!important;overflow-x:auto!important;min-height:0!important}
@@ -437,7 +437,7 @@ body[data-pro-page] .wrap{margin-left:188px!important;padding:10px 12px 18px!imp
 #proRail .proNav[data-channel="0"],#proRail .proNav[data-channel="1"]{--nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M10 3h9a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-9M3 12h11m-4-4 4 4-4 4'/%3E%3C/svg%3E")}
 #proRail .proNav[data-module="5"]{--nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m12 3 9 5-9 5-9-5 9-5Zm-9 9 9 5 9-5M3 16l9 5 9-5'/%3E%3C/svg%3E")}
 #proRail .proNav[data-module="10"]{--nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M3 20h18M5 17V9m5 8V4m5 13V7m5 10v-5'/%3E%3C/svg%3E")}
-#proRail .proNav[data-module="7"],#proRail .proNav[data-module="9"]{--nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Cpath d='M12 1v5m0 12v5M1 12h5m12 0h5'/%3E%3C/svg%3E")}
+#proRail .proNav[data-module="7"]{--nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='8'/%3E%3Cpath d='M12 1v5m0 12v5M1 12h5m12 0h5'/%3E%3C/svg%3E")}
 #proRail .proNav[data-page="system"]{--nav-icon:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='12' cy='12' r='4'/%3E%3Cpath d='M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2M19 5l-2 2M7 17l-2 2'/%3E%3C/svg%3E")}
 body[data-pro-page] .wrap>header{background:var(--zura-c17191b,#17191b)!important;border-color:var(--zura-c3c3e42,#3c3e42)!important;border-radius:7px!important;padding:6px 8px!important;gap:6px!important}
 #proStart{background:var(--zura-cff931e,#ff931e)!important;color:#111!important;border-color:var(--zura-cff931e,#ff931e)!important;min-height:34px!important;font-weight:800}
@@ -1211,7 +1211,47 @@ body[data-pro-page] #proAppearance .pro-theme-choice:focus-visible{outline:2px s
 @media(max-width:420px){#proAppearance .pro-theme-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}}
 @media(max-width:290px){#proAppearance .pro-theme-grid{grid-template-columns:minmax(0,1fr)}}
 
-</style><link rel="manifest" href="./manifest.webmanifest">
+</style><style id="proGeqLiveStyle">
+/* ZURA GEQ: channel-coloured machined handle above a fixed 24-cell LED rail. */
+body[data-pro-page] #ed[data-v66-module="3"]{min-width:0;overflow:hidden!important}
+body[data-pro-page] #ed[data-v66-module="3"] .pro-ch-head{gap:7px;flex-wrap:wrap}
+#ed .pro-geq-toolbar{display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin:12px 0 8px}
+#ed .pro-geq-legend{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;font-size:12px;font-weight:600;color:#f2f5f7;min-width:0}
+#ed #proGeqLive{color:#a5efb7}
+#ed .pro-geq-jump{display:flex;gap:5px;flex-wrap:nowrap;align-items:center}
+#ed .pro-geq-jump button{font-size:11px;min-height:34px;min-width:38px;padding:6px 12px;font-weight:750}
+#ed .pro-geq-board{--geq-height:252px;display:grid;grid-template-columns:27px minmax(0,1fr) 34px;align-items:start;gap:5px;min-width:0;max-width:100%;border:1px solid var(--zura-c747b83,#747b83);border-radius:9px;background:var(--zura-c3f454c,#3f454c);padding:9px 6px 5px}
+#ed .pro-geq-axis{display:grid;grid-template-rows:32px var(--geq-height) 24px;gap:8px;font-size:10px;font-weight:700;color:#e3e8ec;text-align:center;align-items:center;font-variant-numeric:tabular-nums}
+#ed .pro-geq-axis>span{line-height:1}
+#ed .pro-geq-scale,#ed .pro-geq-meter-scale{display:flex;flex-direction:column;justify-content:space-between;align-items:center;height:100%;line-height:1}
+#ed #proGeqRack{display:flex;position:relative;align-items:stretch;overflow-x:auto;overflow-y:hidden;gap:5px;padding:1px 1px 9px;scrollbar-width:auto;scrollbar-color:var(--pro-accent,#ff931e) #24282c;overscroll-behavior-x:contain;min-width:0;width:100%;max-width:100%;touch-action:pan-x}
+#ed #proGeqRack .gc{flex:1 0 53px;min-width:53px;max-width:78px;display:grid;grid-template-rows:32px var(--geq-height) 24px;gap:8px;padding:0 3px 2px;justify-items:center;align-items:center;border:1px solid var(--zura-c747b83,#747b83);border-radius:6px;background:var(--zura-c202224,#202224);color:#f3f5f7;box-shadow:inset 0 1px 1px #ffffff12}
+#ed #proGeqRack .gc.geq-selected{outline:2px solid var(--pro-accent,#ff931e);outline-offset:-2px;background:var(--zura-c2b3035,#2b3035)}
+#ed #proGeqRack .gc input{width:100%;min-width:0;max-width:100%;height:30px;font-size:12px;font-weight:750;border-radius:4px;text-align:center;padding:3px 0;box-sizing:border-box}
+#ed #proGeqRack .gt{width:100%;height:var(--geq-height);position:relative;cursor:ns-resize;touch-action:none;isolation:isolate}
+#ed #proGeqRack .gt:before{left:0;right:0;width:auto;height:auto;top:0;bottom:0;background:repeating-linear-gradient(to bottom,#a8b1bb40 0 1px,transparent 1px calc(var(--geq-height)/8));opacity:.9;z-index:-1}
+#ed #proGeqRack .gt:after{left:0;right:0;top:50%;height:1px;background:#edf2f8d6;z-index:1;pointer-events:none}
+#ed #proGeqRack .pro-geq-rail{position:absolute;z-index:0;top:0;bottom:0;left:50%;transform:translateX(-50%);width:15px;display:grid;grid-template-rows:repeat(24,minmax(0,1fr));gap:2px;padding:2px;border:1px solid #080a0c;border-radius:3px;background:#080a0c;pointer-events:none}
+#ed #proGeqRack .pro-geq-led{display:block;min-height:0;min-width:0;background:#263039;border-radius:1px;box-shadow:inset 0 0 0 1px #ffffff06}
+#ed #proGeqRack .pro-geq-led.lit.green{background:#54e323}
+#ed #proGeqRack .pro-geq-led.lit.amber{background:#ffc428}
+#ed #proGeqRack .pro-geq-led.lit.red{background:#ff3d4b}
+#ed #proGeqRack .gt .pro-geq-handle{display:block;position:absolute;left:50%;transform:translateX(-50%);width:39px;height:19px;margin-bottom:-9.5px;border:1px solid #0b0d10;border-radius:4px;z-index:3;background:linear-gradient(#f0f2f5 0,#a7acb2 48%,#757b82 51%,#cbced2 100%);box-shadow:0 2px 3px #000b,0 0 0 1px #ffffff33;pointer-events:none}
+#ed #proGeqRack .gt .pro-geq-handle:after{content:"";position:absolute;left:4px;right:4px;top:calc(50% - 1px);height:2px;border-radius:1px;background:var(--geq-handle,#ff931e)}
+#ed #proGeqRack .gt[data-outside="true"] .pro-geq-handle{outline:2px solid #ffc428;background:linear-gradient(#f0c77d,#a15d08)!important}
+#ed #proGeqRack .pro-geq-freq{font-size:11px;font-weight:750;white-space:nowrap;line-height:1}
+#ed .pro-geq-foot{display:flex;justify-content:space-between;gap:6px 14px;flex-wrap:wrap;margin-top:8px;font-size:11px;color:#f1f3f5}
+@media(max-width:700px){
+ #ed .pro-geq-board{--geq-height:228px;grid-template-columns:23px minmax(0,1fr) 29px;gap:3px;padding:6px 3px 3px}
+ #ed #proGeqRack .gc{flex-basis:55px;min-width:55px;max-width:65px}
+ #ed .pro-geq-jump{width:100%}
+ #ed .pro-geq-jump button{flex:1;min-width:0;min-height:43px;padding:6px 4px;font-size:12px}
+ #ed .pro-geq-legend{font-size:11px}
+ #ed .pro-geq-axis{font-size:9px}
+}
+
+</style>
+<link rel="manifest" href="./manifest.webmanifest">
 <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png">
 <link rel="apple-touch-icon" href="./apple-touch-icon.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -1227,21 +1267,20 @@ body[data-pro-page] #proAppearance .pro-theme-choice:focus-visible{outline:2px s
 </div>
 <button id="proMenuScrim" type="button" aria-label="Tutup menu navigasi" hidden></button>
 <nav id="proRail" aria-label="ZURA PRO navigation">
-<div class="proBrand"><span>ZURA AUDIO <em>PRO</em><small>V2.0.0 FINAL · DLMS 2×2</small></span><button id="proMenuClose" type="button" aria-label="Tutup menu">×</button></div>
+<div class="proBrand"><span>ZURA AUDIO <em>PRO</em><small>V2.1.1 · DLMS 2×2</small></span><button id="proMenuClose" type="button" aria-label="Tutup menu">×</button></div>
 <button class="proNav" data-page="home">Overview</button>
 <button class="proNav" data-page="source">Audio source</button>
 <div class="pro-nav-label">INPUT</div>
-<button class="proNav" data-page="channel" data-channel="2" style="--pro-dot:#a3e635">IN 1</button>
-<button class="proNav" data-page="channel" data-channel="3" style="--pro-dot:#fbbf24">IN 2</button>
+<button class="proNav" data-page="channel" data-channel="2">IN 1</button>
+<button class="proNav" data-page="channel" data-channel="3">IN 2</button>
 <div class="pro-nav-label">OUTPUT</div>
-<button class="proNav" data-page="channel" data-channel="0" style="--pro-dot:#22d3ee">OUT 1</button>
-<button class="proNav" data-page="channel" data-channel="1" style="--pro-dot:#f472b6">OUT 2</button>
+<button class="proNav" data-page="channel" data-channel="0">OUT 1</button>
+<button class="proNav" data-page="channel" data-channel="1">OUT 2</button>
 <div class="pro-nav-label">WORKSPACE</div>
 <button class="proNav" data-page="tools" data-module="5">Presets</button>
 <button class="proNav" data-page="tools" data-module="10">RTA Live / Bass</button>
 <button class="proNav" data-page="tools" data-module="7">Measurement</button>
 <button class="proNav" data-page="phasecheck">Phase Checker</button>
-<button class="proNav" data-page="tools" data-module="9">Calibration</button>
 <button class="proNav" data-page="workspace">Workspace</button><button class="proNav" data-page="system">System</button>
 
 </nav>
@@ -1318,7 +1357,7 @@ body[data-pro-page] #proAppearance .pro-theme-choice:focus-visible{outline:2px s
  </div>
  <p class="mut" style="margin:8px 0 0">Android: gunakan menu browser → Instal aplikasi / Tambahkan ke layar utama. iPhone/iPad: Safari → Bagikan → Tambahkan ke Layar Utama. Audio dari sumber eksternal membutuhkan izin dan dukungan perangkat.</p>
 </section>
-<section class="pro-dev-report" aria-label="Laporan pengujian versi"><h3>V2.0.0 FINAL</h3><div id="proBuildInfo">DSP Core V9.8.0 · rilis V2.0.0 · basis B005</div><div class="row"><button id="proDiagnosticsExport" type="button">EXPORT DIAGNOSTIK</button></div><p id="proDiagnosticsResult" class="mut" role="status">Ekspor status engine, sample rate, cadence visual, dan counter untuk evaluasi bug. Tanpa rekaman audio, label perangkat, atau preset.</p></section>
+<section class="pro-dev-report" aria-label="Laporan pengujian versi"><h3>V2.1.1</h3><div id="proBuildInfo">DSP Core V9.8.0 · rilis V2.1.1 · GEQ Live</div><div class="row"><button id="proDiagnosticsExport" type="button">EXPORT DIAGNOSTIK</button></div><p id="proDiagnosticsResult" class="mut" role="status">Ekspor status engine, sample rate, cadence visual, dan counter untuk evaluasi bug. Tanpa rekaman audio, label perangkat, atau preset.</p></section>
  <div class="engine-panel">
   <span id="audioInfo" class="mut">Audio: belum aktif</span>
   <span id="health">Frames 0 • Fault 0 • Reject 0</span>
@@ -1406,7 +1445,7 @@ body[data-pro-page] #proAppearance .pro-theme-choice:focus-visible{outline:2px s
   .grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:8px}
   .grid2 .f{flex-direction:row;justify-content:space-between;align-items:center;margin:5px 0}
   </style>
-  <div class="module-tabs row" aria-label="Modul DSP"><button id="v64Overview" type="button" class="on" aria-pressed="true"><span aria-hidden="true">▦</span><span class="v662-menu-label">CONSOLE</span></button><button id="t0" class="on"><span aria-hidden="true">▤</span><span class="v662-menu-label">TABEL PEQ 15 BAND</span></button><button id="t1"><span aria-hidden="true">⌁</span><span class="v662-menu-label">CROSSOVER</span></button><button id="t2"><span aria-hidden="true">⏱</span><span class="v662-menu-label">DELAY &amp; LIMITER</span></button><button id="t3"><span aria-hidden="true">▥</span><span class="v662-menu-label">EQ 31 BAND</span></button><button id="t4"><span aria-hidden="true">◒</span><span class="v662-menu-label">COMPRESSOR</span></button><button id="t5"><span aria-hidden="true">▣</span><span class="v662-menu-label">PRESET MANAGER</span></button><button id="t6"><span aria-hidden="true">∿</span><span class="v662-menu-label">PHASE &amp; FIR</span></button><button id="t7"><span aria-hidden="true">◎</span><span class="v662-menu-label">MEASUREMENT</span></button><button id="t8"><span aria-hidden="true">◈</span><span class="v662-menu-label">ADV. DYNAMICS</span></button><button id="t9"><span aria-hidden="true">⊙</span><span class="v662-menu-label">CALIBRATION</span></button><button id="t10"><span aria-hidden="true">▧</span><span class="v662-menu-label">RTA / BASS</span></button></div>
+  <div class="module-tabs row" aria-label="Modul DSP"><button id="v64Overview" type="button" class="on" aria-pressed="true"><span aria-hidden="true">▦</span><span class="v662-menu-label">CONSOLE</span></button><button id="t0" class="on"><span aria-hidden="true">▤</span><span class="v662-menu-label">TABEL PEQ 15 BAND</span></button><button id="t1"><span aria-hidden="true">⌁</span><span class="v662-menu-label">CROSSOVER</span></button><button id="t2"><span aria-hidden="true">⏱</span><span class="v662-menu-label">DELAY &amp; LIMITER</span></button><button id="t3"><span aria-hidden="true">▥</span><span class="v662-menu-label">EQ 31 BAND</span></button><button id="t4"><span aria-hidden="true">◒</span><span class="v662-menu-label">COMPRESSOR</span></button><button id="t5"><span aria-hidden="true">▣</span><span class="v662-menu-label">PRESET MANAGER</span></button><button id="t6"><span aria-hidden="true">∿</span><span class="v662-menu-label">PHASE &amp; FIR</span></button><button id="t7"><span aria-hidden="true">◎</span><span class="v662-menu-label">MEASUREMENT</span></button><button id="t8"><span aria-hidden="true">◈</span><span class="v662-menu-label">ADV. DYNAMICS</span></button><button id="t10"><span aria-hidden="true">▧</span><span class="v662-menu-label">RTA / BASS</span></button></div>
   <section class="card v64-quick v64-gate" id="v64Gate" aria-label="Noise Gate channel terpilih"></section>
   <div class="card" id="eqCard">
    <div class="row" style="justify-content:space-between;margin-bottom:6px"><h3 id="gt" style="margin:0">PEQ / RTA · OUT 1</h3>
@@ -1436,7 +1475,7 @@ body[data-pro-page] #proAppearance .pro-theme-choice:focus-visible{outline:2px s
     <div class="v963-note">Level visual RTA −15…+15, jarak batas minimal 1. Warna naik langsung, turun setelah toleransi. Bukan dBFS/CLIP; tidak mengubah DSP.</div>
    </section>
    <canvas id="cv" aria-label="Kurva respons filter dan batang RTA channel terpilih. Titik PEQ yang ON dapat digeser; band OFF tersembunyi. Pilih band dan scroll pada grafik untuk mengatur Q; klik area kosong atau tekan Escape untuk kembali ke scroll halaman."></canvas><div id="graphError" role="status" class="mut" hidden style="color:#fbbf24"></div>
-   <div class="v63-legend"><span><i class="v63-line"></i>Respons filter</span><span><i class="v63-pair"></i>Pasangan</span><span id="v963Legend" title="Warna seluruh batang menurut batas visual RTA; bukan CLIP."><i id="v963Swatch" class="v63-rta"></i>RTA rel. ±15</span><span><i class="v66-peak-key"></i>Peak hold</span><span><i class="v66-cut-key"></i>Crossover cut</span></div>
+   <div class="v63-legend"><span><i id="proEqTraceKey" class="v63-line"></i>Respons filter</span><span><i id="proEqPairKey" class="v63-pair"></i>Pasangan</span><span id="v963Legend" title="Warna seluruh batang menurut batas visual RTA; bukan CLIP."><i id="v963Swatch" class="v63-rta"></i>RTA rel. ±15</span><span><i class="v66-peak-key"></i>Peak hold</span><span><i class="v66-cut-key"></i>Crossover cut</span></div>
    <div class="v63-bandhead"><strong id="v63BandRead">B01</strong><span id="v806PeqHint" class="mut">Pilih band · geser · scroll grafik untuk Q</span><div class="v960-peq-actions"><strong id="v960BandCount" role="status">15/15 BAND ON</strong><button type="button" id="v960AllOn" title="Aktifkan seluruh band channel ini; gain tersimpan digunakan">ALL ON</button><button type="button" id="v960AllOff" title="Bypass seluruh band tanpa menghapus pengaturan">ALL OFF</button></div></div>
    <div class="bands" id="bands"></div>
    <div class="row" id="bandctl"></div>
@@ -1453,12 +1492,6 @@ body[data-pro-page] #proAppearance .pro-theme-choice:focus-visible{outline:2px s
   .strip{background:var(--pan2);border:1px solid var(--line);border-radius:6px;padding:4px;display:flex;flex-direction:column;gap:5px;align-items:center;min-width:0}
   .strip{border-top-width:3px;cursor:pointer}.strip:focus-visible{outline:2px solid #38bdf8;outline-offset:2px}.strip:hover{background:#1b2432}
   .matrix{display:grid;grid-template-columns:minmax(52px,.65fr) repeat(2,minmax(0,1fr));gap:5px;align-items:center}.matrix-head{font-weight:700;text-align:center;overflow-wrap:anywhere}.matrix-cell{background:#0b0f17;border:1px solid var(--line);border-radius:5px;padding:5px;display:flex;flex-direction:column;gap:4px;min-width:0}.matrix-cell button{width:100%;padding:4px}.matrix-cell input[type=range]{width:100%;accent-color:var(--acc)}.matrix-cell input[type=number]{width:100%;min-width:0;text-align:center;padding:3px}.matrix-cell.off{opacity:.65}.matrix-status{grid-column:1/-1;min-height:14px}
-  .strip:nth-child(3){border-top:3px solid #22d3ee}
-  .strip:nth-child(4){border-top:3px solid #f472b6}
-  .strip:nth-child(3).sel{border-color:#22d3ee}
-  .strip:nth-child(4).sel{border-color:#f472b6}
-  #s0.on{background:#22d3ee;border-color:#22d3ee;color:#06121a}
-  #s1.on{background:#f472b6;border-color:#f472b6;color:#1f0712}
   .strip button{width:100%;padding:4px 2px;font-size:11px}
   .strip button.mute.on{background:var(--red);border-color:var(--red)}
   .clip{width:100%;text-align:center;font-size:10px;font-weight:700;border-radius:4px;padding:2px;background:#1f1214;color:#7f4a4a}
@@ -1697,10 +1730,6 @@ select,input[type=number],input[type=text]{background:#121b22;border-color:#5360
 .strip{border:1px solid #647584;border-top-width:4px;background:linear-gradient(90deg,#2b3741,#39454e 8%,#303b45 50%,#26313b 92%);border-radius:4px;box-shadow:inset 0 1px 1px #afc3d020,0 2px 3px #0005;padding:6px;gap:5px}
 .strip:hover,.strip.sel{background:linear-gradient(90deg,#2b3c47,#435462 8%,#354652 60%,#2b3b46)}
 .strip .nm{border-radius:3px;background:#15222b;border:1px solid #586675;color:#e1e8ef;font-size:14px;letter-spacing:.06em;min-height:29px;box-shadow:inset 0 1px 4px #0008}
-.strip:nth-child(1) .nm{border-left:5px solid #a3e635}
-.strip:nth-child(2) .nm{border-left:5px solid #fbbf24}
-.strip:nth-child(3) .nm{border-left:5px solid #22d3ee}
-.strip:nth-child(4) .nm{border-left:5px solid #f472b6}
 .strip .v61-select{background:linear-gradient(#4d5b65,#313d47);color:#edf3f7;min-height:30px;font-size:10px;border-color:#81939e}
 .strip .v61-select[aria-pressed="true"]{background:#e1c35e;color:#171c20;border-color:#ffdf7e;font-weight:850;box-shadow:inset 0 1px 1px #fff8,0 0 7px #e3bb3d55}
 .strip .v61-switches{gap:3px}
@@ -1872,16 +1901,8 @@ button:hover:not(:disabled){border-color:#76a4bd}
 .strip{background:#253340;border-color:#4a6072;box-shadow:none}
 .strip:hover,.strip.sel{background:#304557}
 .strip .nm{background:#162735;color:#e7eff4;box-shadow:none}
-.strip:nth-child(1) .nm{background:#263d2d;border-color:#90c95d;color:#cdf3aa}
-.strip:nth-child(2) .nm{background:#433724;border-color:#d8ad57;color:#ffe0a0}
-.strip:nth-child(3) .nm{background:#1c3c4a;border-color:#52cfe4;color:#b7eff7}
-.strip:nth-child(4) .nm{background:#402b42;border-color:#d27bb6;color:#f5c9e7}
 .strip .v61-select[aria-pressed="true"]{background:#51c8d6;border-color:#84eaf5;box-shadow:none;color:#0b2632}
 .strip .col{background:#14202b;box-shadow:inset 0 1px 4px #0008}
-.strip:nth-child(1) .knob{background:linear-gradient(#d2ed9c,#91be66 42%,#233728 43%,#233728 55%,#90b967 56%,#bdd78c)}
-.strip:nth-child(2) .knob{background:linear-gradient(#ffe4a2,#d5ad57 42%,#423522 43%,#423522 55%,#d0a957 56%,#f6d283)}
-.strip:nth-child(3) .knob{background:linear-gradient(#b0f2f9,#62b9d0 42%,#193b4a 43%,#193b4a 55%,#63b4cb 56%,#9fdae7)}
-.strip:nth-child(4) .knob{background:linear-gradient(#f9c9ea,#d58abf 42%,#422c40 43%,#422c40 55%,#cc82b4 56%,#edb4df)}
 @media(min-width:1100px){
  .main>.v62-screen{grid-template-columns:var(--v662-nav-width) minmax(0,1.55fr) minmax(0,1fr)}
  .v62-screen #cv{height:280px}
@@ -1922,16 +1943,8 @@ button:hover:not(:disabled){border-color:#76a4bd}
 #spectrumDetails{background:#12212d;border-color:#375268}
 .v62-deck .v61-mixer-card,.v62-deck .v61-routing-card{background:#12222e;border-color:#3c586a}
 .strip{background:#1d2c39;border-color:#3a566c;border-top-width:3px;border-radius:6px}
-.strip:nth-child(1){--v65-accent:#8dda81;border-top-color:var(--v65-accent)}
-.strip:nth-child(2){--v65-accent:#efc365;border-top-color:var(--v65-accent)}
-.strip:nth-child(3){--v65-accent:#5bd3e4;border-top-color:var(--v65-accent)}
-.strip:nth-child(4){--v65-accent:#d78bbb;border-top-color:var(--v65-accent)}
 .strip.sel{background:#273e4e;border-color:var(--v65-accent);box-shadow:inset 0 0 0 1px var(--v65-accent)}
 .strip .nm{border-radius:4px;font-weight:800;letter-spacing:.035em}
-.strip:nth-child(1) .nm{background:#2d5137;border-color:#8dda81;color:#ecffe4}
-.strip:nth-child(2) .nm{background:#554421;border-color:#efc365;color:#ffebbd}
-.strip:nth-child(3) .nm{background:#1d4b62;border-color:#5bd3e4;color:#d5fbff}
-.strip:nth-child(4) .nm{background:#4d2b4e;border-color:#d78bbb;color:#fbe3f8}
 .strip .v61-select[aria-pressed="true"]{background:var(--v65-accent);color:#10232b;border-color:var(--v65-accent);box-shadow:none}
 .strip .col{background:#0d1c29;border-color:#39566a;box-shadow:inset 0 1px 4px #0008}
 .strip .knob{box-shadow:0 2px 4px #0009}
@@ -1972,12 +1985,12 @@ button:hover:not(:disabled){border-color:#76a4bd}
 .v64-gate-note{font-size:9px;color:#96b7ba;margin-top:4px}
 /* Contextual color, original console + preserved V6.5 detail arrangement. */
 :root{--v66-accent:#54b5db}
-#t0,#t3,#t10{--mod:#54c3e8}#t1{--mod:#78aefa}#t2{--mod:#efb56e}#t4{--mod:#efbe72}#t5{--mod:#bea0fa}#t6{--mod:#e39acf}#t7,#t9{--mod:#79d4a3}#t8{--mod:#56d1bb}#v64Overview{--mod:#62d7e1}
+#t0,#t3,#t10{--mod:var(--zura-theme-accent,#ff931e)}#t1{--mod:var(--zura-theme-accent,#ff931e)}#t2{--mod:var(--zura-theme-accent,#ff931e)}#t4{--mod:var(--zura-theme-accent,#ff931e)}#t5{--mod:var(--zura-theme-accent,#ff931e)}#t6{--mod:var(--zura-theme-accent,#ff931e)}#t7{--mod:var(--zura-theme-accent,#ff931e)}#t8{--mod:var(--zura-theme-accent,#ff931e)}#v64Overview{--mod:var(--zura-theme-accent,#ff931e)}
 .module-tabs button{display:flex;align-items:center;gap:5px;text-align:left;background:#263542;color:#d4e4ee;border:1px solid #34495a;min-width:0}
 .module-tabs button>span[aria-hidden="true"]{font-size:13px;opacity:.85;flex:none}
 .module-tabs button.on{color:var(--mod);border-color:var(--mod);border-left:3px solid var(--mod);background:color-mix(in srgb,var(--mod) 16%,#14212d);box-shadow:none}
-#ed[data-v66-module="0"],#ed[data-v66-module="3"],#ed[data-v66-module="10"]{--mod:#54c3e8}
-#ed[data-v66-module="1"]{--mod:#78aefa}#ed[data-v66-module="2"]{--mod:#efb56e}#ed[data-v66-module="4"]{--mod:#efbe72}#ed[data-v66-module="5"]{--mod:#bea0fa}#ed[data-v66-module="6"]{--mod:#e39acf}#ed[data-v66-module="7"],#ed[data-v66-module="9"]{--mod:#79d4a3}#ed[data-v66-module="8"]{--mod:#56d1bb}
+#ed[data-v66-module="0"],#ed[data-v66-module="3"],#ed[data-v66-module="10"]{--mod:var(--zura-theme-accent,#ff931e)}
+#ed[data-v66-module="1"]{--mod:var(--zura-theme-accent,#ff931e)}#ed[data-v66-module="2"]{--mod:var(--zura-theme-accent,#ff931e)}#ed[data-v66-module="4"]{--mod:var(--zura-theme-accent,#ff931e)}#ed[data-v66-module="5"]{--mod:var(--zura-theme-accent,#ff931e)}#ed[data-v66-module="6"]{--mod:var(--zura-theme-accent,#ff931e)}#ed[data-v66-module="7"]{--mod:var(--zura-theme-accent,#ff931e)}#ed[data-v66-module="8"]{--mod:var(--zura-theme-accent,#ff931e)}
 #ed{border-top:3px solid var(--mod,#54b5db)}#ed h3{color:var(--mod,#54b5db)!important}#ed input[type=range]{accent-color:var(--mod,#54b5db)}
 #ed .pro-section{border-top:2px solid var(--mod,#54b5db)}
 .v64-quick{display:none}.v64-quick[hidden]{display:none!important}
@@ -2202,12 +2215,8 @@ button:hover:not(:disabled){border-color:#76a4bd}
 
 
 <style id="v802-color-system">
-/* One stable channel palette; independent semantic state colors. */
-:root{--v802-ch:#22d3ee;--v802-on-bg:#18543b;--v802-on-edge:#60d69a;--v802-on-text:#b0f5ca;--v802-off-bg:#58282f;--v802-off-edge:#ef7b82;--v802-off-text:#ffc1c2}
-[data-v802-channel="0"]{--v802-ch:#22d3ee}
-[data-v802-channel="1"]{--v802-ch:#f472b6}
-[data-v802-channel="2"]{--v802-ch:#a3e635}
-[data-v802-channel="3"]{--v802-ch:#fbbf24}
+/* Theme accent for controls; independent plot palette and semantic states. */
+:root{--v802-ch:var(--zura-theme-accent,#ff931e);--v802-on-bg:#18543b;--v802-on-edge:#60d69a;--v802-on-text:#b0f5ca;--v802-off-bg:#58282f;--v802-off-edge:#ef7b82;--v802-off-text:#ffc1c2}
 button[data-v802-select]{background:#263542!important;border-color:#40596a!important;color:#d4e4ee!important;box-shadow:none!important}
 button[data-v802-select][aria-pressed="true"]{background:var(--v802-ch)!important;border-color:var(--v802-ch)!important;color:#0c1922!important;font-weight:750;box-shadow:inset 0 0 0 1px #ffffff25!important}
 button[data-v802-select][aria-pressed="true"] small{color:#0c1922!important}
@@ -4520,7 +4529,7 @@ const strips=['IN 1','IN 2','OUT 1','OUT 2'].map((name,i)=>{
  const inv=el('button',{className:'inv',textContent:'Ø NOR',ariaLabel:'Polaritas '+name,onclick:()=>v66TogglePolarity(c)});
  const selectCh=el('button',{className:'v61-select',textContent:'SELECT · '+name,ariaLabel:'Pilih channel '+name,onclick:()=>pick(c)});selectCh.setAttribute('aria-pressed','false');
  const root=el('div',{className:'strip',tabIndex:0},title,selectCh,el('div',{className:'v61-lamps'},clip,lim,cmp),el('div',{className:'v61-switches'},mute,inv),el('div',{className:'col'},scale,fader,el('div',{className:'led v971-meter',title:'Meter −72…0 dBFS; badan hijau, tip sesuai level, kapsul terpisah peak hold 300 ms; titik ungu di sisi: threshold limiter.'},...leds,mark),levelScale),el('div',{className:'v62-gain'},el('span',{textContent:'GAIN dB'}),num),el('div',{className:'v62-readouts'},lv,rmsRead,holdRead,headRead,gr));
- root.setAttribute('role','group');root.setAttribute('aria-label','Channel '+name);root.onpointerdown=()=>pick(c);root.onclick=()=>pick(c);root.onfocusin=()=>pick(c);root.onkeydown=e=>{if(e.target===root&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(c);}};root.style.borderTopColor=['#22d3ee','#f472b6','#a3e635','#fbbf24'][c];
+ root.setAttribute('role','group');root.setAttribute('aria-label','Channel '+name);root.onpointerdown=()=>pick(c);root.onclick=()=>pick(c);root.onfocusin=()=>pick(c);root.onkeydown=e=>{if(e.target===root&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(c);}};
  $('mixer').append(root);
  title.onchange=()=>setName(c,title.value);title.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')title.blur();};
  return {title,selectCh,inv,txt:0,cmp,cr:0,lim,mark,i,c,isIn,get,root,knob,fader,leds,num,lv,rmsRead,holdRead,headRead,gr,clip,mute,shown:-Infinity,hold:0,grv:0,grHold:0,clipUntil:0,holdPeak:0,rmsShown:0,preShown:0,v971Peak:-Infinity,v971PeakUntil:0};
@@ -4632,7 +4641,8 @@ function paintSpectrum(draw,id){
 }
 function spectrumFrame(now){
  requestAnimationFrame(spectrumFrame);
- if(document.hidden)return;
+ if(document.hidden){proGeqRelease();return;}
+ proGeqFrame(now);
  try{v71Frame();}catch(e){v71Text(proPcVisible()?'proPcStatus':'v71PlotLegend','Grafik analyzer gagal: '+e.message);}
  if(proPcVisible())return;
  // Dedicated RTA/measurement within DSP remain active; the shared Console plots do not.
@@ -4675,7 +4685,9 @@ function proSpectrumSelect(value){
 const curveCache=new Map();let spectrumBuffers=[new Float32Array(4096),new Float32Array(4096)];
 function resizeAnalysis(){for(const a of an)a.fftSize=fftFrames;spec=new Float32Array(fftFrames/2);spectrumBuffers=[new Float32Array(fftFrames/2),new Float32Array(fftFrames/2)];}
 
+// CH is a chart/legend palette only, never a control color.
 const CH=['#22d3ee','#f472b6','#a3e635','#fbbf24'],S=c=>strips[ORD.indexOf(c)];
+function proUiAccent(){const style=document.body.style,v=style.getPropertyValue?.('--zura-theme-accent')||style['--zura-theme-accent'];return /^#[0-9a-f]{6}$/i.test(v)?v:'#ff931e';}
 // ZURA Spectrum Lab: canvas-only display; unchanged DSP filters and FFT source.
 let v63RtaEnabled=true,v63ComponentCache=null,v66PeakState=null,v66TelemetryAt=0,v664DynWindow=null;
 const V63_BAND_COLORS=['#ff4242','#49cf2e','#00c7e9','#ffb314','#ff7b24','#f236a7','#9b58ff','#2579ff','#25e2a2','#ffcc32','#ff5b93','#7c68ff','#27cced','#f9812a','#7edb49'];
@@ -4832,7 +4844,7 @@ function v63SyncControls(){
  if(rta)v802State(rta,v63RtaEnabled,'RTA');
  if(peq)v802State(peq,!!cfg[ch][PEQ_ON],'PEQ');
  if(info){const v=cfg[ch],o=6+band*4;
-  v5Text(info,(v666BandFocused?'':'Editor: ')+v63BandName(band)+(v960BandOn(ch,band)?' ON':' OFF')+'  ·  '+v63Freq(v[o+1])+'  ·  '+v63Signed(v[o+2])+'  ·  Q '+v[o+3].toFixed(2));info.style.color=v666BandFocused?v63BandColor(band):'#a9c0cf';}
+  v5Text(info,(v666BandFocused?'':'Editor: ')+v63BandName(band)+(v960BandOn(ch,band)?' ON':' OFF')+'  ·  '+v63Freq(v[o+1])+'  ·  '+v63Signed(v[o+2])+'  ·  Q '+v[o+3].toFixed(2));info.style.color=v666BandFocused?'var(--zura-theme-accent,#ff931e)':'#a9c0cf';}
  Array.from($('bands')?.children||[]).forEach((btn,b)=>{const selected=v666BandFocused&&b===band,enabled=v960BandOn(ch,b);btn.classList.toggle('on',selected);v668Attr(btn,'aria-pressed',String(selected));v668Attr(btn,'data-v960-state',enabled?'on':'off');v668Attr(btn,'aria-label','Pilih band '+(b+1)+' · '+(enabled?'ON':'OFF'));});
  for(const id of ['v960BandCount','v960TableCount']){const e=$(id);if(e)v5Text(e,v960CountText(ch));}
  const allOn=$('v960AllOn'),allOff=$('v960AllOff');if(allOn)allOn.disabled=v960BandCount(ch)===15&&!wsHas(ch,'peq');if(allOff)allOff.disabled=v960BandCount(ch)===0&&!wsHas(ch,'peq');
@@ -5027,7 +5039,7 @@ function graph(){
   g.stroke();g.setLineDash([]);
  };
  curve(ch^1,CH[ch^1]+'88',1.15,[5,5]);
- curve(ch,'#00d7ef',2.65,[]);
+ curve(ch,CH[ch],2.65,[]);
  // A visibly distinct selected-band response with all 15 editable band handles.
  const showNumbers=p.w>=385;
  for(let b=0;b<15;b++){
@@ -6707,7 +6719,7 @@ function v3ModeSync(){
  v7RefreshSourceControls();v7InputMeter();
  const basic=v3Mode==='basic';
  for(const id of ['v3Flow','wsPanel','systemPanel'])$(id).hidden=basic;
- for(let i=6;i<11;i++)$('t'+i).hidden=basic;
+ for(const i of [6,7,8,10])$('t'+i).hidden=basic;
  for(const id of ['pre','wsPanel','mixer','route','eqCard','ed','v64Gate','v64Dyn'])$(id).inert=v3Locked;v64QuickGuard();
  $('tuneLock').setAttribute('aria-pressed',String(v3Locked));$('tuneLock').textContent=v3Locked?'UNLOCK TUNING':'LOCK TUNING';
 }
@@ -6722,7 +6734,7 @@ function v3Refresh(){
  if(!v3StageNodes.length){for(const c of ORD){const cells=Array.from({length:6},()=>el('td'));$('stageRows').append(el('tr',{},...cells));v3StageNodes.push(cells);}}
  for(let i=0;i<4;i++){const c=ORD[i],cells=v3StageNodes[i],g=st?.gate?.[c],q=st?.deq?.[c],values=[NM[c],fmt(st?.raw?.[c]),fmt(st?.ci?.[c]),fmt(st?.co?.[c]),fmt(st?.out?.[c]),live&&Number.isFinite(g)&&Number.isFinite(q)?fmt(g)+' / '+fmt(q):'—'];for(let j=0;j<6;j++)if(cells[j].textContent!==values[j])cells[j].textContent=values[j];[st?.raw?.[c],st?.ci?.[c],st?.co?.[c],st?.out?.[c]].forEach((amp,j)=>v972Mark(cells[j+1],live?v972Db(amp):null));}
  if(tab===8){const e=$('v3AdvLive');if(e)e.textContent='Gate GR '+fmt(st?.gate?.[ch])+' dB • Dynamic EQ max GR (satu band) '+fmt(st?.deq?.[ch])+' dB';const inactive=!flatResetAllowed()||v3Locked;for(const k of Object.keys(ADV_DEFAULT)){const f=$('adv_'+k);if(f)f.disabled=inactive;}for(let i=0;i<2;i++)for(const k of EXTRA_KEYS){const f=$('adv_extra_'+i+'_'+k);if(f)f.disabled=inactive;}}
- if(tab===4&&$('v4CompLink')){$('v4CompLink').disabled=!flatResetAllowed()||v3Locked;v5Text($('v4CompLinkStatus'),compLink[ch<2?0:1]?(cfg[ch<2?0:2][C_ON]&&cfg[ch<2?1:3][C_ON]?'LINK ACTIVE pada kedua compressor':'LINK SIAP — aktifkan kedua compressor'):'Independent');}if(tab===9)v3CalRead();if(tab===10)v3UpdateRta();
+ if(tab===4&&$('v4CompLink')){$('v4CompLink').disabled=!flatResetAllowed()||v3Locked;v5Text($('v4CompLinkStatus'),compLink[ch<2?0:1]?(cfg[ch<2?0:2][C_ON]&&cfg[ch<2?1:3][C_ON]?'LINK ACTIVE pada kedua compressor':'LINK SIAP — aktifkan kedua compressor'):'Independent');}if(tab===10)v3UpdateRta();
 }
 function v3AdvancedView(){
  const a=advancedSettings[ch],num=(k,label)=>{
@@ -6747,28 +6759,6 @@ function v4ExtraView(i){
  });
  return el('section',{className:'pro-section'},el('h3',{textContent:'Dynamic EQ '+(i+2)+' — cut only'}),v802BindState(el('button',{id:id('deqOn'),type:'button',onclick:()=>{if(!allowed())return notice('STOP dan buka tuning dahulu.','warn');wsEditAdv(c,'deqOn',!b.deqOn,i);changed('adv:'+c+':'+i);render();}}),()=>!!b.deqOn,'DYNAMIC EQ'),...controls);
 }
-// Calibration worksheet: manual external values, no automatic DSP change.
-let v3Align={out1:'',out2:''};
-function v3Arrival(a,b){if(a===''||b===''||!Number.isFinite(+a)||!Number.isFinite(+b)||Math.abs(+a)>1000||Math.abs(+b)>1000)return null;const diff=+b-(+a);return {out1:Math.max(0,diff),out2:Math.max(0,-diff),valid:Math.abs(diff)<=150};}
-let v3CalChannel=0,v3CalStage='amp',v3CalRecords=Array.from({length:4},()=>({adc:{db:'',ref:'',target:''},dac:{db:'',ref:'',target:''},amp:{db:'',ref:'',target:'',ohm:'',watts:''}}));
-function v3Calibration(rec){
- const num=k=>rec[k]!==''&&rec[k]!==null&&rec[k]!==undefined?Number(rec[k]):NaN;
- const db=num('db'),ref=num('ref'),target=num('target'),ohm=num('ohm'),watts=num('watts');
- const valid=Number.isFinite(db)&&db>=-100&&db<=0&&Number.isFinite(ref)&&ref>0&&ref<=1000;
- const equivalent=valid&&Number.isFinite(target)&&target>0&&target<=1000?db+20*Math.log10(target/ref):null;
- const nominal=Number.isFinite(ohm)&&ohm>0&&ohm<=100&&Number.isFinite(watts)&&watts>0&&watts<=100000?Math.sqrt(ohm*watts):null;
- return {valid,dbfsRms:equivalent,idealSinePeakDbfs:equivalent===null?null:equivalent+20*Math.log10(Math.SQRT2),nominalVoltsRms:nominal,nominalDbfsRms:valid&&nominal!==null?db+20*Math.log10(nominal/ref):null};
-}
-function v3CalView(){
- const stage=el('select',{id:'v3CalStage',ariaLabel:'Tahap kalibrasi',value:v3CalStage},...['adc','dac','amp'].map((x,i)=>el('option',{value:x,textContent:['ADC / input analog','DAC / output analog','Amplifier / keseluruhan chain'][i]})));stage.value=v3CalStage;stage.onchange=()=>{v3CalStage=stage.value;render();};
- const sel=el('select',{id:'v3CalChannel',ariaLabel:'Channel kalibrasi'},...ORD.map(c=>el('option',{value:String(c),textContent:NM[c]})));sel.value=String(v3CalChannel);v802Tag(sel,v3CalChannel);sel.onchange=()=>{v3CalChannel=+sel.value;render();};
- const r=v3CalRecords[v3CalChannel][v3CalStage],num=(k,l,min,max)=>{const f=el('input',{id:'v3cal_'+k,type:'number',value:r[k]??'',min,max,step:'any',ariaLabel:l});f.oninput=()=>{r[k]=f.value;v3CalRead();};return field(l,f);};
- const arrival=(k,l)=>{const f=el('input',{type:'number',value:v3Align[k],ariaLabel:l,step:.01});f.oninput=()=>{v3Align[k]=f.value;v3CalRead();};return field(l,f);};
- const controls=[num('db','Referensi digital RMS dBFS',-100,0),num('ref','Tegangan referensi terukur RMS (V)',.0001,1000),num('target','Tegangan target RMS (V)',.0001,1000)];
- if(v3CalStage==='amp')controls.push(num('ohm','Impedansi nominal (Ω)',.1,100),num('watts','Data daya nominal (W)',.01,100000));
- return [el('h3',{textContent:'Calibration Worksheet'}),el('div',{className:'mut',textContent:'Masukkan data yang sudah diukur dengan alat dan prosedur yang sesuai. Tidak mengeluarkan sinyal, tidak mengukur perangkat, tidak mengubah gain/limiter, bukan batas aman driver. Gunakan unit RMS yang konsisten. Nilai peak hanya ekuivalen sinus ideal.'}),el('div',{className:'row'},field('Channel',sel),field('Tahap',stage)),el('div',{className:'grid2'},...controls),el('div',{id:'v3CalResult',className:'v3-result',role:'status'}),el('div',{className:'row'},el('button',{textContent:'EXPORT WORKSHEET',onclick:()=>{try{pDownload('ZURA-Cal-Worksheet.json',{schema:'zura-calibration-worksheet-v1',manual:true,records:v3CalRecords,units:'V RMS, dBFS RMS, nominal Ω/W',created:new Date().toISOString()});notice('Worksheet diekspor.','ok');}catch(e){notice('Export gagal: '+e.message,'warn');}}}),el('button',{textContent:'RESET TAHAP',onclick:()=>{for(const k of Object.keys(r))r[k]='';render();}})),el('div',{className:'mut',textContent:'Data worksheet hanya sesi ini; ekspor JSON sebagai catatan. Perubahan sistem gain/hardware membuat referensi lama tidak lagi berlaku.'}),el('section',{className:'pro-section'},el('h3',{textContent:'Sub / Top Arrival Alignment — preview'}),el('div',{className:'mut',textContent:'Isi arrival time terukur terhadap referensi waktu yang sama, posisi mic sama, dan konfigurasi tetap. Preview penambahan delay pada jalur yang lebih cepat; bukan auto apply atau jaminan phase alignment.'}),el('div',{className:'grid2'},arrival('out1','OUT 1 arrival ms'),arrival('out2','OUT 2 arrival ms')),el('div',{id:'v3ArrivalResult',className:'v3-result'}))];
-}
-function v3CalRead(){const e=$('v3CalResult');if(!e)return;const al=v3Arrival(v3Align.out1,v3Align.out2),ae=$('v3ArrivalResult');if(ae)ae.textContent=al?(al.valid?'Tambahan delay OUT 1: '+al.out1.toFixed(2)+' ms / OUT 2: '+al.out2.toFixed(2)+' ms. Periksa total delay, crossover dan ukur ulang.':'Selisih melebihi kapasitas delay 150 ms; jangan terapkan.'):'Masukkan kedua arrival time.';const v=v3Calibration(v3CalRecords[v3CalChannel][v3CalStage]),f=(n,u)=>Number.isFinite(n)?n.toFixed(2)+' '+u:'—';e.textContent='Referensi: '+(v.valid?'data manual valid (belum terverifikasi)':'belum lengkap')+'\nTarget ekuivalen: '+f(v.dbfsRms,'dBFS RMS')+'\nSinus ideal: '+f(v.idealSinePeakDbfs,'dBFS peak')+(v3CalStage==='amp'?'\nEstimasi V RMS = √(W × Ω nominal): '+f(v.nominalVoltsRms,'V RMS')+'\nEkuivalen nominal: '+f(v.nominalDbfsRms,'dBFS RMS'):'')+(v.idealSinePeakDbfs!==null&&v.idealSinePeakDbfs>0?'\nDi atas full scale ideal; data/target tidak cocok.':'');}
 /* Same octave integration model, pre-computed bin geometry.
  * No changes to analyser FFT or core audio samples. Bounded 8 plan cache.
  */
@@ -6836,16 +6826,6 @@ function proRtaControls(){
 function proTargetPresets(){
  const p=el('select',{id:'proTargetPreset',ariaLabel:'Preset target curve'},...[[99,'Custom'],[0,'Flat'],[-.5,'Gentle −0.5 dB/oct'],[-1,'Tilt −1 dB/oct'],[-2,'Tilt −2 dB/oct']].map(([v,t])=>el('option',{value:String(v),textContent:t})));p.value=v71Cfg.target===0&&v71Cfg.targetOn&&[0,-.5,-1,-2].includes(v71Cfg.slope)?String(v71Cfg.slope):'99';
  p.onchange=()=>{if(p.value==='99')return;v71Cfg.targetOn=true;v71Cfg.target=0;v71Cfg.slope=+p.value;$('v71TargetOn').checked=true;$('v71Target').value='0';$('v71Slope').value=p.value;v71DrawKey='';};return field('Target preset',p);
-}
-function proCalView(){
- const old=v3CalView();
- const go=(key)=>{if(v71Session||mSession)return notice('STOP UKUR terlebih dahulu.','warn');if(key==='advanced')proMeasureOpened.miccal=true;const n=[...$('proRail').querySelectorAll('.proNav')].find(n=>n.dataset.page==='tools'&&n.dataset.module==='7');n?.click();proMeasureChoose(key);if(key==='advanced'){const fold=$('proCalMicFold');if(fold){fold.open=true;proMeasureOpened.miccal=true;fold.scrollIntoView?.({block:'start',behavior:'auto'});}}};
- return [el('section',{className:'pro-anal-panel'},el('h3',{textContent:'Calibration · pilih kebutuhan'}),el('div',{className:'pro-cal-cards'},
- el('button',{className:'pro-cal-card',type:'button',onclick:()=>go('spl')},el('strong',{textContent:'SPL meter'}),el('small',{textContent:'Referensi SPL fisik yang diketahui; tanpa referensi tampil dBFS.'})),
- el('button',{id:'proCalMicShortcut',className:'pro-cal-card',type:'button',onclick:()=>go('advanced')},el('strong',{textContent:'Mic / interface'}),el('small',{textContent:'File kalibrasi mikrofon dan interface; buka Measurement Lanjutan.'})),
- el('button',{className:'pro-cal-card',type:'button',onclick:()=>go('align')},el('strong',{textContent:'Delay speaker'}),el('small',{textContent:'Ukur arrival dan bandingkan trace; preview sebelum Apply.'}))),
- el('p',{className:'mut',textContent:'Kalibrasi tidak diperlukan untuk sekadar mendengarkan DSP. Nilai akustik absolut dan voltase perlu instrumen referensi.'})),
- el('details',{className:'pro-anal-panel',open:false},el('summary',{textContent:'Pengaturan manual level / voltase / jarak (lanjutan)'}),...old)];
 }
 /* Historical pair visualization: same acquisition scope/configuration only.
    IR is normalized residual relative to each trace's chosen reference lag. */
@@ -7104,13 +7084,13 @@ function v801CrossoverView(compact=false){
  const card=c=>{
   const select=el('button',{type:'button',className:'v801-x-select',ariaLabel:'Select '+NM[c]+' crossover',onclick:()=>pick(c)},el('span',{textContent:NM[c]}),el('small',{textContent:ch===c?'SELECTED':'SELECT'}));
   v802Selected(select,c,ch===c);
-  const panel=el('section',{className:'v801-x-card',style:'--xch:'+CH[c]},select,filter(c,true),filter(c,false));
+  const panel=el('section',{className:'v801-x-card',style:'--xch:var(--zura-theme-accent,#ff931e)'},select,filter(c,true),filter(c,false));
   panel.setAttribute('data-channel',String(c));return v802Tag(panel,c);
  };
  if(compact){
   const head=el('div',{className:'v801-x-head'},el('h3',{textContent:'CROSSOVER'}));
   const channels=el('div',{className:'v804-x-channels',ariaLabel:'Pilih channel crossover'},...[2,3,0,1].map(c=>v802Selected(el('button',{type:'button',textContent:NM[c],ariaLabel:'Select '+NM[c]+' crossover',onclick:()=>pick(c)}),c,c===ch)));
-  const panel=v802Tag(el('section',{className:'v801-x-card v804-x-compact',style:'--xch:'+CH[ch],ariaLabel:'HPF dan LPF '+NM[ch]},filter(ch,true),filter(ch,false)),ch);
+  const panel=v802Tag(el('section',{className:'v801-x-card v804-x-compact',style:'--xch:var(--zura-theme-accent,#ff931e)',ariaLabel:'HPF dan LPF '+NM[ch]},filter(ch,true),filter(ch,false)),ch);
   panel.setAttribute('data-channel',String(ch));
   return [head,channels,panel];
  }
@@ -7152,7 +7132,7 @@ function proPeqView(){
   const o=6+b*4,cap=el('button',{type:'button',className:'pro-band-cap',textContent:'B'+String(b+1).padStart(2,'0'),onclick:()=>focus(b)}),
   type=control(o,c),sl=slide(o+2,c),freq=control(o+1,c),gain=control(o+2,c),q=control(o+3,c);
   sl.id='proPeqGain'+b;freq.id='proPeqFreq'+b;gain.id='proPeqValue'+b;q.id='proPeqQ'+b;type.id='proPeqType'+b;
-  const card=el('section',{className:'pro-band-strip',style:'--band:'+v63BandColor(b)},cap,
+  const card=el('section',{className:'pro-band-strip',style:'--band:var(--zura-theme-accent,#ff931e)'},cap,
    field('Type',type),el('div',{className:'pro-band-fader'},el('div',{className:'pro-band-ticks'},el('span',{textContent:'+'+PD[o+2].mx}),el('span',{textContent:'0'}),el('span',{textContent:String(PD[o+2].mn).replace('-', '−')})),sl),
    field('Freq · Hz',freq),field('Gain · dB',gain),field('Q',q),v960BandSwitch(c,b,'v960RowBand'+b,''));
   card.dataset.peqBand=String(b);card.dataset.peqChannel=String(c);card.onpointerdown=()=>focus(b);card.onfocusin=()=>focus(b);card.onclick=()=>focus(b);
@@ -7274,10 +7254,10 @@ function proAdvancedView(){
 function render(){
  v806SyncMode();proDials=[];binds=[];gfaders=[];slides=[];delays=[];dynBinds=[];v802StatusBinds=[];
  v802Tag(document.body,ch);v802Tag($('eqCard'),ch);v802Tag($('ed'),ch);v802Tag($('v64Gate'),ch);v802Tag($('v64Dyn'),ch);
- $('gt').textContent='PEQ / RTA · '+NM[ch];$('gt').style.color=CH[ch];
+ $('gt').textContent='PEQ / RTA · '+NM[ch];$('gt').style.color='var(--zura-theme-accent,#ff931e)';
  [0,1,2,3].forEach(n=>v802Selected($('s'+n),n,n===ch));
- Array.from({length:11},(_,n)=>n).forEach(n=>$('t'+n).className=(v64View!=='overview'||(v41Mobile()&&v41Page!=='console'))&&n===tab?'on':'');
- $('bands').replaceChildren(...[...Array(15).keys()].map(b=>{const btn=el('button',{textContent:v63BandName(b),className:v666BandFocused&&b===band?'on v63-band':'v63-band',style:'--band:'+v63BandColor(b),ariaLabel:'Pilih band '+(b+1),onclick:()=>{band=b;v666BandFocused=true;render();}});btn.setAttribute('aria-pressed',String(v666BandFocused&&b===band));return btn;}));
+ [0,1,2,3,4,5,6,7,8,10].forEach(n=>$('t'+n).className=(v64View!=='overview'||(v41Mobile()&&v41Page!=='console'))&&n===tab?'on':'');
+ $('bands').replaceChildren(...[...Array(15).keys()].map(b=>{const btn=el('button',{textContent:v63BandName(b),className:v666BandFocused&&b===band?'on v63-band':'v63-band',style:'--band:var(--zura-theme-accent,#ff931e)',ariaLabel:'Pilih band '+(b+1),onclick:()=>{band=b;v666BandFocused=true;render();}});btn.setAttribute('aria-pressed',String(v666BandFocused&&b===band));return btn;}));
  const o=6+band*4,q=m=>()=>{wsEditF(ch,o+3,cfg[ch][o+3]*m);changed("peq-q:"+ch+":"+band);};
  const v63Field=(label,p)=>el('div',{className:'v63-param'},field(label,control(p)),slide(p));
  $('bandctl').replaceChildren(el('div',{className:'v63-params'},v63Field('Freq (Hz)',o+1),v63Field('Gain (dB)',o+2),v63Field('Q',o+3)),
@@ -7294,7 +7274,6 @@ function render(){
  else if(tab===6)ed.replaceChildren(...proPhaseView());
  else if(tab===7)ed.replaceChildren(...proMeasurementView());
  else if(tab===8)ed.replaceChildren(...proAdvancedView());
- else if(tab===9)ed.replaceChildren(...proCalView());
  else if(tab===10)ed.replaceChildren(...v3RtaView());
  else if(tab===3)ed.replaceChildren(...geqView());
  else if(tab===4)ed.replaceChildren(...proCompView());
@@ -7307,9 +7286,136 @@ function render(){
 const chHead=(title,on)=>el('div',{className:'row pro-ch-head'},el('h3',{style:'margin:0'},title+' ',v802Tag(el('span',{className:'v802-channel-name',textContent:NM[ch]}),ch)),
  ...ORD.map(n=>v802Selected(el('button',{type:'button',textContent:NM[n],onclick:()=>pick(n)}),n,n===ch)),
  on===undefined?'':v802CfgButton(on,ch,title+' on/off',true));
+// GEQ real-time analysis is read-only. Each channel is read AFTER its processing,
+// using the existing channel analyser as a silent pass-through tap.
+// A high resolution FFT for the visible GEQ avoids changing the RTA's settings.
+const PRO_GEQ_SEGMENTS=24,PRO_GEQ_FLOOR=-72,PRO_GEQ_FFT=32768;
+let proGeqSelected=0,proGeqAnalysis=null,proGeqLastRead=-Infinity,proGeqRetryAt=0;
+function proGeqBandPlan(length,fs){
+ const width=fs/(2*length),ratio=2**(1/6);
+ return GF.map((center,i)=>{
+  const low=i?Math.sqrt(center*GF[i-1]):center/ratio;
+  const high=Math.min(fs/2,i<GF.length-1?Math.sqrt(center*GF[i+1]):center*ratio);
+  const first=Math.max(1,Math.floor(low/width-.5));
+  const last=Math.min(length-1,Math.ceil(high/width+.5));
+  const weights=new Float64Array(Math.max(0,last-first+1));
+  for(let k=first;k<=last;k++)weights[k-first]=Math.max(0,Math.min(high,(k+.5)*width)-Math.max(low,(k-.5)*width))/width;
+  return {first,weights};
+ });
+}
+function proGeqBandDb(data,plan,output){
+ // AnalyserNode FFT is Blackman-windowed and normalized by N.
+ // Integrate one-sided bin power, compensate mean-square window loss.
+ // This is an estimated digital band RMS, NOT SPL or exact filter-bank RMS.
+ for(let i=0;i<plan.length;i++){
+  const {first,weights}=plan[i];let power=0;
+  for(let j=0;j<weights.length;j++){const v=data[first+j];if(weights[j]>0&&Number.isFinite(v))power+=weights[j]*10**(v/10);}
+  output[i]=power>0?10*Math.log10(power*2/.3046):-Infinity;
+ }
+ return output;
+}
+function proGeqCount(db,previous){
+ if(!Number.isFinite(db)||db<=PRO_GEQ_FLOOR)return 0;
+ const target=clamp(Math.ceil((Math.min(0,db)-PRO_GEQ_FLOOR)/3-1e-9),0,PRO_GEQ_SEGMENTS);
+ // Hysteresis only changes the visual boundary, not the band measurement.
+ if(target===previous+1&&db<PRO_GEQ_FLOOR+previous*3+.28)return previous;
+ if(target===previous-1&&db>PRO_GEQ_FLOOR+(previous-1)*3-.28)return previous;
+ return target;
+}
+function proGeqPaint(entry,count){
+ const cells=entry[6],rail=entry[7];if(!cells)return;
+ const prev=entry[8]||0;if(prev===count)return;
+ for(let i=Math.min(prev,count);i<Math.max(prev,count);i++)cells[PRO_GEQ_SEGMENTS-1-i].classList.toggle('lit',i<count);
+ entry[8]=count;rail.setAttribute('data-lit',String(count));
+}
+function proGeqClear(){
+ for(const entry of gfaders)proGeqPaint(entry,0);
+ const read=$('proGeqLive');if(read)v5Text(read,'LED SIAP · belum ada sinyal');
+ const meter=$('proGeqRead');if(meter)v5Text(meter,hz(GF[proGeqSelected])+' Hz · — dBFS');
+}
+function proGeqRelease(){
+ const s=proGeqAnalysis;proGeqAnalysis=null;proGeqLastRead=-Infinity;
+ if(s&&s.node!==s.tap){try{s.tap.disconnect(s.node);}catch(_){}try{s.node.disconnect();}catch(_){}}
+ // Do not repaint detached GEQ strips on other pages.
+ if(gfaders.length&&gfaders[0][8]!==undefined)proGeqClear();
+}
+function proGeqSelect(i,focus=false){
+ proGeqSelected=i;
+ for(const entry of gfaders)entry[4].classList.toggle('geq-selected',entry[1]===G0+i);
+ const meter=$('proGeqRead');if(meter){
+  const state=proGeqAnalysis,db=state?.c===ch?state.raw[i]:-Infinity;
+  v5Text(meter,hz(GF[i])+' Hz · '+(Number.isFinite(db)?db.toFixed(1):'—')+' dBFS');
+ }
+ if(focus)gfaders.find(entry=>entry[1]===G0+i)?.[3].focus?.({preventScroll:true});
+}
+function proGeqFrame(now){
+ const panel=$('proGeqRack'),tap=an[ch];
+ const visible=tab===3&&document.body?.dataset?.proPage==='channel'&&gfaders.length===GF.length&&gfaders[0][2]===ch&&v668Visible('proGeqRack',panel);
+ if(!visible||!running||ctx?.state!=='running'||!tap){
+  if(proGeqAnalysis||gfaders.some(e=>e[8]>0))proGeqRelease();
+  return;
+ }
+ if(now<proGeqRetryAt)return;
+ try{
+  let s=proGeqAnalysis;
+  if(!s||s.tap!==tap||s.ctx!==ctx||s.c!==ch||s.rev!==sourceRevision){
+   proGeqRelease();
+   let extra=null;
+   try{extra=ctx.createAnalyser();extra.fftSize=PRO_GEQ_FFT;extra.smoothingTimeConstant=0;tap.connect(extra);}catch(_){if(extra){try{tap.disconnect(extra);}catch(_){}try{extra.disconnect();}catch(_){}}extra=null;}
+   const node=extra||tap;
+   s=proGeqAnalysis={ctx,c:ch,tap,node,rev:sourceRevision,data:new Float32Array(node.frequencyBinCount),plan:null,raw:new Float64Array(GF.length).fill(-Infinity),shown:new Float64Array(GF.length).fill(-Infinity),at:now-17};
+  }
+  if(s.data.length!==s.node.frequencyBinCount){s.data=new Float32Array(s.node.frequencyBinCount);s.plan=null;}
+  if(!s.plan||s.fs!==FS){s.plan=proGeqBandPlan(s.data.length,FS);s.fs=FS;}
+  s.node.getFloatFrequencyData(s.data);
+  proGeqBandDb(s.data,s.plan,s.raw);
+  const dt=clamp((now-s.at)/1000,0,.15);s.at=now;
+  for(let i=0;i<GF.length;i++){
+   const raw=s.raw[i],previous=s.shown[i];
+   const safeRaw=Math.max(PRO_GEQ_FLOOR-6,Number.isFinite(raw)?raw:-Infinity);
+   // Fast attack, controlled visual release. STOP clears all LEDs immediately.
+   const value=s.shown[i]=Math.max(safeRaw,Number.isFinite(previous)?previous-32*dt:-Infinity);
+   proGeqPaint(gfaders[i],proGeqCount(value,gfaders[i][8]||0));
+  }
+  if(now-proGeqLastRead>=100){
+   proGeqLastRead=now;
+   const led=$('proGeqLive'),read=$('proGeqRead'),db=s.raw[proGeqSelected];
+   if(led)v5Text(led,'● LED LIVE · '+NM[ch]+' · FFT '+s.node.fftSize);
+   if(read)v5Text(read,hz(GF[proGeqSelected])+' Hz · '+(Number.isFinite(db)?db.toFixed(1):'—')+' dBFS');
+  }
+ }catch(e){
+  proGeqRelease();proGeqRetryAt=now+1000;const status=$('proGeqLive');if(status)v5Text(status,'LED belum tersedia · '+(e?.message||'Analyzer'));
+ }
+}
+// A horizontal finger swipe directly over a fader scrolls the rack rather than
+// accidentally changing gain. Vertical movement retains the shared fader logic.
+function proGeqTouchScroll(t){
+ const down=t.onpointerdown,move=t.onpointermove,up=t.onpointerup,cancel=t.onpointercancel,lost=t.onlostpointercapture;
+ let swipe=null;
+ t.onpointerdown=e=>{
+  if(e.pointerType==='touch'&&e.isPrimary!==false&&!v3Locked){
+   const rack=$('proGeqRack');if(rack)swipe={id:e.pointerId,x:e.clientX,y:e.clientY,left:rack.scrollLeft||0,axis:null,rack};
+  }
+  down(e);
+ };
+ t.onpointermove=e=>{
+  const q=swipe;
+  if(!q||q.id!==e.pointerId){move(e);return;}
+  const dx=e.clientX-q.x,dy=e.clientY-q.y;
+  if(!q.axis&&Math.max(Math.abs(dx),Math.abs(dy))>=6){
+   q.axis=Math.abs(dx)>Math.abs(dy)*1.15?'horizontal':'vertical';
+   if(q.axis==='horizontal')cancel(e);
+  }
+  if(q.axis==='horizontal'){q.rack.scrollLeft=q.left-dx;e.preventDefault?.();}
+  else if(q.axis==='vertical')move(e);
+ };
+ t.onpointerup=e=>{if(swipe?.id===e.pointerId){const horizontal=swipe.axis==='horizontal';swipe=null;if(horizontal)return;}up(e);};
+ t.onpointercancel=e=>{if(swipe?.id===e.pointerId)swipe=null;cancel(e);};
+ t.onlostpointercapture=e=>{if(swipe?.id===e.pointerId)swipe=null;lost(e);};
+}
 function geqView(){
- const c=ch,v=cfg[c],r=geqRange,head=chHead('EQ 31 band',G_ON);
- head.append(el('button',{textContent:'Flat',onclick:()=>{for(let i=0;i<31;i++)wsEditF(c,G0+i,0,true);changed();render();}}));
+ const c=ch,v=cfg[c],r=geqRange,head=chHead('Graphic EQ · 31 band',G_ON);
+ head.append(el('button',{textContent:'FLAT RESET',onclick:()=>{if(v3Locked)return;for(let i=0;i<31;i++)wsEditF(c,G0+i,0,true);changed();sync();}}));
  const options=[...new Set([...GEQ_RANGES,r])].sort((a,b)=>a-b);
  const sel=el('select',{id:'geqRangeSelect',ariaLabel:'Rentang fader EQ 31 band'},...options.map(x=>el('option',{value:x,textContent:'±'+x+' dB'+(!GEQ_RANGES.includes(x)?' (Manual)':'')})));
  const manual=el('input',{id:'geqRangeManual',type:'number',min:1,max:24,step:1,ariaLabel:'Rentang manual EQ 31 band dB',title:'Rentang simetris 1 hingga 24 dB'});
@@ -7318,26 +7424,43 @@ function geqView(){
  manual.onchange=()=>{if(!setGeqRange(manual.value))manual.value=geqRange;};
  const rangeBar=el('div',{className:'geq-range'},field('Rentang fader',sel),field('Manual ±dB',manual));
  const status=el('div',{id:'geqRangeStatus',className:'mut',role:'status'});
- const set=(p,val)=>{wsEditF(c,p,val);changed("geq:"+c+":"+p);};
+ const set=(p,val)=>{if(v3Locked)return;wsEditF(c,p,val);changed("geq:"+c+":"+p);};
  const cols=GF.map((f,i)=>{
-  const p=G0+i,knob=el('u',{style:'background:'+CH[c]}),t=el('div',{className:'gt',tabIndex:0},knob);
+  const p=G0+i,knob=el('u',{className:'pro-geq-handle',style:'--geq-handle:var(--zura-ui-fader)'}),cells=Array.from({length:PRO_GEQ_SEGMENTS},(_,j)=>el('span',{className:'pro-geq-led '+(j<2?'red':j<6?'amber':'green')}));
+  const rail=el('div',{className:'pro-geq-rail'},...cells);rail.setAttribute('aria-hidden','true');rail.setAttribute('data-lit','0');
+  const t=el('div',{className:'gt',tabIndex:0},rail,knob);
   t.setAttribute('role','slider');t.setAttribute('aria-label',NM[c]+' EQ '+hz(f)+' Hz');
   t.setAttribute('aria-valuemin',-r);t.setAttribute('aria-valuemax',r);t.setAttribute('aria-orientation','vertical');
-  proGainFader(t,()=>cfg[c][p],v=>set(p,v),()=>{wsEditF(c,p,0,true);changed("geq:"+c+":"+p);},-r,r,true);
+  proGainFader(t,()=>cfg[c][p],v=>set(p,v),()=>{wsEditF(c,p,0,true);changed("geq:"+c+":"+p);},-r,r,true,()=>proGeqSelect(i));
+  proGeqTouchScroll(t);
+  t.onfocus=()=>proGeqSelect(i);
   t.onkeydown=e=>{
+   if(v3Locked)return;
    const k={ArrowUp:.1,ArrowDown:-.1}[e.key];
    if(k){e.preventDefault();const raw=v[p];if((raw>r&&k>0)||(raw< -r&&k<0))return;
-    // Existing values outside the scale can be nudged inward without a sudden jump.
     set(p,Math.abs(raw)>r?raw+k:clamp(raw+k,-r,r));}
    else if(e.key==='Home'||e.key==='End'){e.preventDefault();set(p,e.key==='Home'?-r:r);}
   };
-  const num=control(p,c);num.min=-24;num.max=24;
-  const col=el('div',{className:'gc'},el('span',{textContent:'+'+r}),t,el('span',{textContent:'-'+r}),num,el('span',{textContent:hz(f)}));
-  gfaders.push([knob,p,c,t,col,r]);
+  const num=control(p,c);num.min=-24;num.max=24;num.onfocus=()=>proGeqSelect(i);
+  num.setAttribute('aria-label',NM[c]+' '+hz(f)+' Hz gain dB');
+  const col=el('div',{className:'gc'+(i===proGeqSelected?' geq-selected':'')},num,t,el('span',{className:'pro-geq-freq',textContent:hz(f)}));
+  gfaders.push([knob,p,c,t,col,r,cells,rail,0]);
   return col;
  });
- return [head,rangeBar,status,el('div',{className:'mut',textContent:'Skala hanya untuk fader. Ketik gain aktual −24…+24 dB; klik/ketuk dua kali fader = 0 dB.',style:'margin:6px 0'}),el('div',{className:'geq'},...cols)];
+ const rack=el('div',{id:'proGeqRack',className:'geq',tabIndex:0},...cols);
+ rack.setAttribute('aria-label','31 band Graphic EQ · geser horizontal');
+ const jump=i=>{const col=cols[i];if(rack.scrollTo)rack.scrollTo({left:Math.max(0,col.offsetLeft-1),behavior:'auto'});};
+ const step=dir=>{if(rack.scrollBy)rack.scrollBy({left:dir*Math.max(56,rack.clientWidth-64),behavior:'auto'});};
+ const nav=el('div',{className:'pro-geq-jump'},el('button',{type:'button',textContent:'‹',title:'Band sebelumnya',ariaLabel:'Band sebelumnya',onclick:()=>step(-1)}),
+ ...[[0,'LOW'],[10,'MID'],[20,'HIGH']].map(([i,label])=>el('button',{type:'button',textContent:label,onclick:()=>jump(i)})),
+ el('button',{type:'button',textContent:'›',title:'Band berikutnya',ariaLabel:'Band berikutnya',onclick:()=>step(1)}));
+ const legend=el('div',{className:'pro-geq-legend'},el('span',{id:'proGeqLive',textContent:'LED SIAP · belum ada sinyal'}),el('strong',{id:'proGeqRead',textContent:hz(GF[proGeqSelected])+' Hz · — dBFS'}));
+ const scale=el('div',{className:'pro-geq-scale'},el('span',{textContent:'+'+r}),el('span',{textContent:'0'}),el('span',{textContent:'−'+r}));
+ const meterScale=el('div',{className:'pro-geq-meter-scale'},...['0','−12','−24','−36','−48','−60','−72'].map(textContent=>el('span',{textContent})));
+ const board=el('div',{className:'pro-geq-board'},el('div',{className:'pro-geq-axis'},el('span',{textContent:'dB'}),scale,el('span',{textContent:'Hz'})),rack,el('div',{className:'pro-geq-axis meter-axis'},el('span',{textContent:'dBFS'}),meterScale,el('span',{textContent:'LED'})));
+ return [head,rangeBar,status,el('div',{className:'pro-geq-toolbar'},legend,nav),board,el('div',{className:'pro-geq-foot'},el('span',{textContent:'LED: estimasi RMS per band · setelah DSP '+NM[c]+' · resolusi bass mengikuti FFT/Fs'}),el('span',{textContent:'Geser fader · ketuk 2× = 0 dB · geser bank ke samping'}))];
 }
+
 function compView(){
  const c=ch,rows=[['Threshold (dBFS)',1],['Ratio (x:1)',2],['Attack (ms)',3],['Release (ms)',4],['Knee (dB)',5],['Makeup gain (dB)',6]].map(([t,k])=>{
   const p=C_ON+k,d=PD[p],num=control(p,c),sl=el('input',{type:'range',min:displayParam(p,d.mn),max:displayParam(p,d.mx),step:d.st,ariaLabel:t+' slider'});
@@ -7347,7 +7470,7 @@ function compView(){
  const bar=(t,id,m,col)=>el('div',{className:'cr'},el('span',{textContent:t}),el('div',{className:'hb'},el('i',{id:m,style:'background:'+col})),el('span',{},el('b',{id}),' dBFS'));
  const live=el('div',{},el('canvas',{id:'ch',width:760,height:180}),
   el('div',{className:'mut',textContent:'Garis putih = sinyal masuk, area berwarna = sinyal keluar, oranye dari atas = besar tekanan, garis putus-putus = threshold. Sekitar 5 detik terakhir.'}),
-  bar('Sinyal masuk','cin','mi','#e8edf5'),bar('Terkompres','cout','mo',CH[c]),el('div',{className:'mut'},'Diturunkan: ',el('b',{id:'cred',style:'color:#f59e0b'}),' dB'));
+  bar('Sinyal masuk','cin','mi','#e8edf5'),bar('Terkompres','cout','mo','var(--zura-theme-accent,#ff931e)'),el('div',{className:'mut'},'Diturunkan: ',el('b',{id:'cred',style:'color:#f59e0b'}),' dB'));
  return [chHead('Compressor',C_ON),el('div',{className:'row'},v802BindState(el('button',{id:'v4CompLink',type:'button',onclick:()=>{if(!flatResetAllowed()||v3Locked)return notice('STOP dan buka tuning dahulu.','warn');const pair=c<2?0:1;compLink[pair]=!compLink[pair];changed('compLink:'+pair);render();}}),()=>!!compLink[c<2?0:1],'STEREO COMP LINK'),el('span',{id:'v4CompLinkStatus',className:'mut'})),el('div',{className:'mut',textContent:'Link menggunakan gain reduction compressor terbesar pada pasangan IN atau OUT jika kedua compressor aktif; makeup, gate, Dynamic EQ dan limiter tetap independen.'}),field('Detector',dynCtl('detector',c)),el('div',{className:'mut',textContent:'Peak: respons transien. RMS: deteksi energi 30 ms; attack/release mengikuti pengaturan compressor.'}),live,el('div',{className:'comp'},el('div',{},...rows),
   el('div',{},el('canvas',{id:'cc',width:320,height:200}),v64Reduction('v66DetailCompGR','COMP REDUCTION','comp'),el('div',{className:'mut',textContent:'Titik peak IN/OUT aktual dari window DSP; kurva model statis.'})))];
 }
@@ -7366,9 +7489,9 @@ function compLive(now,dt){
  g.clearRect(0,0,w,H2);g.font='10px monospace';
  for(const db of [0,-12,-24,-36,-48,-60,-72]){g.fillStyle=db?'#16202e':'#334155';g.fillRect(0,Y(db),w,1);g.fillStyle='#64748b';g.fillText(db,3,clamp(Y(db)-2,10,H2-2));}
  if(n){
-  g.beginPath();g.moveTo(X(0),H2);h.forEach((p,k)=>g.lineTo(X(k),Y(p[1])));g.lineTo(X(n-1),H2);g.fillStyle=CH[ch]+'55';g.fill();
+  g.beginPath();g.moveTo(X(0),H2);h.forEach((p,k)=>g.lineTo(X(k),Y(p[1])));g.lineTo(X(n-1),H2);g.fillStyle=proUiAccent()+'55';g.fill();
   const line=(j,col)=>{g.beginPath();h.forEach((p,k)=>k?g.lineTo(X(k),Y(p[j])):g.moveTo(X(k),Y(p[j])));g.strokeStyle=col;g.lineWidth=1.6;g.stroke();};
-  line(1,CH[ch]);line(0,'#e8edf5');
+  line(1,proUiAccent());line(0,'#e8edf5');
   g.fillStyle='#f59e0bcc';h.forEach((p,k)=>{if(p[2]<-.05)g.fillRect(X(k),0,w/320+1,-p[2]/60*H2);});
  }
  if(cfg[ch][C_ON]){g.setLineDash([5,4]);g.strokeStyle='#f59e0b';g.lineWidth=1;g.beginPath();g.moveTo(0,Y(displayParam(C_ON+1,cfg[ch][C_ON+1])));g.lineTo(w,Y(displayParam(C_ON+1,cfg[ch][C_ON+1])));g.stroke();g.setLineDash([]);}
@@ -7383,9 +7506,9 @@ function drawRoute(){
  const key=JSON.stringify(NM);
  if(routeKey!==key){
   routeKey=key;routeCells=[];
-  const grid=el('div',{className:'matrix'},el('span',{className:'mut',textContent:'OUT ↓ / IN →'}),...NM.slice(2).map((n,i)=>el('div',{className:'matrix-head',textContent:n,style:'color:'+CH[i+2]})));
+  const grid=el('div',{className:'matrix'},el('span',{className:'mut',textContent:'OUT ↓ / IN →'}),...NM.slice(2).map((n,i)=>el('div',{className:'matrix-head',textContent:n,style:'color:var(--zura-theme-accent,#ff931e)'})));
   for(let c=0;c<2;c++){
-   grid.append(el('strong',{textContent:NM[c],style:'color:'+CH[c]+';overflow-wrap:anywhere'}));
+   grid.append(el('strong',{textContent:NM[c],style:'color:var(--zura-theme-accent,#ff931e);overflow-wrap:anywhere'}));
    for(let i=0;i<2;i++){
     const label=NM[i+2]+' ke '+NM[c];
     const toggle=el('button',{ariaLabel:'Aktifkan jalur '+label,onclick:()=>{const x=routing[c][i];setRoute(c,i,!x.on,x.db);changed();drawRoute();}});
@@ -7412,8 +7535,8 @@ function drawRoute(){
 }
 function v62Focus(){
  const v=cfg[ch],set=(id,value)=>{const e=$(id);if(e&&e.textContent!==value)e.textContent=value;};
- const a=$('v62Channel');if(a)a.style.color=CH[ch];
- set('v62Channel',NM[ch]);
+ const a=$('v62Channel');if(a)a.style.color='var(--zura-theme-accent,#ff931e)';
+ set('v62Channel',NM[ch]);const trace=$('proEqTraceKey'),pair=$('proEqPairKey');if(trace)trace.style.background=CH[ch];if(pair)pair.style.borderTopColor=CH[ch^1];
  set('v62Gain',v[73]?v[67].toFixed(1)+' dB':'BYPASS');
  set('v62Filter',(v[HPF_ON]?hz(v[1])+'Hz':'OFF')+' / '+(v[LPF_ON]?hz(v[3])+'Hz':'OFF'));
  set('v62Delay',v[72]?v[66].toFixed(2)+' ms':'OFF');
@@ -7442,14 +7565,14 @@ function sync(){
   const g=s.get();s.knob.style.bottom=pos(g)+'%';s.fader.style.setProperty?.('--pro-fader-fill',pos(g)+'%');s.fader.setAttribute('aria-valuenow',g);
   if(document.activeElement!==s.num)s.num.value=g;
   s.mute.classList.toggle('on',!!cfg[s.c][MUTE]);const inv=!!cfg[s.c][5];s.inv.classList.toggle('on',inv);s.inv.textContent=inv?'Ø INV':'Ø NOR';s.inv.setAttribute('aria-pressed',String(inv));
-  {const v=cfg[s.c];const on=s.c===ch;s.root.classList.toggle('sel',on);v802Tag(s.root,s.c);v802Selected(s.selectCh,s.c,on);s.root.style.borderColor=on?CH[s.c]:'';s.root.style.borderTopColor=CH[s.c];s.root.style.boxShadow=on?'0 0 0 1px '+CH[s.c]+' inset':'';s.root.firstChild.style.color=on?CH[s.c]:'';s.mark.hidden=!v[74];s.mark.style.bottom=v972Percent(displayParam(68,v[68]))+'%';s.lim.textContent=v[74]?'LIMIT':'LIM OFF';}
+  {const v=cfg[s.c];const on=s.c===ch;s.root.classList.toggle('sel',on);v802Tag(s.root,s.c);v802Selected(s.selectCh,s.c,on);s.mark.hidden=!v[74];s.mark.style.bottom=v972Percent(displayParam(68,v[68]))+'%';s.lim.textContent=v[74]?'LIMIT':'LIM OFF';}
  }
 }
 let syncFrame=0;function changed(key=""){v5VisualRevision++;wsRecord(key);mCancel("Parameter DSP berubah; ukur ulang.");refreshPresetState();send();if(tab===7)mRefresh();if(tab===5)pProfileRefresh();if(!syncFrame)syncFrame=requestAnimationFrame(()=>{syncFrame=0;sync();draw();v8XRefresh();});}
 function pick(c){if(c!==ch){wsPasteArm=null;ch=c;v666BandFocused=false;render();}draw();}
 [0,1,2,3].forEach(n=>$('s'+n).onclick=()=>pick(n));
 $('v64Overview').onclick=()=>{v666BandFocused=false;v64SetView('overview');tab=0;render();v41SetPage('console',false);};
-Array.from({length:11},(_,n)=>n).forEach(n=>$('t'+n).onclick=()=>{v666BandFocused=false;v64SetView('detail');if(tab!==n){delArm=-1;pNamedDeleteArm='';if(tab===5){v3LibraryEpoch++;v3LibraryPlan=null;}}tab=n;render();v41ModuleChanged(n);});
+[0,1,2,3,4,5,6,7,8,10].forEach(n=>$('t'+n).onclick=()=>{v666BandFocused=false;v64SetView('detail');if(tab!==n){delArm=-1;pNamedDeleteArm='';if(tab===5){v3LibraryEpoch++;v3LibraryPlan=null;}}tab=n;render();v41ModuleChanged(n);});
 
 /* ---------- preset ---------- */
 const mem={},sessionOnly=new Set();let storageWarning=false;
@@ -8227,7 +8350,7 @@ body[data-pro-page] [hidden][hidden]{display:none!important}
  setMenu(false);
  
  const names={home:['Signal overview','Input, matrix routing dan output dalam satu halaman.'],source:['Audio source','Pilih sumber, perangkat input dan output.'],phasecheck:['Phase Checker','Pulsa langsung ke speaker · tangkap polaritas dengan mikrofon.'],workspace:['Workspace','Channel copy, link, history dan A/B compare.'],system:['System','Pengaturan, appearance, diagnostik dan hardware.']};
- const toolNames={5:['Preset library','Simpan, muat, import dan export preset DSP.'],7:['Measurement','Pilih tujuan pengukuran; kontrol lanjutan tersedia bila diperlukan.'],9:['Calibration','Referensi pengukuran dan pengaturan level.'],10:['RTA Live / Bass','Analisis spektrum dan frekuensi channel terpilih.']};
+ const toolNames={5:['Preset library','Simpan, muat, import dan export preset DSP.'],7:['Measurement','Pilih tujuan pengukuran; kontrol lanjutan tersedia bila diperlukan.'],10:['RTA Live / Bass','Analisis spektrum dan frekuensi channel terpilih.']};
  const navs=Array.from(rail.querySelectorAll('.proNav'));
  const modules={0:'Parametric EQ',1:'Crossover',2:'Delay / Limit',3:'Graphic EQ',4:'Compressor',6:'Phase / FIR',8:'Advanced dynamics'};
  for (const [n,name] of Object.entries(modules)) {
@@ -8616,7 +8739,7 @@ body[data-pro-tool="phasecheck"] #proMobileStart:disabled,body[data-pro-tool="ph
 @media(max-width:360px){#proMeasurement .v71-controls{grid-template-columns:1fr!important}#proPcRoot .pro-pc-level{flex-wrap:wrap}#proPcRoot .pro-pc-level input{min-width:120px}}
 @media(prefers-reduced-motion:reduce){#proMeasurement .pro-m-mode,#proPcRoot .pro-pc-main-result,.proNav,#ed>button{transition:none!important}}
 </style><script id="proRelease200">/* Release evaluation: no preset, personal identifiers, media names or raw audio. */
-const PRO_RELEASE=Object.freeze({version:'2.0.0',stage:'FINAL',build:5,token:'V2.0.0-FINAL',core:'9.8.0'});
+const PRO_RELEASE=Object.freeze({version:'2.1.1',stage:'RELEASE',build:2,token:'V2.1.1',core:'9.8.0'});
 function proDevReport(){
  const safe=v=>Number.isFinite(v)?v:null;
  const s=proPcSession;const c=ctx?.state;
@@ -8633,10 +8756,10 @@ function proDevReport(){
 }
 function proDevReportInit(){
  const b=$('proDiagnosticsExport');if(!b)return;
- b.onclick=()=>{try{pDownload('ZURA-PRO-V2.0.0-FINAL-diagnostics.json',proDevReport());v71Text('proDiagnosticsResult','Laporan dibuat. Kirim bersama deskripsi kendala dan screenshot bila diperlukan.');}catch(e){v71Text('proDiagnosticsResult','Laporan gagal dibuat: '+e.message);}};
+ b.onclick=()=>{try{pDownload('ZURA-PRO-V2.1.1-diagnostics.json',proDevReport());v71Text('proDiagnosticsResult','Laporan dibuat. Kirim bersama deskripsi kendala dan screenshot bila diperlukan.');}catch(e){v71Text('proDiagnosticsResult','Laporan gagal dibuat: '+e.message);}};
 }
 proDevReportInit();
-</script><style id="proB005">#proRail .proNav[data-module="7"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2012h3l2-7%204%2014%204-11%202%204h3%22%2F%3E%3Cpath%20d%3D%22M3%203v18h18%22%2F%3E%3C%2Fsvg%3E")}#proRail .proNav[data-module="9"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M4%207h16M4%2012h16M4%2017h16%22%2F%3E%3Ccircle%20cx%3D%228%22%20cy%3D%227%22%20r%3D%222%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%2215%22%20cy%3D%2212%22%20r%3D%222%22%20fill%3D%22black%22%2F%3E%3Ccircle%20cx%3D%2210%22%20cy%3D%2217%22%20r%3D%222%22%20fill%3D%22black%22%2F%3E%3C%2Fsvg%3E")}#proRail .proNav[data-page="phasecheck"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M6%2012h4m-2-2v4m6-2h4%22%2F%3E%3C%2Fsvg%3E")}#proRail .proNav[data-page="workspace"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%209h18M10%209v12%22%2F%3E%3C%2Fsvg%3E")}/* Larger typography for operator controls, not global page enlargement. */
+</script><style id="proB005">#proRail .proNav[data-module="7"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2012h3l2-7%204%2014%204-11%202%204h3%22%2F%3E%3Cpath%20d%3D%22M3%203v18h18%22%2F%3E%3C%2Fsvg%3E")}#proRail .proNav[data-page="phasecheck"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M6%2012h4m-2-2v4m6-2h4%22%2F%3E%3C%2Fsvg%3E")}#proRail .proNav[data-page="workspace"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%209h18M10%209v12%22%2F%3E%3C%2Fsvg%3E")}/* Larger typography for operator controls, not global page enlargement. */
 body[data-pro-page="channel"][data-v41-page] .v62-screen>.module-tabs>button:not([hidden]),
 body[data-pro-page="channel"] .module-tabs button:not([data-v802-state]){
  font-size:clamp(13px,1.02vw,16px)!important;font-weight:800!important;line-height:1.25!important;letter-spacing:0!important;min-height:46px!important;white-space:normal!important;overflow-wrap:normal!important;
@@ -8808,6 +8931,102 @@ body[data-pro-page] .module-tabs button:focus-visible,body[data-pro-page] .pro-s
 @media(max-width:350px){#proMeasurement .v71-controls,#proMeasurement .pro-m-modes,#proPcRoot .pro-pc-simple-controls{grid-template-columns:minmax(0,1fr)!important}}
 @media(prefers-reduced-motion:reduce){body[data-pro-page] button.pro-m-mode,body[data-pro-page] .module-tabs button,body[data-pro-page] .pro-subtabs button,body[data-pro-page] #proRail .proNav{transition:none}}
 </style>
+<style id="proUnifiedTheme211">
+/* V2.1.1 · Theme owns controls; chart/measurement palettes and audio status do not inherit this accent. */
+body[data-pro-page]{
+ --pro-accent:var(--zura-theme-accent,#ff931e);
+ --v802-ch:var(--pro-accent);
+ --v65-accent:var(--pro-accent);
+ --mod:var(--pro-accent);
+ --zura-ui-fader:var(--zura-custom-fader,var(--pro-accent));
+ --zura-ui-knob:var(--zura-custom-knob,var(--pro-accent));
+}
+/* A consistent rack, with selection distinct from identity. */
+body[data-pro-page] .strip{
+ --v65-accent:var(--pro-accent);
+ border-color:var(--pro-panel-edge,#747b83)!important;
+ box-shadow:none!important;
+}
+body[data-pro-page] .strip.sel{
+ border-color:var(--pro-accent)!important;
+ outline:2px solid var(--pro-accent)!important;
+ outline-offset:-2px!important;
+ background:color-mix(in srgb,var(--pro-control,#202329) 90%,var(--pro-accent))!important;
+ box-shadow:inset 0 0 0 1px var(--pro-accent)!important;
+}
+body[data-pro-page] .strip .nm{
+ border:1px solid var(--pro-panel-edge,#747b83)!important;
+ background:var(--pro-control,#202329)!important;
+ color:#f4f6f8!important;
+}
+body[data-pro-page] .strip.sel .nm{
+ border-color:var(--pro-accent)!important;
+ color:var(--pro-accent)!important;
+}
+body[data-pro-page] .strip .nm:focus-visible{
+ outline:2px solid var(--pro-accent)!important;
+ outline-offset:1px;
+}
+body[data-pro-page] .strip .fader::before{
+ background:linear-gradient(to top,var(--zura-ui-fader) var(--pro-fader-fill,0%),#08090a var(--pro-fader-fill,0%))!important;
+}
+body[data-pro-page] .strip .knob{
+ background:linear-gradient(to bottom,#f5f7f8 0%,#b3bac2 44%,var(--zura-ui-fader) 44%,var(--zura-ui-fader) 55%,#b3bac2 55%,#e5e8eb 100%)!important;
+}
+/* Channel names, titles, and selection are theme-controlled, not CH[] colors. */
+body[data-pro-page] #ed h3,
+body[data-pro-page] #ed .v802-channel-name,
+body[data-pro-page="channel"] #eqCard #gt,
+body[data-pro-page="channel"] #eqCard .v62-focus #v62Channel,
+body[data-pro-page] #route .matrix-head,
+body[data-pro-page] #route .matrix>strong{
+ color:var(--pro-accent)!important;
+}
+body[data-pro-page] .v801-x-card{--xch:var(--pro-accent);border-color:var(--pro-panel-edge,#747b83)!important}
+body[data-pro-page] button[data-v802-select][aria-pressed="true"]:not([data-v802-state]){
+ background:var(--pro-accent)!important;
+ border-color:var(--pro-accent)!important;
+ color:#141415!important;
+}
+body[data-pro-page] .v801-x-card button[data-v802-select][aria-pressed="false"]{
+ color:#f4f6f8!important;
+}
+/* Theme-filter control decorations; band differentiation belongs in the plot. */
+body[data-pro-page] #ed .pro-band-strip{--band:var(--pro-accent)}
+body[data-pro-page="channel"] #ed .pro-band-strip .pro-band-cap{
+ border-top-color:var(--pro-panel-edge,#747b83)!important;
+}
+body[data-pro-page="channel"] #ed .pro-band-strip[data-selected="true"] .pro-band-cap{
+ border-top-color:var(--pro-accent)!important;
+}
+body[data-pro-page] #bands .v63-band[aria-pressed="true"]:not([data-v802-state]){
+ background:var(--pro-accent)!important;border-color:var(--pro-accent)!important;color:#151517!important;
+}
+body[data-pro-page] #ed .pro-band-fader input[type=range]::-webkit-slider-runnable-track{
+ background:linear-gradient(to top,var(--zura-ui-fader) var(--gain-pos,50%),#171a1e var(--gain-pos,50%))!important;
+}
+body[data-pro-page] #ed .pro-band-fader input[type=range]::-moz-range-track{
+ background:linear-gradient(to top,var(--zura-ui-fader) var(--gain-pos,50%),#171a1e var(--gain-pos,50%))!important;
+}
+body[data-pro-page] #ed .pro-band-fader input[type=range]::-webkit-slider-thumb{
+ background:linear-gradient(to bottom,#f5f7f8 0%,#b3bac2 44%,var(--zura-ui-fader) 44%,var(--zura-ui-fader) 55%,#b3bac2 55%,#e5e8eb 100%)!important;
+}
+body[data-pro-page] #ed .pro-band-fader input[type=range]::-moz-range-thumb{
+ background:linear-gradient(to bottom,#f5f7f8 0%,#b3bac2 44%,var(--zura-ui-fader) 44%,var(--zura-ui-fader) 55%,#b3bac2 55%,#e5e8eb 100%)!important;
+}
+body[data-pro-page] .pro-dial{--pro-tick:var(--zura-ui-knob)!important}
+body[data-pro-page] .pro-dial i::after{background:var(--zura-ui-knob)!important}
+body[data-pro-page] #ed #proGeqRack .gc.geq-selected{outline-color:var(--pro-accent)!important}
+body[data-pro-page] #ed #proGeqRack .pro-geq-handle:after{background:var(--zura-ui-fader)!important}
+/* Focus ring only (never replaces status colors). */
+body[data-pro-page] #ed input[type=number]:focus-visible,
+body[data-pro-page] #ed select:focus-visible,
+body[data-pro-page] #route input:focus-visible{
+ outline:2px solid var(--pro-accent)!important;
+ outline-offset:1px;
+}
+
+</style>
 <script>
 (function(){
  const status=document.getElementById('proPwaStatus'),install=document.getElementById('proInstallPwa'),check=document.getElementById('proCheckPwa'),update=document.getElementById('proUpdatePwa');
@@ -8835,7 +9054,7 @@ body[data-pro-page] .module-tabs button:focus-visible,body[data-pro-page] .pro-s
     channel.port1.onmessage=e=>{clearTimeout(timer);resolve(e.data);channel.port1.close();};
     navigator.serviceWorker.controller.postMessage({type:'ZURA_OFFLINE_CHECK'},[channel.port2]);
    });
-   msg(result?.ready&&result?.release==='V2.0.0_FINAL'?'OFFLINE SIAP · V2.0.0 FINAL'+(installed()?' · terinstal':''):result?.ready&&result.release?'Build cache berbeda. STOP suara lalu buka ulang aplikasi.':'Offline belum terverifikasi; buka ulang saat suara berhenti.');
+   msg(result?.ready&&result?.release==='V2.1.1'?'OFFLINE SIAP · V2.1.1'+(installed()?' · terinstal':''):result?.ready&&result.release?'Build cache berbeda. STOP suara lalu buka ulang aplikasi.':'Offline belum terverifikasi; buka ulang saat suara berhenti.');
   }catch(e){msg('Status offline tidak dapat diverifikasi.');}
  }
  check.addEventListener('click',verifyOffline);
