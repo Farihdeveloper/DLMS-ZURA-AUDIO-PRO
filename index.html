@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ZURA AUDIO PRO · DLMS 2×2 · V1.8.1</title>
+<title>ZURA AUDIO PRO · DLMS 2×2 · V1.8.2</title>
 <meta name="theme-color" content="#202224">
 <meta name="claude:search" content="Simulator DLMS 2x2 di browser. Fader gain dan LED meter dBFS input serta output, PEQ 15 band yang bisa digeser di spektrum, EQ 31 band, compressor, routing input, crossover, delay, limiter, FIR EQ, phase analyzer, measurement, Auto EQ, dan preset.">
 <style>
@@ -1203,7 +1203,7 @@ body[data-pro-page="tools"] #ed #proMeasurement{width:100%;min-width:0;display:g
 </div>
 <button id="proMenuScrim" type="button" aria-label="Tutup menu navigasi" hidden></button>
 <nav id="proRail" aria-label="ZURA PRO navigation">
-<div class="proBrand"><span>ZURA AUDIO <em>PRO</em><small>V1.8.1 · DLMS 2×2</small></span><button id="proMenuClose" type="button" aria-label="Tutup menu">×</button></div>
+<div class="proBrand"><span>ZURA AUDIO <em>PRO</em><small>V1.8.2 · DLMS 2×2</small></span><button id="proMenuClose" type="button" aria-label="Tutup menu">×</button></div>
 <button class="proNav" data-page="home">Overview</button>
 <button class="proNav" data-page="source">Audio source</button>
 <div class="pro-nav-label">INPUT</div>
@@ -1229,7 +1229,7 @@ body[data-pro-page="tools"] #ed #proMeasurement{width:100%;min-width:0;display:g
  <span id="pm" class="mut"></span><div class="header-status"><span id="headerEngine" class="engine-state">STOPPED</span><span id="headerRate" class="mut">DSP belum aktif</span><button id="quickReset" hidden>RESET ENGINE</button></div>
  <button class="v4-danger" id="v4Panic" title="Mute kedua output dan hentikan audio segera" aria-label="Emergency stop: mute kedua output dan hentikan audio">EMERGENCY STOP</button>
 <button id="proStart" type="button">▶ MULAI SUARA</button></header>
-<div id="proTitle"><div><h1 id="proViewTitle">Signal overview</h1><p id="proViewSub">Input, matrix routing dan output dalam satu halaman.</p></div><div id="proQuickChannelWrap"><label for="proQuickChannel">Channel</label><select id="proQuickChannel" aria-label="Pilih channel"><option value="2">IN 1</option><option value="3">IN 2</option><option value="0">OUT 1</option><option value="1">OUT 2</option></select></div><div class="proEngine"><strong>PRO · 1.8.1</strong>DSP core V9.8.0 · 2×2</div></div>
+<div id="proTitle"><div><h1 id="proViewTitle">Signal overview</h1><p id="proViewSub">Input, matrix routing dan output dalam satu halaman.</p></div><div id="proQuickChannelWrap"><label for="proQuickChannel">Channel</label><select id="proQuickChannel" aria-label="Pilih channel"><option value="2">IN 1</option><option value="3">IN 2</option><option value="0">OUT 1</option><option value="1">OUT 2</option></select></div><div class="proEngine"><strong>PRO · 1.8.2</strong>DSP core V9.8.0 · 2×2</div></div>
 <div id="v8Platform" aria-label="Professional audio platform"></div>
 <section id="sourceWorkspace" class="v41-source" aria-label="Sumber audio dan preview tab">
 <div id="sourceControls" data-v701-line="off">
@@ -1258,7 +1258,7 @@ body[data-pro-page="tools"] #ed #proMeasurement{width:100%;min-width:0;display:g
   <label>Pemetaan Line-In <select id="v7LineMap"><option value="auto">Stereo / Auto</option><option value="left">Mono kiri → L/R</option><option value="right">Mono kanan → L/R</option><option value="sum">Mono L+R (rata-rata)</option><option value="mono1">Mono L+R → IN 1 saja</option><option value="mono2">Mono L+R → IN 2 saja</option></select></label>
   <label>Trim IN 1 (dB) <input id="v7LineL" type="number" min="-60" max="12" step="0.1" value="0"></label>
   <label>Trim IN 2 (dB) <input id="v7LineR" type="number" min="-60" max="12" step="0.1" value="0"></label>
-  <label class="v7-check"><input type="checkbox" id="v7Dc"> Low-cut 5 Hz (DC)</label>
+  <label class="v7-check"><input type="checkbox" id="v7Dc"> Low-cut 5 Hz (DC, opsional)</label>
  </div>
  <div id="v7MixPanel" hidden><h4 class="pro-source-heading">File mix</h4>
   <div class="v7-input-grid"><label>Pemetaan file <select id="v7FileMap"><option value="auto">Stereo</option><option value="mono1">Mono → IN 1 saja</option><option value="mono2">Mono → IN 2 saja</option></select></label><label>Trim file (dB) <input id="v7FileTrim" type="number" min="-60" max="12" step="0.1" value="0"></label><span class="mut">Pad mix −6.1 dB per sumber. L/R dari dua sumber dijumlah sebelum DSP 2×2.</span></div>
@@ -1318,9 +1318,10 @@ body[data-pro-page="tools"] #ed #proMeasurement{width:100%;min-width:0;display:g
   </section>
  </div>
  <div class="mut">Otomatis tersimpan di browser ini, terpisah dari preset DSP. Export/Import JSON untuk pindah perangkat. Reset hanya kategori yang dipilih.</div>
- <div class="mut">Sample rate/buffer diterapkan setelah RESET ENGINE. FFT hanya memengaruhi analisis, bukan suara. Fallback 512 eksperimental; pakai AudioWorklet atau 2048 jika tersendat. 96/192 kHz eksperimental, tergantung browser/perangkat dan beban. Measurement tetap 32–96 kHz.</div>
+ <div class="mut">Sample rate/buffer diterapkan setelah RESET ENGINE. FFT hanya memengaruhi analisis, bukan suara. Latensi Base/Output adalah estimasi browser, bukan pengukuran round-trip. Untuk live, mulai dari Auto (atau 48 kHz) / Low latency + AudioWorklet; jika tersendat, coba Balanced. Fallback 512 eksperimental; pakai AudioWorklet atau 2048 jika tersendat. 96/192 kHz eksperimental, tergantung browser/perangkat dan beban. Measurement tetap 32–96 kHz.</div>
  <div id="v7PerfInfo" class="mut">Profil Balanced • AudioWorklet prioritas</div>
  <div class="row"><button id="v7SelfTest">SELF-TEST DIGITAL (STOP)</button><span id="v7TestResult" class="mut">Belum dijalankan</span></div>
+ <div class="mut" id="proGateInfo" style="margin-top:6px">Proteksi output digital: 20 ms stabilisasi + 65 ms fade-in; STOP normal 45 ms fade-out. Emergency tetap langsung mute. Bukan proteksi pop analog.</div>
  <div id="latencyDetail" class="mut" style="margin-top:5px">Blok DSP: belum aktif • Latensi perangkat: belum diketahui</div>
  <div id="v5Capabilities" class="mut">Dukungan browser: —</div>
  <div id="v5AckDetail" class="mut">Konfirmasi DSP: belum tersedia</div><div id="v6SessionDetail" class="mut">Sesi DSP: belum aktif</div>
@@ -3591,19 +3592,44 @@ function take(m){
  if(mSession?.work&&!mSession.captured){const c=mSession.channel;if((m.gr?.[c]??1)<.97||(m.cr?.[c]??0)<-.3)mCancel('Dynamics OUT sedang mereduksi gain; kecilkan level pengukuran.');}
 }
 function notice(t,type='info'){$('msg').textContent=t;$('msg').style.color=type==='warn'?'#fbbf24':type==='ok'?'#4ade80':'';}
+// PRO 1.8.2: output envelope only. No audio buffering, DSP/EQ or preset mutation.
+// All automation is on the audio clock; ordinary parameter edits do not touch this gate.
+const PRO_GATE_OPEN=.065,PRO_GATE_CLOSE=.045,PRO_GATE_SETTLE=.020;
+const proGateState=new WeakMap();
 let v43FadeWake=null;
 function v43CancelFade(){if(v43FadeWake)v43FadeWake();}
 function v43WaitFade(){
  return new Promise(resolve=>{
   let timer=null;const done=()=>{if(v43FadeWake!==done)return;v43FadeWake=null;if(timer!==null)clearTimeout(timer);resolve();};
-  v43FadeWake=done;timer=setTimeout(done,48);
+  v43FadeWake=done;timer=setTimeout(done,Math.ceil(PRO_GATE_CLOSE*1000)+14);
  });
+}
+function proGateValue(q,t){
+ if(!q)return 0;
+ if(t<=q.start)return q.from;
+ if(t>=q.end||q.end<=q.start)return q.to;
+ const x=(t-q.start)/(q.end-q.start);
+ return q.exponential?q.to+(q.from-q.to)*Math.exp(-8*x):q.from+(q.to-q.from)*x;
+}
+function proScheduleGate(own,gate,target,instant=false){
+ const g=gate.gain,now=own.currentTime,q=proGateState.get(g);
+ if(!instant&&q&&q.to===target)return; // no retrigger during repeated UI/source updates
+ const from=proGateValue(q,now);
+ g.cancelScheduledValues(now);
+ if(instant){g.setValueAtTime(target,now);proGateState.set(g,{from:target,to:target,start:now,end:now});return;}
+ const start=now+(target===1&&from===0?PRO_GATE_SETTLE:0),end=start+(target?PRO_GATE_OPEN:PRO_GATE_CLOSE);
+ g.setValueAtTime(from,now);
+ if(start>now)g.setValueAtTime(from,start);
+ const exponential=typeof g.linearRampToValueAtTime!=='function';
+ if(!exponential)g.linearRampToValueAtTime(target,end);
+ else{g.setTargetAtTime(target,start,(end-start)/8);g.setValueAtTime(target,end);}
+ proGateState.set(g,{from,to:target,start,end,exponential});
 }
 function setOutputGate(instant=false){
  if(instant&&!running)v43CancelFade();
  if(!ctx||!outputGate)return;
- const target=running&&(!v7HasLine($('kind').value)||!!v669LineStream)&&(!v5FileLoading||$('kind').value==='mix')?1:0,now=ctx.currentTime,g=outputGate.gain;
- g.cancelScheduledValues(now);if(instant)g.setValueAtTime(target,now);else g.setTargetAtTime(target,now,.012);
+ const target=running&&(!v7HasLine($('kind').value)||!!v669LineStream)&&(!v5FileLoading||$('kind').value==='mix')?1:0;
+ proScheduleGate(ctx,outputGate,target,instant);
 }
 function clearMeters(){
  v66TelemetryAt=0;v664DynWindow=null;v66PeakReset();stats.stage=null;stats.tp=zz(0);stats.rms=zz(0);
@@ -3681,7 +3707,7 @@ function updateAudioInfo(){
  const st=ctx?.state||'off',lag=ctx?.baseLatency,outLag=ctx?.outputLatency;
  const sessionText=ctx?'Frame DSP diproses: '+(stats.frames/FS/60).toFixed(2)+' menit • '+(running?'aktif':'STOP')+' • waktu frame, bukan jam dinding.':'Sesi DSP: belum aktif';
  if($('v6SessionDetail').textContent!==sessionText)$('v6SessionDetail').textContent=sessionText;
- $('audioInfo').textContent=ctx?FS+' Hz • '+(Number.isFinite(lag)?Math.round(lag*1000)+' ms base':'latensi n/a')+' • '+engineMode:'Audio: belum aktif';
+ v5Text($('audioInfo'),ctx?FS+' Hz • '+(Number.isFinite(lag)?Math.round(lag*1000)+' ms base':'latensi n/a')+' • '+engineMode:'Audio: belum aktif');
  $('audioInfo').style.color=ctx&&FS===48000?'#4ade80':ctx?'#fbbf24':'';
  const stale=running&&st==='running'&&!document.hidden&&lastBeat>0&&performance.now()-lastBeat>2500;
  if(stale)failEngine('Heartbeat frame DSP terhenti');v5AckWatch();
@@ -3724,7 +3750,7 @@ async function disposeAudio(){
  if(old)old.onstatechange=null;
  if(oldNode){if(oldNode.port)oldNode.port.onmessage=null;oldNode.onprocessorerror=null;if('onaudioprocess' in oldNode)oldNode.onaudioprocess=null;}
  for(const part of [oldGate,oldMix,oldNode,...oldAnalyzers])try{part?.disconnect();}catch(_){}
- ctx=null;node=null;core=null;outputGate=null;mix=null;an=[];spec=null;initPromise=null;
+ ++proOutputProbe;proOutputRoute=null;ctx=null;node=null;core=null;outputGate=null;mix=null;an=[];spec=null;initPromise=null;
  if(sendTimer!==null){clearTimeout(sendTimer);sendTimer=null;}
  if(old&&old.state!=='closed')try{await v6Bound(()=>old.close(),'Close audio');if(old.state!=='closed')throw Error('Close belum terkonfirmasi');}catch(e){v6CloseBlocked=true;healthEvent('CLOSE',e.message);}
  v7ActiveProfile=null;v7BusWindows=[0,0];v7PreWindows=[0,0,0,0];engineMode='Belum aktif';recoveryReason=v6CloseBlocked?'Context lama belum dipastikan tertutup. Muat ulang halaman sebelum mulai.':'';healthCounts={};testElapsed=0;healthEvent('RESET','Engine di-reset; counter DSP baru');lastProgressFrames=0;v4Seq=v4Applied=v4Rejected=v4SentAt=v4Busy=v4Calm=v4LastBudget=0;v5AckPending=v5AckRoundTrip=null;v4SourceState(v6CloseBlocked?'Muat ulang halaman':'Siap');sentNode=null;sentPacketKey=sentTestKey='';pTiming=null;localRejected=0;stats={frames:0,faults:0,rejected:0,clips:0,block:0,tpOver:0,delays:[0,0],firDelays:[0,0],tp:[0,0,0,0],rms:[0,0,0,0]};lastBeat=0;clearMeters();v6Closing=false;updateAudioInfo();
@@ -3763,6 +3789,9 @@ async function init(){
   if(selectedSink){if(typeof own.setSinkId==='function')try{await v434Operation(own.setSinkId(selectedSink),'Pemilihan output');}catch(e){check();selectedSink='';$('sink').value='';throw Error('Output tidak tersedia. Pilih output dan mulai ulang secara manual.');}else{selectedSink='';$('sink').value='';notice('Pemilihan output langsung tidak didukung; gunakan default OS.','warn');}}
   check();
   own.onstatechange=()=>{if(ctx===own){v6Interrupt(own);updateAudioInfo();}};
+  // Some browsers expose a native sinkchange; do not interfere with intentional setSinkId.
+  own.addEventListener?.('sinkchange',()=>{if(ctx===own&&!v434SinkBusy&&running)proOutputRouteStop('Browser melaporkan sinkchange');});
+  proProbeOutput(own);
   lastBeat=performance.now();flushSend();updateAudioInfo();
  })();
  initPromise=job;try{await job;}catch(e){if(ctx===own){
@@ -4071,10 +4100,10 @@ function setRun(on,expectedCapture=null,expectedFileEpoch=null,smooth=false){
    mCancel("Audio STOP.");const fade=smooth&&running&&ctx?.state==='running'&&outputGate&&!recoveryReason;
    if(running)v4SourceState("STOP / siap");running=false;
    if(fade){
-    const own=ctx,g=outputGate.gain,now=own.currentTime;
-    // Audio-clock deadline: exact zero at 40 ms, with short host margin before suspend.
+    const own=ctx;
+    // Audio-clock deadline: exact zero at 45 ms, with short host margin before suspend.
     // Emergency, source fault, device loss/switch and reset cancel the wait immediately.
-    try{g.cancelScheduledValues(now);g.setTargetAtTime(0,now,.005);g.setValueAtTime(0,now+.04);await v43WaitFade();}
+    try{proScheduleGate(own,outputGate,0);await v43WaitFade();}
     catch(e){notice('Fade STOP tidak tersedia; gunakan mute langsung.','warn');}
     if(ctx!==own){updateAudioInfo();return;}
    }
@@ -4161,7 +4190,7 @@ $('sink').onchange=async()=>{
  }
  const own=ctx,epoch=++v4SinkEpoch;v434SinkBusy=true;const wasRunning=running||v434Starting||own.state==='running'||!!v43FadeWake;v434CancelStart();
  $('sink').disabled=true;$('au').disabled=true;v41SyncTransport();
- try{if(wasRunning||initPromise){running=false;setOutputGate(true);v4SourceState('Output diubah');await setRun(false);}if(epoch!==v4SinkEpoch)return;if(ctx!==own){if(!ctx){selectedSink=wanted;notice('Output akan diterapkan saat mulai manual.','ok');}return;}if(!await v434SwitchSink(own,wanted,epoch))return;selectedSink=wanted;notice('Output berubah.'+(wasRunning?' Audio STOP; mulai manual.':''),'ok');}
+ try{if(wasRunning||initPromise){running=false;setOutputGate(true);v4SourceState('Output diubah');await setRun(false);}if(epoch!==v4SinkEpoch)return;if(ctx!==own){if(!ctx){selectedSink=wanted;notice('Output akan diterapkan saat mulai manual.','ok');}return;}if(!await v434SwitchSink(own,wanted,epoch))return;selectedSink=wanted;proProbeOutput(own);notice('Output berubah.'+(wasRunning?' Audio STOP; mulai manual.':''),'ok');}
  catch(e){if(epoch===v4SinkEpoch){$('sink').value=selectedSink;if(!recoveryReason)notice('Gagal memilih output: '+e.message,'warn');}}
  finally{if(epoch===v4SinkEpoch){v434SinkBusy=false;$('sink').disabled=false;$('au').disabled=false;v41SyncTransport();}}
 };
@@ -4171,6 +4200,29 @@ async function v4OutputLost(){
  finally{if(epoch===v4SinkEpoch){v434SinkBusy=false;$('sink').disabled=false;$('au').disabled=false;v41SyncTransport();}}
 }
 let v850DeviceEpoch=0;
+let proOutputRoute=null,proOutputProbe=0;
+function proOutputSignature(ds){
+ const out=ds.filter(d=>d.kind==='audiooutput'&&d.deviceId);
+ const ids=[...new Set(out.filter(d=>d.deviceId!=='default'&&d.deviceId!=='communications').map(d=>d.deviceId))].sort();
+ const primary=out.find(d=>d.deviceId==='default');
+ const def=primary?.groupId||primary?.label||'',defKind=primary?.groupId?'group':'label';
+ return ids.length||def?{ids:JSON.stringify(ids),hasIds:ids.length>0,def,defKind}:null;
+}
+function proOutputChanged(a,b){
+ return !!(a&&b&&((a.hasIds&&b.hasIds&&a.ids!==b.ids)||(a.def&&b.def&&a.defKind===b.defKind&&a.def!==b.def)));
+}
+function proOutputRouteStop(reason){
+ if(!running&&!v434Starting)return false;
+ v434IdleStop();mCancel('Output audio berubah.');v4SourceState('Output berubah · STOP');
+ healthEvent('OUTPUT_ROUTE',reason);notice('Output audio berubah. Periksa koneksi, kecilkan volume, lalu MULAI SUARA manual.','warn');return true;
+}
+function proProbeOutput(own){
+ const token=++proOutputProbe;proOutputRoute=null;
+ if(!navigator.mediaDevices?.enumerateDevices)return;
+ v6Bound(()=>navigator.mediaDevices.enumerateDevices(),'Deteksi output').then(ds=>{
+  if(token===proOutputProbe&&ctx===own)proOutputRoute=proOutputSignature(ds);
+ }).catch(()=>{});
+}
 async function v850DeviceChange(){
  if(v7HasLine($('kind').value))v669RefreshInputs(false);
  const request=++v850DeviceEpoch,epoch=v4SinkEpoch,selected=selectedSink;
@@ -4178,6 +4230,12 @@ async function v850DeviceChange(){
  try{
   if(selected){const devices=await v6Bound(()=>navigator.mediaDevices.enumerateDevices(),'Cek output');if(!valid())return;
    if(!devices.some(d=>d.kind==='audiooutput'&&d.deviceId===selected)){await v4OutputLost();return;}}
+  if(!selected&&navigator.mediaDevices?.enumerateDevices){
+   const ds=await v6Bound(()=>navigator.mediaDevices.enumerateDevices(),'Cek output default');if(!valid())return;
+   const next=proOutputSignature(ds),changedOut=proOutputChanged(proOutputRoute,next);
+   ++proOutputProbe;proOutputRoute=next;
+   if(changedOut&&proOutputRouteStop('Daftar/rute output default berubah'))return;
+  }
   if(valid())notice('Perangkat audio berubah. Periksa output sistem.','warn');
  }catch(e){if(valid())notice('Periksa perangkat audio: '+e.message,'warn');}
 }
@@ -4276,7 +4334,7 @@ if($('v7SelfTest'))$('v7SelfTest').onclick=()=>{try{const r=v7DigitalSelfTest();
 /* ---------- strip input/output ---------- */
 const pos=db=>clamp((db+60)/72,0,1)*100;
 
-// PRO 1.8.1: double-click/tap resets level only; no transient jump on first tap.
+// PRO 1.8.2: double-click/tap resets level only; no transient jump on first tap.
 function proGainFader(node,get,write,reset,min,max,vertical,select){
  let gesture=null,lastTap=null,lastReset=-Infinity,lastDrag=-Infinity;
  const now=()=>performance.now(),blocked=()=>!!v3Locked||!!node.disabled;
@@ -7599,7 +7657,7 @@ body[data-pro-page] [hidden][hidden]{display:none!important}
     channel.port1.onmessage=e=>{clearTimeout(timer);resolve(e.data);channel.port1.close();};
     navigator.serviceWorker.controller.postMessage({type:'ZURA_OFFLINE_CHECK'},[channel.port2]);
    });
-   msg(result?.ready&&result?.release==='V1.8.1'?'OFFLINE SIAP · V1.8.1'+(installed()?' · terinstal':''):'Offline belum terverifikasi untuk versi ini; buka ulang saat suara berhenti.');
+   msg(result?.ready&&result?.release==='V1.8.2'?'OFFLINE SIAP · V1.8.2'+(installed()?' · terinstal':''):'Offline belum terverifikasi untuk versi ini; buka ulang saat suara berhenti.');
   }catch(e){msg('Status offline tidak dapat diverifikasi.');}
  }
  check.addEventListener('click',verifyOffline);

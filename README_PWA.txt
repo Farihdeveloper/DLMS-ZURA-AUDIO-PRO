@@ -1,4 +1,4 @@
-ZURA AUDIO PRO V1.8.1 — PWA OFFLINE
+ZURA AUDIO PRO V1.8.2 — PWA OFFLINE
 31 Desember 2026
 DSP core ZURA DLMS V9.8.0 · 2 input × 2 output
 
@@ -37,6 +37,25 @@ MEASUREMENT TERARAH
 - Apply tetap mengikuti seluruh pengaman asli V9.8.0. Khusus alignment,
   trace historis atau konfigurasi yang berbeda hanya dapat digunakan
   untuk preview jika pengaman asli tidak mengizinkan apply.
+
+PROTEKSI OUTPUT V1.8.2
+- Pada START output digital ditahan 20 ms lalu naik dengan ramp 65 ms;
+  normal STOP turun ke nol 45 ms. Tidak menambah buffer saat playback stabil.
+- Emergency STOP, fault dan perubahan output terdeteksi tetap tutup gate
+  segera. Perubahan default output hanya dapat dideteksi bila browser
+  melaporkan perangkat atau sinkchange; mulai kembali secara manual.
+- Pop analog dari jack/DAC/dongle tidak dapat dijamin hilang oleh software.
+  Turunkan gain/mute amplifier sebelum colok atau lepas kabel.
+- Low-cut 5 Hz (DC) tetap pilihan untuk Line-In. Tidak menambah filter wajib
+  maupun mengubah kode sample-processing DSP V9.8.0.
+- Klik/ketuk ganda pada master gain, PEQ, GEQ dan routing kembali ke 0 dB,
+  tanpa mengubah mute/bypass. Drag tetap aktif.
+- Uji digital: impulse flat 0 sampel delay tambahan pada core (44.1/48/96/
+  192 kHz); 5 frekuensi 20..20 kHz pada 48 kHz, flat dan PEQ +6 dB sesuai
+  hingga <0.001 dB. 270 titik model crossover, 248 titik GEQ, respons
+  cutoff aktual BW/LR/Bessel 48 kHz, FIR/limiter/precision lulus.
+  128 sampel/48 kHz = 2.67 ms durasi blok, bukan latensi total hardware.
+  FIR, look-ahead, delay manual, browser, driver, ADC/DAC menambah delay.
 
 CATATAN AUDIO
 - App shell, ikon, DSP dan UI tersedia setelah cache awal selesai.
