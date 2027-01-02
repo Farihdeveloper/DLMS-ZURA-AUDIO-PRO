@@ -1,9 +1,11 @@
-ZURA AUDIO PRO V2.1.1 — PWA OFFLINE
+ZURA AUDIO PRO V2.2.0 — PWA OFFLINE
 2 Januari 2027
 DSP core ZURA DLMS V9.8.0 · 2 input × 2 output
-Basis V2.1.0; aksen kontrol IN/OUT, fader, knob, panel DSP, PEQ/GEQ dan routing mengikuti tema aktif.
+Basis V2.1.1; DSP fast paths, edit coalescing 12 ms, kontrol dan animasi tab, serta rincian estimasi latensi.
+Default instalasi baru: Low latency / 48 kHz / fallback 1024. Preferensi tersimpan tetap dipakai.
+Tidak ada fitur tuning tambahan; smoothing audio, FIR/limiter, preset dan tema dipertahankan.
 Palet plot tetap terpisah; warna indikator audio tidak berubah. Navigasi GEQ tetap hanya menggeser bank.
-DSP core, preset dan penyimpanan tetap kompatibel.
+Respons DSP, preset dan penyimpanan tetap kompatibel; uji digital lama vs baru dilakukan terpisah.
 Pengujian perangkat fisik, latensi dan instalasi aktual belum terverifikasi.
 
 PAKAI SEBAGAI PWA (ANDROID / TABLET / iOS)
@@ -63,7 +65,7 @@ PENYEMPURNAAN BUILD SEBELUMNYA
   Readout tabel diperbarui terpisah untuk mengurangi DOM churn.
 - Appearance: export/import tema, validasi dan Apply manual.
 - System: EXPORT DIAGNOSTIK JSON tanpa media, device ID, atau preset.
-- PWA: rilis V2.1.1 memiliki cache ID sendiri, cek update manual tanpa reload otomatis.
+- PWA: rilis V2.2.0 memiliki cache ID sendiri, cek update manual tanpa reload otomatis.
 
 ANALYSIS EDITION
 - Phase Checker: pulsa band-pass langsung dari AudioBufferSource

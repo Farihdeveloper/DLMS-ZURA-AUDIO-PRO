@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ZURA AUDIO PRO · DLMS 2×2 · V2.1.1</title>
+<title>ZURA AUDIO PRO · DLMS 2×2 · V2.2.0</title>
 <meta name="theme-color" content="#202224">
 <meta name="claude:search" content="Simulator DLMS 2x2 di browser. Fader gain dan LED meter dBFS input serta output, PEQ 15 band yang bisa digeser di spektrum, EQ 31 band, compressor, routing input, crossover, delay, limiter, FIR EQ, phase analyzer, measurement, Auto EQ, dan preset.">
 <style>
@@ -1267,7 +1267,7 @@ body[data-pro-page] #ed[data-v66-module="3"] .pro-ch-head{gap:7px;flex-wrap:wrap
 </div>
 <button id="proMenuScrim" type="button" aria-label="Tutup menu navigasi" hidden></button>
 <nav id="proRail" aria-label="ZURA PRO navigation">
-<div class="proBrand"><span>ZURA AUDIO <em>PRO</em><small>V2.1.1 · DLMS 2×2</small></span><button id="proMenuClose" type="button" aria-label="Tutup menu">×</button></div>
+<div class="proBrand"><span>ZURA AUDIO <em>PRO</em><small>V2.2.0 · DLMS 2×2</small></span><button id="proMenuClose" type="button" aria-label="Tutup menu">×</button></div>
 <button class="proNav" data-page="home">Overview</button>
 <button class="proNav" data-page="source">Audio source</button>
 <div class="pro-nav-label">INPUT</div>
@@ -1357,7 +1357,7 @@ body[data-pro-page] #ed[data-v66-module="3"] .pro-ch-head{gap:7px;flex-wrap:wrap
  </div>
  <p class="mut" style="margin:8px 0 0">Android: gunakan menu browser → Instal aplikasi / Tambahkan ke layar utama. iPhone/iPad: Safari → Bagikan → Tambahkan ke Layar Utama. Audio dari sumber eksternal membutuhkan izin dan dukungan perangkat.</p>
 </section>
-<section class="pro-dev-report" aria-label="Laporan pengujian versi"><h3>V2.1.1</h3><div id="proBuildInfo">DSP Core V9.8.0 · rilis V2.1.1 · GEQ Live</div><div class="row"><button id="proDiagnosticsExport" type="button">EXPORT DIAGNOSTIK</button></div><p id="proDiagnosticsResult" class="mut" role="status">Ekspor status engine, sample rate, cadence visual, dan counter untuk evaluasi bug. Tanpa rekaman audio, label perangkat, atau preset.</p></section>
+<section class="pro-dev-report" aria-label="Laporan pengujian versi"><h3>V2.2.0</h3><div id="proBuildInfo">DSP Core V9.8.0 · rilis V2.2.0 · DSP & Interaction</div><div class="row"><button id="proDiagnosticsExport" type="button">EXPORT DIAGNOSTIK</button></div><p id="proDiagnosticsResult" class="mut" role="status">Ekspor status engine, sample rate, cadence visual, dan counter untuk evaluasi bug. Tanpa rekaman audio, label perangkat, atau preset.</p></section>
  <div class="engine-panel">
   <span id="audioInfo" class="mut">Audio: belum aktif</span>
   <span id="health">Frames 0 • Fault 0 • Reject 0</span>
@@ -1401,7 +1401,7 @@ body[data-pro-page] #ed[data-v66-module="3"] .pro-ch-head{gap:7px;flex-wrap:wrap
  <div class="mut">Audit konfigurasi & ekspor kontrak porting. Offline, tidak mengontrol hardware dan tidak mengubah preset.</div>
  <div class="row" style="margin-top:6px"><button type="button" id="v980Check">PERIKSA KONFIGURASI</button><button type="button" id="v980Export">EXPORT KONTRAK ESP32</button><span id="v980Status" class="mut" role="status">Belum diaudit</span></div>
  <pre id="v980Report" hidden style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto;margin:6px 0"></pre>
- </details><div id="proLoad" class="mut">Beban konfigurasi: belum dihitung</div><div id="proTiming" class="mut">Timing DSP: belum tersedia</div><div id="proBudget" class="mut" role="status">Budget DSP: belum tersedia</div><pre id="diagReport" hidden aria-live="polite"></pre>
+ </details><div id="proLoad" class="mut">Beban konfigurasi: belum dihitung</div><div id="proTiming" class="mut">Timing DSP: belum tersedia</div><div class="pro220-latency" aria-label="Rincian latensi"><div id="pro220Latency" class="mut">Estimasi base + output: —</div><div id="pro220Control" class="mut">Respons perintah DSP: —</div></div><div id="proBudget" class="mut" role="status">Budget DSP: belum tersedia</div><pre id="diagReport" hidden aria-live="polite"></pre>
 </details>
 </div><!-- sourceControls -->
 <div class="card v41-source" id="vcard" hidden>
@@ -2447,8 +2447,9 @@ class FirLine{
  }
  tick(x){
   // Mirrored circular buffer: two writes, contiguous symmetric reads without wrap branches.
-  const w=this.w,len=FIR_RING,line=this.line,to=this.to,from=this.from,r=this.radius;line[w]=line[w+len]=x;
-  if(!this.delay&&!this.radius&&!this.left&&!this.down&&!this.up){this.w=w+1===len?0:w+1;return this.to[0]*x;}
+  const w=this.w,len=FIR_RING,line=this.line,to=this.to;line[w]=line[w+len]=x;
+  if(!this.delay&&!this.radius&&!this.left&&!this.down&&!this.up){this.w=w+1===len?0:w+1;return to[0]*x;}
+  const from=this.from,r=this.radius;
   const pos=w+len-this.delay;
   let y=0;
   if(this.left){
@@ -2525,14 +2526,16 @@ class Dynamics{
   return y;
  }
  step(x,d,m,c){
-  const mode=dynMode(d),lim=d.thr,threshold=mode===2?lim*TP_MARGIN:lim,ax=Math.abs(x),w=this.w,n=this.n;
+  const lim=d.thr,ax=Math.abs(x);
   // No extra latency for classic/bypass if neither channel needs it.
   if(!this.delay){
    if(m.limIn&&ax>m.limIn[c])m.limIn[c]=ax;
-   const gt=ax>lim?lim/ax:1;this.g=gt<this.g?gt:gt+(this.g-gt)*d.rel;if(lim>=1e8)this.g=1;
+   if(lim>=1e8)this.g=1;
+   else{const gt=ax>lim?lim/ax:1;this.g=gt<this.g?gt:gt+(this.g-gt)*d.rel;}
    if(this.g<m.gr[c])m.gr[c]=this.g;
    let y=x*this.g;if(this.fade>0){y*=1-this.fade/this.fadeN;this.fade--;}return y;
   }
+  const mode=dynMode(d),threshold=mode===2?lim*TP_MARGIN:lim,w=this.w,n=this.n;
   this.line[w]=x;
   let wanted=1;
   if(mode===2){
@@ -2713,7 +2716,7 @@ class DlmsCore{
   if(s.dlyLeft){
    const a=1-s.dlyLeft/this.delayRamp,old=readTap(s.line,this.wp,s.oldTap),next=readTap(s.line,this.wp,s.nextTap);x=(old+(next-old)*a)*s.gain;
    if(!--s.dlyLeft){s.dly=s.nextDly;s.tap=s.nextTap;if(s.pendingDly!==null&&s.pendingDly!==s.dly)this.beginDelay(s,s.pendingDly);}
-  }else x=readTap(s.line,this.wp,s.tap)*s.gain;
+  }else x=(s.tap.exact&&s.tap.n===0?x:readTap(s.line,this.wp,s.tap))*s.gain;
   const a=this.adv[c],gatePk=Math.abs(x);if(gatePk>m.gateIn[c])m.gateIn[c]=gatePk;
   if(a.active){x=a.tick(x,m,c);if(!Number.isFinite(x)){a.clear();this.faults++;x=0;}m.gate[c]=Math.min(m.gate[c],a.gain);m.deq[c]=Math.min(m.deq[c],1-a.cut);for(const b of a.extra)m.deq[c]=Math.min(m.deq[c],1-b.cut);}
   else if(gatePk>m.gateOut[c])m.gateOut[c]=gatePk;
@@ -2743,7 +2746,14 @@ class DlmsCore{
   m.energy[c]+=y*y;
   return y;
  }
- chain(c,x){x=this.preChain(c,x);return this.postChain(c,x,this.compDetect(c,x));}
+ chain(c,x){
+  x=this.preChain(c,x);
+  if(this.p.ch[c].comp)return this.postChain(c,x,this.compDetect(c,x));
+  const s=this.ch[c],m=this.m,ci=Math.abs(x);
+  if(ci>m.ci[c])m.ci[c]=ci;
+  s.cr=0;s.env=0;this.dyn[c].compRms=0;
+  return this.postChain(c,x,0);
+ }
  linked(c){return this.p.compLink[c<2?0:1]&&!!this.p.ch[c].comp&&!!this.p.ch[c+1].comp;}
  // Both channels have their own detector and time constants; share the more conservative
  // smoothed compressor reduction, preserving independent makeup/limiter and routing.
@@ -3491,7 +3501,7 @@ const v669DspKind=k=>v7HasLine(k)?'file':k;
 const V7_MIX_PAD=-6.1, v7Trim=x=>Number.isFinite(+x)?Math.max(-60,Math.min(12,Math.round(+x*10)/10)):0;
 let v7PreviousKind='pink',v7Map='auto',v7Dc=false,v7LineTrim=[0,0],v7FileTrim=0,v7FileMap='auto',v7LineGraph=null,v7FileGain=null,v7FileParts=[];
 const v7Profiles={balanced:{hint:'balanced',buffer:2048},low:{hint:'interactive',buffer:1024},stable:{hint:'playback',buffer:4096},custom:{hint:'interactive',buffer:null}};
-let v7Profile='balanced',v7ActiveProfile=null,v7BusWindows=[0,0],v7PreWindows=[0,0,0,0];
+let v7Profile='low',v7ActiveProfile=null,v7BusWindows=[0,0],v7PreWindows=[0,0,0,0];
 const v7Pad=k=>k==='mix'?V7_MIX_PAD:0;
 const v7Amp=db=>Math.pow(10,db/20);
 function v7GainParam(p,value,own,initial=false){
@@ -3552,7 +3562,7 @@ function v7InputMeter(){
  read('v972LineL',raw[0]);read('v972LineR',raw[1]);read('v972BusL',bus[0]);read('v972BusR',bus[1]);
 }
 
-let recoveryReason='',lastProgressFrames=0,sentNode=null,sentPacketKey='',sentTestKey='',localRejected=0,sourceRevision=0,requestedRate=48000,fallbackFrames=2048,fftFrames=8192;
+let recoveryReason='',lastProgressFrames=0,sentNode=null,sentPacketKey='',sentTestKey='',localRejected=0,sourceRevision=0,requestedRate=48000,fallbackFrames=1024,fftFrames=8192;
 let playlist=[],trackIndex=-1,playlistFinished=false,repeatMode='off',playlistKey=0;
 let v4Source='Siap',v4Seq=0,v4Applied=0,v4Rejected=0,v4SentAt=0,v4Mode='full60',v4SinkEpoch=0,v4StartEpoch=0;
 // Startup gate stays closed until the latest configuration is acknowledged.
@@ -3679,7 +3689,7 @@ function flushSend(){
   sentNode=node;sentPacketKey=pk;sentTestKey=tk;return true;
  }catch(e){if(running&&!recoveryReason)failEngine('Pengiriman konfigurasi/sumber gagal: '+e.message);else if(!recoveryReason)notice('Parameter belum terkirim: '+e.message,'warn');return false;}
 }
-function send(){if(node&&sendTimer===null)sendTimer=setTimeout(flushSend,20);}
+function send(){if(node&&sendTimer===null)sendTimer=setTimeout(flushSend,12);}
 function take(m){
  if(!m||(m.type!=='config'&&!Array.isArray(m.out)))return;
  if(!v5TakeAck(m)||m.type==='config')return;v4Adaptive(m.timing);
@@ -3843,8 +3853,13 @@ function updateAudioInfo(){
  $('quickReset').hidden=!recoveryReason;$('recoveryDetail').textContent=recoveryReason||'Normal';$('recoveryDetail').style.color=recoveryReason?'#fbbf24':'';
  refreshSeek();
  $('health').textContent='Frames '+stats.frames.toLocaleString('id-ID')+' • Fault '+stats.faults+' • Reject '+stats.rejected;
- const ms=t=>Number.isFinite(t)?(t*1000).toFixed(2)+' ms':'n/a';
- $('latencyDetail').textContent='Blok DSP: '+(stats.block?stats.block+' sampel / '+ms(stats.block/FS):'n/a')+' • Base: '+ms(lag)+' • Output browser: '+ms(outLag)+' • FFT: '+fftFrames+' / '+(FS/fftFrames).toFixed(2)+' Hz per bin';
+ const ms=t=>Number.isFinite(t)&&t>=0?(t*1000).toFixed(2)+' ms':'n/a';
+ v5Text($('latencyDetail'),'Periode blok DSP: '+(stats.block?stats.block+' sampel / '+ms(stats.block/FS):'n/a')+' • Base browser: '+ms(lag)+' • Output browser: '+ms(outLag)+' • FFT: '+fftFrames+' / '+(FS/fftFrames).toFixed(2)+' Hz/bin (analisis saja)');
+ const le=$('pro220Latency');if(le){
+  const io=ctx&&Number.isFinite(lag)&&lag>=0&&Number.isFinite(outLag)&&outLag>=0;
+  v5Text(le,'Estimasi base + output: '+(io?ms(lag+outLag):'tidak tersedia')+' • tidak termasuk input, delay DSP yang disetel, dan akustik. Periode blok bukan latensi end-to-end.');
+ }
+ const ce=$('pro220Control');if(ce)v5Text(ce,'Respons perintah DSP: '+(v5AckRoundTrip===null?'—':v5AckRoundTrip.toFixed(1)+' ms ACK')+' • pengiriman edit digabung maks. 12 ms (timer browser dapat tertunda). Bukan latensi suara.');
  $('clipDetail').textContent='Output hard clip: '+stats.clips.toLocaleString('id-ID')+' sampel (kumulatif sejak reset; bukan true peak).';
  $('clipDetail').textContent+=' • OUT 1: '+(stats.clipChannels?.[0]??0)+' / OUT 2: '+(stats.clipChannels?.[1]??0);
  $('clipDetail').style.color=stats.clips?'var(--v972-red)':'';
@@ -4510,7 +4525,7 @@ const strips=['IN 1','IN 2','OUT 1','OUT 2'].map((name,i)=>{
  const title=el('input',{className:'nm',value:name,maxLength:12,title:'Klik untuk mengubah nama',ariaLabel:'Nama '+name});
  const c=ORD[i],isIn=i<2;
  const get=()=>cfg[c][67];
- const set=v=>{v=fix(67,Number.isFinite(v)?v:cfg[c][67]);const touched=cfg[c][67]!==v||!cfg[c][73];wsEditF(c,67,v);wsEditF(c,73,1,touched);changed("gain:"+c);};
+ const set=v=>{v=fix(67,Number.isFinite(v)?v:cfg[c][67]);const touched=cfg[c][67]!==v||!cfg[c][73];if(!touched)return;wsEditF(c,67,v);wsEditF(c,73,1,touched);changed("gain:"+c);};
  const clip=el('div',{className:'clip',textContent:isIn?'OVER':'CLIP',title:isIn?'Level bus/input digital di atas full scale; bukan bukti clipping ADC fisik.':'Hard clip digital OUT (> 0 dBFS sebelum clamp).'});
  const mute=el('button',{className:'mute',textContent:'MUTE',onclick:()=>{cfg[c][MUTE]=cfg[c][MUTE]?0:1;changed();}});
  const scale=el('div',{className:'scale',title:'KIRI · gain relatif dB; 0 = unity, bukan 0 dBFS.'});
@@ -5211,7 +5226,7 @@ function control(p,c=ch){
 function slide(p,c=ch){
  const d=PD[p],mx=p===66&&c>=2?50:d.mx,log=d.k===1,pos=v=>log?1000*Math.log(v/d.mn)/Math.log(mx/d.mn):displayParam(p,v);
  const e=el('input',{type:'range',min:log?0:displayParam(p,d.mn),max:log?1000:displayParam(p,mx),step:log?1:d.st,ariaLabel:NM[c]+' '+d.n+(thresholdOffset(p)?' dBFS':'')+' geser',style:'width:100%'});
- e.value=pos(cfg[c][p]);e.oninput=()=>{wsEditF(c,p,log?d.mn*Math.pow(mx/d.mn,e.value/1000):storedParam(p,+e.value));changed("param:"+c+":"+p);};
+ e.value=pos(cfg[c][p]);e.oninput=()=>{const old=cfg[c][p];wsEditF(c,p,log?d.mn*Math.pow(mx/d.mn,e.value/1000):storedParam(p,+e.value));if(cfg[c][p]!==old)changed("param:"+c+":"+p);};
  if(proGainParam(p))proGainFader(e,()=>cfg[c][p],v=>{e.value=pos(v);e.oninput();},()=>{wsEditF(c,p,0,true);e.value=pos(cfg[c][p]);changed("param:"+c+":"+p);},d.mn,mx,p>=8&&p<=64&&(p-8)%4===0);
  slides.push([e,p,c,pos]);return v802Tag(e,c);
 }
@@ -7166,7 +7181,8 @@ function proDial(p,c,label){
  const knob=el('div',{className:'pro-dial',tabIndex:0},el('i',{}));
  knob.setAttribute('role','slider');knob.setAttribute('aria-label',NM[c]+' '+label);
  knob.setAttribute('aria-valuemin',displayParam(p,d.mn));knob.setAttribute('aria-valuemax',displayParam(p,max));
- const num=control(p,c);num.id='proDialValue'+p;knob.id='proDial'+p;const write=v=>{if(v3Locked||c!==ch)return;wsEditF(c,p,d.k===0?Math.round(v):v);changed('param:'+c+':'+p);paint();};
+ const num=control(p,c);num.id='proDialValue'+p;knob.id='proDial'+p;
+ const write=v=>{if(v3Locked||c!==ch)return;const old=cfg[c][p];wsEditF(c,p,d.k===0?Math.round(v):v);if(cfg[c][p]===old)return;changed('param:'+c+':'+p);paint();};
  let lastDialPaint='';
  const paint=()=>{const v=cfg[c][p],t=norm(v),key=[v,t,isSlope?allowed().join(','):''].join('|');
   if(key===lastDialPaint)return;lastDialPaint=key;
@@ -7237,7 +7253,7 @@ function proCompView(){
   proDetails('Riwayat sinyal & penjelasan',live,parts[2],parts[4])];
 }
 function proPhaseView(){
- const a=phaseView(),fir=a[1],buttons=['FIR / All-pass','Phase response','Time alignment'].map((t,i)=>el('button',{type:'button',className:proPhaseMode===['fir','phase','align'][i]?'on':'',textContent:t,onclick:()=>{proPhaseMode=['fir','phase','align'][i];render();}}));
+ const a=phaseView(),fir=a[1],buttons=['FIR / All-pass','Phase response','Time alignment'].map((t,i)=>el('button',{type:'button',className:proPhaseMode===['fir','phase','align'][i]?'on':'',textContent:t,onclick:()=>{const next=['fir','phase','align'][i];if(next===proPhaseMode)return;proPhaseMode=next;render();pro220Enter($('ed'),180);}}));
  const panes=[
   el('div',{className:'pro-phase-pane',hidden:proPhaseMode!=='fir'},fir),
   el('div',{className:'pro-phase-pane',hidden:proPhaseMode!=='phase'},...a.slice(2,9)),
@@ -7247,10 +7263,15 @@ function proPhaseView(){
 }
 function proAdvancedView(){
  const a=v3AdvancedView(),cols=[...a[2].children,...a[3].children],labels=['Noise Gate','Dynamic EQ 1','Dynamic EQ 2','Dynamic EQ 3'];
- const menu=el('div',{className:'pro-subtabs'},...cols.map((_,i)=>el('button',{type:'button',textContent:labels[i],className:i===proAdvMode?'on':'',onclick:()=>{proAdvMode=i;render();}})));
+ const menu=el('div',{className:'pro-subtabs'},...cols.map((_,i)=>el('button',{type:'button',textContent:labels[i],className:i===proAdvMode?'on':'',onclick:()=>{if(i===proAdvMode)return;proAdvMode=i;render();pro220Enter($('ed'),180);}})));
  return [proHead('Advanced dynamics',menu),a[1],...cols.map((node,i)=>el('div',{className:'pro-advanced-pane',hidden:i!==proAdvMode},node)),...a.slice(4)];
 }
 
+function pro220Enter(node,duration){
+ if(!node||window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches)return;
+ node.getAnimations?.().forEach(a=>a.cancel());
+ node.animate?.([{opacity:.78,transform:'translateY(5px)'},{opacity:1,transform:'translateY(0)'}],{duration,easing:'cubic-bezier(.2,.8,.2,1)'});
+}
 function render(){
  v806SyncMode();proDials=[];binds=[];gfaders=[];slides=[];delays=[];dynBinds=[];v802StatusBinds=[];
  v802Tag(document.body,ch);v802Tag($('eqCard'),ch);v802Tag($('ed'),ch);v802Tag($('v64Gate'),ch);v802Tag($('v64Dyn'),ch);
@@ -7424,7 +7445,7 @@ function geqView(){
  manual.onchange=()=>{if(!setGeqRange(manual.value))manual.value=geqRange;};
  const rangeBar=el('div',{className:'geq-range'},field('Rentang fader',sel),field('Manual ±dB',manual));
  const status=el('div',{id:'geqRangeStatus',className:'mut',role:'status'});
- const set=(p,val)=>{if(v3Locked)return;wsEditF(c,p,val);changed("geq:"+c+":"+p);};
+ const set=(p,val)=>{if(v3Locked)return;const old=cfg[c][p];wsEditF(c,p,val);if(cfg[c][p]!==old)changed("geq:"+c+":"+p);};
  const cols=GF.map((f,i)=>{
   const p=G0+i,knob=el('u',{className:'pro-geq-handle',style:'--geq-handle:var(--zura-ui-fader)'}),cells=Array.from({length:PRO_GEQ_SEGMENTS},(_,j)=>el('span',{className:'pro-geq-led '+(j<2?'red':j<6?'amber':'green')}));
   const rail=el('div',{className:'pro-geq-rail'},...cells);rail.setAttribute('aria-hidden','true');rail.setAttribute('data-lit','0');
@@ -7464,7 +7485,7 @@ function geqView(){
 function compView(){
  const c=ch,rows=[['Threshold (dBFS)',1],['Ratio (x:1)',2],['Attack (ms)',3],['Release (ms)',4],['Knee (dB)',5],['Makeup gain (dB)',6]].map(([t,k])=>{
   const p=C_ON+k,d=PD[p],num=control(p,c),sl=el('input',{type:'range',min:displayParam(p,d.mn),max:displayParam(p,d.mx),step:d.st,ariaLabel:t+' slider'});
-  sl.value=displayParam(p,cfg[c][p]);sl.oninput=()=>{wsEditF(c,p,storedParam(p,+sl.value));changed("param:"+c+":"+p);};if(proGainParam(p))proGainFader(sl,()=>cfg[c][p],v=>{sl.value=displayParam(p,v);sl.oninput();},()=>{wsEditF(c,p,0,true);sl.value=displayParam(p,cfg[c][p]);changed("param:"+c+":"+p);},d.mn,d.mx,false);binds.push([sl,p,c]);
+  sl.value=displayParam(p,cfg[c][p]);sl.oninput=()=>{const old=cfg[c][p];wsEditF(c,p,storedParam(p,+sl.value));if(cfg[c][p]!==old)changed("param:"+c+":"+p);};if(proGainParam(p))proGainFader(sl,()=>cfg[c][p],v=>{sl.value=displayParam(p,v);sl.oninput();},()=>{wsEditF(c,p,0,true);sl.value=displayParam(p,cfg[c][p]);changed("param:"+c+":"+p);},d.mn,d.mx,false);binds.push([sl,p,c]);
   return el('div',{className:'cr'},el('span',{textContent:t}),sl,num);
  });
  const bar=(t,id,m,col)=>el('div',{className:'cr'},el('span',{textContent:t}),el('div',{className:'hb'},el('i',{id:m,style:'background:'+col})),el('span',{},el('b',{id}),' dBFS'));
@@ -8103,7 +8124,7 @@ function v41Init(){
 const V970_SYS_KEY='zura.pro.ui.systemSettingsV1',V970_VIS_KEY='zura.pro.ui.visualSettingsV1';
 const V970_SYS_SCHEMA='zura-dlms-system-settings-v1',V970_VIS_SCHEMA='zura-dlms-visual-settings-v1';
 let v970EqWide=false,v970Expanded=false,v970StatusReady=false,v970SystemMessage='Otomatis · browser ini',v970SystemTone='ok';
-function v970SystemDefault(){return {schema:V970_SYS_SCHEMA,sampleRate:48000,profile:'balanced',fallback:2048};}
+function v970SystemDefault(){return {schema:V970_SYS_SCHEMA,sampleRate:48000,profile:'low',fallback:1024};}
 function v970VisualDefault(){return {schema:V970_VIS_SCHEMA,fft:8192,ui:'full60',eqWide:false,rtaEnabled:true,geqRange:12,expanded:false,rtaSpeed:'fast',rtaHold:true,rtaDiv:3,rtaBass:false,rtaList:false,spectrogram:false,rtaColor:v963Default()};}
 function v970SystemSnapshot(){return {schema:V970_SYS_SCHEMA,sampleRate:requestedRate,profile:v7Profile,fallback:fallbackFrames};}
 function v970VisualSnapshot(){return {schema:V970_VIS_SCHEMA,fft:fftFrames,ui:'full60',eqWide:v970EqWide,rtaEnabled:v63RtaEnabled,geqRange,expanded:v970Expanded,rtaSpeed:v41RtaSpeed,rtaHold:v41RtaHold,rtaDiv:v3RtaDiv,rtaBass:v3RtaBass,rtaList:v41RtaList,spectrogram:v4SpecOn,rtaColor:v963Validate(v963ColorConfig)};}
@@ -8402,7 +8423,7 @@ body[data-pro-page] [hidden][hidden]{display:none!important}
   else {v41SetPage('source',false);if(p==='system'||p==='workspace'){if(v3Mode==='basic'){$('v3Mode').value='advanced';$('v3Mode').onchange();} if(p==='system')$('systemPanel').open=true;else{$('wsPanel').open=true;wsRefresh();}}}
   refresh();
   window.scrollTo?.(0,0);
-  if(previousPage!==page&&!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches){title.getAnimations?.().forEach(a=>a.cancel());title.animate?.([{opacity:.55,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:180,easing:'ease-out'});}
+  if(previousPage!==page){pro220Enter(title,200);if(page==='source')pro220Enter($('v701SourcePrimary'),190);else if(page==='tools'&&p!=='phasecheck')pro220Enter($('ed'),190);}
   requestAnimationFrame(()=>{draw();v8XRefresh(true);});
  }
  v8Navigate=function(p){
@@ -8424,9 +8445,7 @@ body[data-pro-page] [hidden][hidden]{display:none!important}
   const b=$('t'+n),old=b.onclick;
   b.onclick=function(...args){const from=tab;old.apply(this,args);if(page==='channel'){
    selectedModule=Number(n);refresh();requestAnimationFrame(()=>{draw();});
-   if(from!==tab&&!window.matchMedia?.('(prefers-reduced-motion: reduce)')?.matches){
-    const ed=$('ed');ed.getAnimations?.().forEach(a=>a.cancel());ed.animate?.([{opacity:.76,transform:'translateY(4px)'},{opacity:1,transform:'translateY(0)'}],{duration:145,easing:'ease-out'});
-   }
+   if(from!==tab)pro220Enter($('ed'),190);
   }};
 
  }
@@ -8739,14 +8758,14 @@ body[data-pro-tool="phasecheck"] #proMobileStart:disabled,body[data-pro-tool="ph
 @media(max-width:360px){#proMeasurement .v71-controls{grid-template-columns:1fr!important}#proPcRoot .pro-pc-level{flex-wrap:wrap}#proPcRoot .pro-pc-level input{min-width:120px}}
 @media(prefers-reduced-motion:reduce){#proMeasurement .pro-m-mode,#proPcRoot .pro-pc-main-result,.proNav,#ed>button{transition:none!important}}
 </style><script id="proRelease200">/* Release evaluation: no preset, personal identifiers, media names or raw audio. */
-const PRO_RELEASE=Object.freeze({version:'2.1.1',stage:'RELEASE',build:2,token:'V2.1.1',core:'9.8.0'});
+const PRO_RELEASE=Object.freeze({version:'2.2.0',stage:'RELEASE',build:1,token:'V2.2.0',core:'9.8.0'});
 function proDevReport(){
  const safe=v=>Number.isFinite(v)?v:null;
  const s=proPcSession;const c=ctx?.state;
  return {
   schema:'zura-pro-evaluation-v1',release:{...PRO_RELEASE},time:new Date().toISOString(),
   environment:{viewport:[safe(window.innerWidth),safe(window.innerHeight)],dpr:safe(window.devicePixelRatio),secure:window.isSecureContext===true,webAudio:!!(window.AudioContext||window.webkitAudioContext),worklet:typeof AudioWorkletNode==='function',worker:typeof Worker==='function',mic:!!navigator.mediaDevices?.getUserMedia,tabCapture:!!navigator.mediaDevices?.getDisplayMedia,serviceWorker:!!navigator.serviceWorker,standalone:!!window.matchMedia?.('(display-mode: standalone)')?.matches},
-  engine:{running,engine:engineMode,context:c||'none',sampleRate:ctx?safe(FS):null,requestedRate:safe(requestedRate),block:safe(stats.block),baseLatencyMs:ctx?safe(ctx.baseLatency*1000):null,outputLatencyMs:ctx?safe(ctx.outputLatency*1000):null,fft:safe(fftFrames),faults:safe(stats.faults),rejected:safe(stats.rejected),clips:safe(stats.clips),frames:safe(stats.frames),configPending:v4Seq>v4Applied,recoveryRequired:!!recoveryReason},
+  engine:{running,engine:engineMode,context:c||'none',sampleRate:ctx?safe(FS):null,requestedRate:safe(requestedRate),block:safe(stats.block),baseLatencyMs:ctx?safe(ctx.baseLatency*1000):null,outputLatencyMs:ctx?safe(ctx.outputLatency*1000):null,fft:safe(fftFrames),faults:safe(stats.faults),rejected:safe(stats.rejected),clips:safe(stats.clips),frames:safe(stats.frames),configPending:v4Seq>v4Applied,configAckMs:safe(v5AckRoundTrip),renderPeriodMs:ctx&&stats.block?safe(stats.block/FS*1000):null,dspBudget:pTiming?{avgPercent:safe(pTiming.avg),peakPercent:safe(pTiming.peak),samples:safe(pTiming.samples),overTotal:safe(pTiming.overTotal)}:null,recoveryRequired:!!recoveryReason},
   visual:{mode:'native-rAF',cadence:v8FrameRead?{fps:safe(v8FrameRead.fps),p95Ms:safe(v8FrameRead.p95),long:safe(v8FrameRead.long),count:safe(v8FrameRead.count)}:null},
   phaseChecker:{state:s?.phase||'stopped',range:proPcRange,side:proPcSide,levelDb:proPcDb,sign:proPcLast?.sign||0,updates:s?.results||0,inputProcessingOff:s?.phase==='capture'?!!s.raw:null},
   measurement:{active:!!v71Session||!!mSession,mode:proMeasurePurpose,dropped:v71Session?.drops??null},
@@ -8756,7 +8775,7 @@ function proDevReport(){
 }
 function proDevReportInit(){
  const b=$('proDiagnosticsExport');if(!b)return;
- b.onclick=()=>{try{pDownload('ZURA-PRO-V2.1.1-diagnostics.json',proDevReport());v71Text('proDiagnosticsResult','Laporan dibuat. Kirim bersama deskripsi kendala dan screenshot bila diperlukan.');}catch(e){v71Text('proDiagnosticsResult','Laporan gagal dibuat: '+e.message);}};
+ b.onclick=()=>{try{pDownload('ZURA-PRO-V2.2.0-diagnostics.json',proDevReport());v71Text('proDiagnosticsResult','Laporan dibuat. Kirim bersama deskripsi kendala dan screenshot bila diperlukan.');}catch(e){v71Text('proDiagnosticsResult','Laporan gagal dibuat: '+e.message);}};
 }
 proDevReportInit();
 </script><style id="proB005">#proRail .proNav[data-module="7"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2012h3l2-7%204%2014%204-11%202%204h3%22%2F%3E%3Cpath%20d%3D%22M3%203v18h18%22%2F%3E%3C%2Fsvg%3E")}#proRail .proNav[data-page="phasecheck"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M6%2012h4m-2-2v4m6-2h4%22%2F%3E%3C%2Fsvg%3E")}#proRail .proNav[data-page="workspace"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%209h18M10%209v12%22%2F%3E%3C%2Fsvg%3E")}/* Larger typography for operator controls, not global page enlargement. */
@@ -8932,7 +8951,7 @@ body[data-pro-page] .module-tabs button:focus-visible,body[data-pro-page] .pro-s
 @media(prefers-reduced-motion:reduce){body[data-pro-page] button.pro-m-mode,body[data-pro-page] .module-tabs button,body[data-pro-page] .pro-subtabs button,body[data-pro-page] #proRail .proNav{transition:none}}
 </style>
 <style id="proUnifiedTheme211">
-/* V2.1.1 · Theme owns controls; chart/measurement palettes and audio status do not inherit this accent. */
+/* V2.2.0 · Theme owns controls; chart/measurement palettes and audio status do not inherit this accent. */
 body[data-pro-page]{
  --pro-accent:var(--zura-theme-accent,#ff931e);
  --v802-ch:var(--pro-accent);
@@ -9027,6 +9046,23 @@ body[data-pro-page] #route input:focus-visible{
 }
 
 </style>
+
+<style id="pro220Interaction">
+body[data-pro-page] .pro220-latency{display:grid;gap:6px;padding:10px 12px;margin:9px 0;border:1px solid var(--zura-theme-edge,#747b83);border-radius:7px;background:var(--zura-c3e4349,#3e4349);line-height:1.5}
+body[data-pro-page] button:not(:disabled){-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+body[data-pro-page] .module-tabs button,body[data-pro-page] .pro-subtabs button,body[data-pro-page] #proRail .proNav,body[data-pro-page] button.pro-m-mode,body[data-pro-page] .pro-theme-choice{
+ transition:background-color 150ms ease,border-color 150ms ease,color 150ms ease,transform 100ms cubic-bezier(.2,.8,.2,1),box-shadow 150ms ease
+}
+@media (hover:hover) and (pointer:fine){
+ body[data-pro-page] .module-tabs button:not(:disabled):hover,body[data-pro-page] .pro-subtabs button:not(:disabled):hover,body[data-pro-page] #proRail .proNav:not(:disabled):hover{box-shadow:inset 0 0 0 1px var(--zura-theme-accent,#ff931e)}
+ body[data-pro-page] .pro-dial:hover{outline:1px solid var(--zura-theme-accent,#ff931e);outline-offset:3px}
+}
+body[data-pro-page] .module-tabs button:not(:disabled):active,body[data-pro-page] .pro-subtabs button:not(:disabled):active,body[data-pro-page] #proRail .proNav:not(:disabled):active{transform:scale(.985)}
+body[data-pro-page] .pro-dial:focus-visible,body[data-pro-page] button:focus-visible,body[data-pro-page] select:focus-visible{outline:2px solid var(--zura-theme-accent,#ff931e);outline-offset:2px}
+body[data-pro-page] .pro-dial:active{outline:2px solid var(--zura-theme-accent,#ff931e);outline-offset:3px}
+body[data-pro-page] .pro-dial{touch-action:none}
+@media(prefers-reduced-motion:reduce){body[data-pro-page] .module-tabs button,body[data-pro-page] .pro-subtabs button,body[data-pro-page] #proRail .proNav,body[data-pro-page] button.pro-m-mode,body[data-pro-page] .pro-theme-choice{transition:none!important;transform:none!important}}
+</style>
 <script>
 (function(){
  const status=document.getElementById('proPwaStatus'),install=document.getElementById('proInstallPwa'),check=document.getElementById('proCheckPwa'),update=document.getElementById('proUpdatePwa');
@@ -9054,7 +9090,7 @@ body[data-pro-page] #route input:focus-visible{
     channel.port1.onmessage=e=>{clearTimeout(timer);resolve(e.data);channel.port1.close();};
     navigator.serviceWorker.controller.postMessage({type:'ZURA_OFFLINE_CHECK'},[channel.port2]);
    });
-   msg(result?.ready&&result?.release==='V2.1.1'?'OFFLINE SIAP · V2.1.1'+(installed()?' · terinstal':''):result?.ready&&result.release?'Build cache berbeda. STOP suara lalu buka ulang aplikasi.':'Offline belum terverifikasi; buka ulang saat suara berhenti.');
+   msg(result?.ready&&result?.release==='V2.2.0'?'OFFLINE SIAP · V2.2.0'+(installed()?' · terinstal':''):result?.ready&&result.release?'Build cache berbeda. STOP suara lalu buka ulang aplikasi.':'Offline belum terverifikasi; buka ulang saat suara berhenti.');
   }catch(e){msg('Status offline tidak dapat diverifikasi.');}
  }
  check.addEventListener('click',verifyOffline);
