@@ -1,10 +1,10 @@
-ZURA AUDIO PRO V2.2.0 — PWA OFFLINE
+ZURA AUDIO PRO V2.4.2 — PWA OFFLINE
 2 Januari 2027
 DSP core ZURA DLMS V9.8.0 · 2 input × 2 output
-Basis V2.1.1; DSP fast paths, edit coalescing 12 ms, kontrol dan animasi tab, serta rincian estimasi latensi.
+Basis V2.4.1; penyempurnaan visual: bevel dan bayangan lebih tipis, kode 15 band PEQ kembali sesuai RTA, LED lensa zona tetap redup saat tidak aktif. Meter PK 2 dB per segmen, GEQ estimasi RMS 3 dB; LED 0 dBFS hanya saat level mencapai 0, peak hold 180 ms. DSP V2.4.1 tidak berubah. Fitur sebelumnya: optimasi True Peak ring/queue, cache grafik EQ/FFT per frame, ZURA Hardware UI, interaksi fader, Shift+drag knob, dan layout portrait/landscape.
 Default instalasi baru: Low latency / 48 kHz / fallback 1024. Preferensi tersimpan tetap dipakai.
-Tidak ada fitur tuning tambahan; smoothing audio, FIR/limiter, preset dan tema dipertahankan.
-Palet plot tetap terpisah; warna indikator audio tidak berubah. Navigasi GEQ tetap hanya menggeser bank.
+Tidak ada fitur tuning tambahan; smoothing audio, FIR/limiter, preset dan dua tema dipertahankan. Native rAF tanpa pembatasan FPS; tidak ada klaim FPS atau latensi perangkat terukur.
+Palet plot tetap terpisah dan identitas band PEQ tetap sama di seluruh tema; LED zonasi tetap dan terang sesuai level digital, status ON/OFF tetap hijau/merah. Navigasi GEQ tetap hanya menggeser bank.
 Respons DSP, preset dan penyimpanan tetap kompatibel; uji digital lama vs baru dilakukan terpisah.
 Pengujian perangkat fisik, latensi dan instalasi aktual belum terverifikasi.
 
@@ -65,7 +65,7 @@ PENYEMPURNAAN BUILD SEBELUMNYA
   Readout tabel diperbarui terpisah untuk mengurangi DOM churn.
 - Appearance: export/import tema, validasi dan Apply manual.
 - System: EXPORT DIAGNOSTIK JSON tanpa media, device ID, atau preset.
-- PWA: rilis V2.2.0 memiliki cache ID sendiri, cek update manual tanpa reload otomatis.
+- PWA: rilis V2.4.2 memiliki cache ID sendiri, cek update manual tanpa reload otomatis.
 
 ANALYSIS EDITION
 - Phase Checker: pulsa band-pass langsung dari AudioBufferSource

@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<title>ZURA AUDIO PRO · DLMS 2×2 · V2.2.0</title>
+<title>ZURA AUDIO PRO · DLMS 2×2 · V2.4.2</title>
 <meta name="theme-color" content="#202224">
 <meta name="claude:search" content="Simulator DLMS 2x2 di browser. Fader gain dan LED meter dBFS input serta output, PEQ 15 band yang bisa digeser di spektrum, EQ 31 band, compressor, routing input, crossover, delay, limiter, FIR EQ, phase analyzer, measurement, Auto EQ, dan preset.">
 <style>
@@ -1267,7 +1267,7 @@ body[data-pro-page] #ed[data-v66-module="3"] .pro-ch-head{gap:7px;flex-wrap:wrap
 </div>
 <button id="proMenuScrim" type="button" aria-label="Tutup menu navigasi" hidden></button>
 <nav id="proRail" aria-label="ZURA PRO navigation">
-<div class="proBrand"><span>ZURA AUDIO <em>PRO</em><small>V2.2.0 · DLMS 2×2</small></span><button id="proMenuClose" type="button" aria-label="Tutup menu">×</button></div>
+<div class="proBrand"><span>ZURA AUDIO <em>PRO</em><small>V2.4.2 · DLMS 2×2</small></span><button id="proMenuClose" type="button" aria-label="Tutup menu">×</button></div>
 <button class="proNav" data-page="home">Overview</button>
 <button class="proNav" data-page="source">Audio source</button>
 <div class="pro-nav-label">INPUT</div>
@@ -1357,7 +1357,7 @@ body[data-pro-page] #ed[data-v66-module="3"] .pro-ch-head{gap:7px;flex-wrap:wrap
  </div>
  <p class="mut" style="margin:8px 0 0">Android: gunakan menu browser → Instal aplikasi / Tambahkan ke layar utama. iPhone/iPad: Safari → Bagikan → Tambahkan ke Layar Utama. Audio dari sumber eksternal membutuhkan izin dan dukungan perangkat.</p>
 </section>
-<section class="pro-dev-report" aria-label="Laporan pengujian versi"><h3>V2.2.0</h3><div id="proBuildInfo">DSP Core V9.8.0 · rilis V2.2.0 · DSP & Interaction</div><div class="row"><button id="proDiagnosticsExport" type="button">EXPORT DIAGNOSTIK</button></div><p id="proDiagnosticsResult" class="mut" role="status">Ekspor status engine, sample rate, cadence visual, dan counter untuk evaluasi bug. Tanpa rekaman audio, label perangkat, atau preset.</p></section>
+<section class="pro-dev-report" aria-label="Laporan pengujian versi"><h3>V2.4.2</h3><div id="proBuildInfo">DSP Core V9.8.0 · rilis V2.4.2 · Performance & Hardware UI</div><div class="row"><button id="proDiagnosticsExport" type="button">EXPORT DIAGNOSTIK</button></div><p id="proDiagnosticsResult" class="mut" role="status">Ekspor status engine, sample rate, cadence visual, dan counter untuk evaluasi bug. Tanpa rekaman audio, label perangkat, atau preset.</p></section>
  <div class="engine-panel">
   <span id="audioInfo" class="mut">Audio: belum aktif</span>
   <span id="health">Frames 0 • Fault 0 • Reject 0</span>
@@ -1401,7 +1401,7 @@ body[data-pro-page] #ed[data-v66-module="3"] .pro-ch-head{gap:7px;flex-wrap:wrap
  <div class="mut">Audit konfigurasi & ekspor kontrak porting. Offline, tidak mengontrol hardware dan tidak mengubah preset.</div>
  <div class="row" style="margin-top:6px"><button type="button" id="v980Check">PERIKSA KONFIGURASI</button><button type="button" id="v980Export">EXPORT KONTRAK ESP32</button><span id="v980Status" class="mut" role="status">Belum diaudit</span></div>
  <pre id="v980Report" hidden style="white-space:pre-wrap;overflow-wrap:anywhere;max-height:240px;overflow:auto;margin:6px 0"></pre>
- </details><div id="proLoad" class="mut">Beban konfigurasi: belum dihitung</div><div id="proTiming" class="mut">Timing DSP: belum tersedia</div><div class="pro220-latency" aria-label="Rincian latensi"><div id="pro220Latency" class="mut">Estimasi base + output: —</div><div id="pro220Control" class="mut">Respons perintah DSP: —</div></div><div id="proBudget" class="mut" role="status">Budget DSP: belum tersedia</div><pre id="diagReport" hidden aria-live="polite"></pre>
+ </details><div id="proLoad" class="mut">Beban konfigurasi: belum dihitung</div><div id="proTiming" class="mut">Timing DSP: belum tersedia</div><div class="pro220-latency" aria-label="Rincian latensi"><div id="pro220Latency" class="mut">Estimasi base + output: —</div><div id="pro220Control" class="mut">Respons perintah DSP: —</div><div id="pro240Visual" class="mut">Cache visual: —</div></div><div id="proBudget" class="mut" role="status">Budget DSP: belum tersedia</div><pre id="diagReport" hidden aria-live="polite"></pre>
 </details>
 </div><!-- sourceControls -->
 <div class="card v41-source" id="vcard" hidden>
@@ -1526,7 +1526,7 @@ body[data-pro-page] #ed[data-v66-module="3"] .pro-ch-head{gap:7px;flex-wrap:wrap
 <div class="pro-plot-head"><button type="button" id="proLivePlot" class="on" aria-pressed="true">SPECTRUM LIVE</button><button type="button" id="proComplexPlot" aria-pressed="false">COMPLEX SUM</button></div><details class="card" id="spectrumDetails" open><summary id="sumTitle">SPECTRUM (OUT 1 + OUT 2)</summary><div class="pro-spectrum-picker"><label for="proSpectrumSource">Channel</label><select id="proSpectrumSource" aria-label="Pilih channel spectrum"></select></div><canvas id="sum" style="display:block;width:100%;height:170px;background:#070a0f;border-radius:5px"></canvas>
    <div id="sumError" role="status" class="mut" hidden style="color:#fbbf24"></div><div class="mut"><span id="sumLegend0" style="color:#22d3ee">■ OUT 1</span> &nbsp; <span id="sumLegend1" style="color:#f472b6">■ OUT 2</span> &nbsp; <span id="proSpectrumTap"></span> · FFT dB (browser, bukan SPL terkalibrasi)</div></details><div id="proComplexPane" hidden></div></section><div class="card v61-routing-card"><h3>Routing matrix 2×2</h3><div id="route"></div><details class="v61-guide"><summary>Info routing &amp; meter</summary>
    <div class="mut" style="margin-top:5px">Atur setiap jalur ON/OFF dan level −60 hingga 0 dB secara mandiri. Dua jalur 0 dB dapat menambah level hingga +6 dB; periksa meter dan limiter.</div>
-   <div class="mut" style="margin-top:6px">Fader tetap gain dB (0 = unity). Meter: PK/HOLD setelah limiter sebelum hard clip; RMS dari sampel output (OUT setelah hard clip, IN sebelum matrix); HR pra-limiter. 0 dBFS = full scale. Skala kiri = gain fader; skala kanan (jika ruang cukup) = level sinyal.</div></details></div>
+   <div class="mut" style="margin-top:6px">Fader tetap gain dB (0 = unity). Meter: PK = sample peak; MAX = peak tertinggi sejak reset. Keduanya setelah limiter sebelum hard clip. RMS dari sampel output (OUT setelah hard clip, IN sebelum matrix); HR pra-limiter. 0 dBFS = full scale. Skala kiri = gain fader; kanan = level sinyal. Marker peak terpisah bertahan 180 ms.</div></details></div>
   
  </div>
 </div>
@@ -2486,9 +2486,14 @@ const pairDelays=(p,fs)=>[Math.max(delayFrames(p.ch[0],fs),delayFrames(p.ch[1],f
 function ringIndex(w,n,len){const k=w-n;return k<0?k+len:k;}
 function peak4x(line,w){
  const len=line.length;let peak=Math.abs(line[ringIndex(w,TP_LAG,len)]);
- let v0=0,v1=0,v2=0,i=w,j=ringIndex(w,23,len);
- for(let k=0;k<12;k++){const x=line[i],y=line[j],a=TP_CO[0][k],b=TP_CO[0][23-k];
-  v0+=a*x+b*y;v2+=b*x+a*y;v1+=TP_CO[1][k]*(x+y);if(--i<0)i=len-1;if(++j===len)j=0;}
+ const ca=TP_CO[0],cb=TP_CO[1];let v0=0,v1=0,v2=0,i=w,j=ringIndex(w,23,len);
+ if(w>=23){
+  for(let k=0;k<12;k++){const x=line[i--],y=line[j++],a=ca[k],b=ca[23-k];
+   v0+=a*x+b*y;v2+=b*x+a*y;v1+=cb[k]*(x+y);}
+ }else{
+  for(let k=0;k<12;k++){const x=line[i],y=line[j],a=ca[k],b=ca[23-k];
+   v0+=a*x+b*y;v2+=b*x+a*y;v1+=cb[k]*(x+y);if(--i<0)i=len-1;if(++j===len)j=0;}
+ }
  peak=Math.max(peak,Math.abs(v0),Math.abs(v1),Math.abs(v2));
  return peak;
 }
@@ -2506,9 +2511,9 @@ class Dynamics{
  // A monotonic minimum-target queue gives bounded O(1) amortized work.
  push(target){
   const len=this.qv.length;
-  while(this.h!==this.tail&&this.t-this.qt[this.h]>this.delay)this.h=(this.h+1)%len;
-  while(this.h!==this.tail){const j=(this.tail+len-1)%len;if(this.qv[j]<target)break;this.tail=j;}
-  this.qv[this.tail]=target;this.qt[this.tail]=this.t;this.tail=(this.tail+1)%len;
+  while(this.h!==this.tail&&this.t-this.qt[this.h]>this.delay){const h=this.h+1;this.h=h===len?0:h;}
+  while(this.h!==this.tail){const j=this.tail===0?len-1:this.tail-1;if(this.qv[j]<target)break;this.tail=j;}
+  this.qv[this.tail]=target;this.qt[this.tail]=this.t;const t=this.tail+1;this.tail=t===len?0:t;
   return this.qv[this.h];
  }
  request(delay,d,transition){
@@ -3832,6 +3837,7 @@ function pUpdateTelemetry(){
  if(key!==pLoadCached){pLoadCached=key;const p=params(),b=pWorkEstimate(p),paths=[];for(let c=0;c<2;c++)for(let i=0;i<2;i++)if(routing[c][i].on)paths.push((p.ch[c].dly+p.ch[i+2].dly)*1000/FS);const nominal=(pairDelays(p,FS).reduce((a,b)=>a+b,0)+firPairDelays(p).reduce((a,b)=>a+b,0))*1000/FS;pPathText=paths.length?(nominal+Math.min(...paths)).toFixed(2)+'–'+(nominal+Math.max(...paths)).toFixed(2)+' ms (target DSP; bukan I/O)':'Tidak ada jalur aktif';pLoadText='Beban target: '+b.biquads+' biquad aktif / '+b.firPairs+' pasangan tap FIR efektif (per sampel) / '+b.tp+' kanal TP 4× / '+advancedSettings.filter(a=>a.gateOn).length+' gate / '+advancedSettings.reduce((n,a)=>n+(a.deqOn?1:0)+a.extra.filter(b=>b.deqOn).length,0)+' dynamic band. Bukan CPU terukur.';}
  v5Text($('pathLatency'),pPathText);if($('proLoad'))v5Text($('proLoad'),pLoadText);
  if($('proTiming'))$('proTiming').textContent=running&&pTiming?.n?'DSP timing (1 dari 4 blok aktif): '+pTiming.avg.toFixed(1)+'% rata-rata / '+pTiming.peak.toFixed(1)+'% peak dari durasi blok; '+pTiming.n+' sampel.':'DSP timing: belum ada sampel pada jendela ini (STOP/timer tidak tersedia).';
+ if($('pro240Visual'))v5Text($('pro240Visual'),'Cache visual sesi ini: FFT '+pro240FftReuses+' reuse / '+pro240FftReads+' read · EQ layer '+pro240EqReuses+' reuse / '+pro240EqBuilds+' rebuild. Native refresh; bukan GPU/FPS terukur.');
  if($('proBudget')){const t=pTiming,ok=t&&Number.isSafeInteger(t.samples)&&t.samples>0;const warning=ok&&t.overTotal>0;
   $('proBudget').textContent=ok?'Budget sejak reset: '+t.overTotal+' / '+t.samples+' sampel >100% • peak '+t.peakTotal.toFixed(1)+'% • '+t.active.toLocaleString('id-ID')+' blok aktif. '+(warning?'Periksa beban FIR/TP, sample rate atau mode UI. ':'')+'Bukan underrun perangkat.':'Budget DSP: belum tersedia; timer browser tergantung dukungan.';
   $('proBudget').style.color=warning?'#fbbf24':'';}
@@ -4495,6 +4501,7 @@ function proGainFader(node,get,write,reset,min,max,vertical,select){
   node.focus?.({preventScroll:true});
   const b=node.getBoundingClientRect();
   gesture={id:e.pointerId,x:e.clientX,y:e.clientY,g:get(),size:Math.max(1,vertical?(b.height||node.clientHeight||1):(b.width||node.clientWidth||1)),moved:false,type:e.pointerType};
+  v668Attr(node,'data-hw-interacting','true');
   try{node.setPointerCapture(e.pointerId);}catch(_){}
  };
  node.onpointermove=e=>{
@@ -4506,14 +4513,14 @@ function proGainFader(node,get,write,reset,min,max,vertical,select){
  };
  node.onpointerup=e=>{
   if(!gesture||gesture.id!==e.pointerId)return;
-  const q=gesture;gesture=null;
+  const q=gesture;gesture=null;v668Attr(node,'data-hw-interacting','false');
   if(blocked()||q.moved||dist(q,e)>=5){lastTap=null;lastDrag=now();return;}
   const t=now();
   if(lastTap&&t-lastTap.t<=400&&lastTap.type===q.type&&dist(lastTap,e)<=26){zero();}
   else lastTap={t,x:e.clientX,y:e.clientY,type:q.type};
  };
  node.onpointercancel=node.onlostpointercapture=e=>{
-  if(gesture&&gesture.id===e.pointerId){gesture=null;lastTap=null;lastDrag=now();}
+  if(gesture&&gesture.id===e.pointerId){gesture=null;lastTap=null;lastDrag=now();v668Attr(node,'data-hw-interacting','false');}
  };
  node.ondblclick=e=>{e?.preventDefault?.();if(now()-lastDrag>400)zero();};
 }
@@ -4536,14 +4543,14 @@ const strips=['IN 1','IN 2','OUT 1','OUT 2'].map((name,i)=>{
  fader.setAttribute('role','slider');fader.setAttribute('aria-label','Fader '+name);fader.setAttribute('aria-valuemin','-60');fader.setAttribute('aria-valuemax','12');fader.setAttribute('aria-orientation','vertical');fader.title='Klik untuk memilih channel; geser untuk mengubah gain.';
  proGainFader(fader,get,set,()=>{wsEditF(c,67,0,true);changed("gain:"+c);},-60,12,true,()=>pick(c));
  fader.onkeydown=e=>{const s={ArrowUp:.1,ArrowDown:-.1}[e.key];if(s){e.preventDefault();pick(c);set(get()+s);}else if(e.key==='Enter'){pick(c);}};
- const leds=[...Array(36)].map(()=>{const e=el('i');e.setAttribute('data-zone','off');e.setAttribute('data-lit','false');e.setAttribute('data-peak','false');return e;});
+ const leds=[...Array(36)].map((_,n)=>{const e=el('i');e.setAttribute('data-led-color',proMeterLens(-72+2*(n+1)));e.setAttribute('data-zone','off');e.setAttribute('data-lit','false');e.setAttribute('data-peak','false');return e;});
  const num=el('input',{type:'number',min:-60,max:12,step:.1,ariaLabel:'Gain '+name+' dB',onchange:()=>{set(num.value===''?get():+num.value);num.value=get();}});
- const lv=el('div',{className:'lv',title:'Peak sample output DSP sebelum clamp; bukan gain fader atau dBTP.'}),rmsRead=el('div',{className:'rms-read',textContent:'RMS —'}),holdRead=el('div',{className:'hold-read',textContent:'HOLD —'}),headRead=el('div',{className:'headroom-read',textContent:'HR —',title:'Headroom = −peak input limiter (dB); warna berdasarkan dBFS aktual.'}),gr=el('div',{className:'mut',textContent:'GR 0.0'});
+ const lv=el('div',{className:'lv',title:'Peak sample output DSP sebelum clamp; bukan gain fader atau dBTP.'}),rmsRead=el('div',{className:'rms-read',textContent:'RMS —'}),holdRead=el('div',{className:'hold-read',textContent:'MAX —',title:'Peak tertinggi sejak reset; bukan tinggi bar LED saat ini. RESET PEAK untuk menghapus.'}),headRead=el('div',{className:'headroom-read',textContent:'HR —',title:'Headroom = −peak input limiter (dB); warna berdasarkan dBFS aktual.'}),gr=el('div',{className:'mut',textContent:'GR 0.0'});
  const lim=el('div',{className:'lim',textContent:'LIMIT'}),mark=el('b',{className:'v971-limit-mark'});mark.hidden=true;
  const cmp=el('div',{className:'cmp',textContent:'COMP'});
  const inv=el('button',{className:'inv',textContent:'Ø NOR',ariaLabel:'Polaritas '+name,onclick:()=>v66TogglePolarity(c)});
  const selectCh=el('button',{className:'v61-select',textContent:'SELECT · '+name,ariaLabel:'Pilih channel '+name,onclick:()=>pick(c)});selectCh.setAttribute('aria-pressed','false');
- const root=el('div',{className:'strip',tabIndex:0},title,selectCh,el('div',{className:'v61-lamps'},clip,lim,cmp),el('div',{className:'v61-switches'},mute,inv),el('div',{className:'col'},scale,fader,el('div',{className:'led v971-meter',title:'Meter −72…0 dBFS; badan hijau, tip sesuai level, kapsul terpisah peak hold 300 ms; titik ungu di sisi: threshold limiter.'},...leds,mark),levelScale),el('div',{className:'v62-gain'},el('span',{textContent:'GAIN dB'}),num),el('div',{className:'v62-readouts'},lv,rmsRead,holdRead,headRead,gr));
+ const root=el('div',{className:'strip',tabIndex:0},title,selectCh,el('div',{className:'v61-lamps'},clip,lim,cmp),el('div',{className:'v61-switches'},mute,inv),el('div',{className:'col'},scale,fader,el('div',{className:'led v971-meter',title:'PK: sample peak DSP −72…0 dBFS. Segmen 2 dB; LED 0 hanya saat mencapai 0 dBFS. Garis kecil peak hold 180 ms. Warna tetap sesuai zona; gelap = belum aktif. Titik ungu: threshold limiter.'},...leds,mark),levelScale),el('div',{className:'v62-gain'},el('span',{textContent:'GAIN dB'}),num),el('div',{className:'v62-readouts'},lv,rmsRead,holdRead,headRead,gr));
  root.setAttribute('role','group');root.setAttribute('aria-label','Channel '+name);root.onpointerdown=()=>pick(c);root.onclick=()=>pick(c);root.onfocusin=()=>pick(c);root.onkeydown=e=>{if(e.target===root&&(e.key==='Enter'||e.key===' ')){e.preventDefault();pick(c);}};
  $('mixer').append(root);
  title.onchange=()=>setName(c,title.value);title.onkeydown=e=>{e.stopPropagation();if(e.key==='Enter')title.blur();};
@@ -4570,18 +4577,25 @@ let last=performance.now();
 function v5Text(e,v){if(e.textContent!==v)e.textContent=v;}
 // Fader Bank only: physical dBFS measured by the same DSP telemetry.
 // The moving peak is distinct from the numeric, manually reset session HOLD.
-const V971_HOLD_MS=300,V971_BODY_HOLD_MS=50,V971_BODY_DECAY=60,V971_PEAK_DECAY=24;
-function v971TipZone(db){
- return v972Zone(db);
+const V971_HOLD_MS=180,V971_BODY_HOLD_MS=50,V971_BODY_DECAY=72,V971_PEAK_DECAY=48;
+// The labels represent reached thresholds, not rounded-up dB buckets.
+// Top lens is exclusive to actual digital full scale or over.
+function proMeterLens(threshold){return threshold>=0?'red':threshold>=-4?'orange':threshold>=-12?'yellow':'green';}
+function proMeterReached(db,step,cells){
+ if(!Number.isFinite(db)||db<=-72)return 0;
+ if(db>=0)return cells;
+ return Math.max(0,Math.min(cells-1,Math.floor((db+72)/step+1e-10)));
 }
-function v971Count(db){return Math.max(0,Math.ceil(v972Percent(db)*.36-1e-10));}
-function proLedStableCount(db,previous){
- const exact=v971Count(db);
- if(!Number.isFinite(db)||db<=-72||db>=0||!Number.isInteger(previous)||Math.abs(exact-previous)!==1)return exact;
- if(exact>previous&&db<-72+2*previous+.22)return previous;
- if(exact<previous&&db>-72+2*exact-.22)return previous;
+function v971Count(db){return proMeterReached(db,2,36);}
+function proMeterStableCount(db,previous,step,cells,hysteresis){
+ const exact=proMeterReached(db,step,cells);
+ if(!Number.isFinite(db)||db<=-72||db>=0||previous===cells||!Number.isInteger(previous)||Math.abs(exact-previous)!==1)return exact;
+ const threshold=-72+step*Math.max(exact,previous);
+ if(exact>previous&&db<threshold+hysteresis)return previous;
+ if(exact<previous&&db>threshold-hysteresis)return previous;
  return exact;
 }
+function proLedStableCount(db,previous){return proMeterStableCount(db,previous,2,36,.22);}
 function v971ResetTransient(s){s.v971Peak=-Infinity;s.v971PeakUntil=0;}
 function v971Step(s,raw,now,dt,active){
  if(!active){s.shown=-Infinity;s.hold=0;v971ResetTransient(s);return;}
@@ -4597,15 +4611,14 @@ function v971Step(s,raw,now,dt,active){
  }
 }
 function v971Paint(s){
- const count=proLedStableCount(s.shown,s.ledCount),tip=count-1,peakCount=v971Count(s.v971Peak),peak=peakCount>count?peakCount-1:-1;
- const tipZone=count?v971TipZone(s.shown):'off',peakZone=peak>=0?v971TipZone(s.v971Peak):'off';
- // Cache the requested presentation, including hue changes within one 2 dB segment.
- const key=[count,tipZone,peak,peakZone].join('|');
+ const count=proLedStableCount(s.shown,s.ledCount),peakCount=v971Count(s.v971Peak),peak=peakCount>count?peakCount-1:-1;
+ // The separate short peak marker must not turn intervening LEDs on.
+ const key=[count,peak].join('|');
  if(s.v971PaintKey===key)return;
  s.v971PaintKey=key;s.ledCount=count;
  const painted=s.v971Painted||(s.v971Painted=new Array(s.leds.length));
  for(let n=0;n<s.leds.length;n++){
-  const zone=n===tip?tipZone:n<count?'green':n===peak?peakZone:'off',isPeak=n===peak;
+  const isPeak=n===peak,zone=n<count||isPeak?proMeterLens(-72+2*(n+1)):'off';
   const state=zone+(isPeak?':peak':'');
   if(painted[n]===state)continue;painted[n]=state;
   const led=s.leds[n];led.setAttribute('data-zone',zone);led.setAttribute('data-lit',String(n<count));led.setAttribute('data-peak',String(isPeak));
@@ -4632,7 +4645,7 @@ function meters(now){
   const rms=v972Db(s.rmsShown),max=v972Db(s.holdPeak),pre=v972Db(s.preShown);
   v5Text(s.lv,'PK '+formatMeter(s.shown)+unit);v972Mark(s.lv,s.shown);
   v5Text(s.rmsRead,'RMS '+formatMeter(rms)+unit);v972Mark(s.rmsRead,rms);
-  v5Text(s.holdRead,'HOLD '+formatMeter(max)+unit);v972Mark(s.holdRead,max);
+  v5Text(s.holdRead,'MAX '+formatMeter(max)+unit);v972Mark(s.holdRead,max);
   v5Text(s.headRead,'HR '+(Number.isFinite(pre)?(-pre).toFixed(1)+' dB':'—'));v972Mark(s.headRead,pre);v668Attr(s.headRead,'data-risk',Number.isFinite(pre)&&pre>=0);}
   const r=20*Math.log10(Math.max(lvl.gr[s.c],1e-4));lvl.gr[s.c]=1;
   if(r<s.grv){s.grv=r;s.grHold=now+400;}else if(now>s.grHold)s.grv=Math.min(r,s.grv+12*dt);
@@ -4648,6 +4661,16 @@ function meters(now){
 // Separate refresh loop, same refresh cadence. A meter/comp UI failure must
 // not stop spectrum; a failure in one canvas must not stop the other.
 let v5VisualRevision=0,v5IdleGraphKey='',v5IdleSumKey='';
+let pro240FftScope=0,pro240FftSerial=0,pro240FftCache=new WeakMap(),pro240FftReads=0,pro240FftReuses=0,pro240EqBuilds=0,pro240EqReuses=0;
+function pro240ReadFFT(a,target){
+ if(!pro240FftScope){a.getFloatFrequencyData(target);return;}
+ let entry=pro240FftCache.get(a);
+ if(!entry||entry.data.length!==target.length){entry={serial:-1,data:new Float32Array(target.length)};pro240FftCache.set(a,entry);}
+ if(entry.serial!==pro240FftScope){a.getFloatFrequencyData(entry.data);entry.serial=pro240FftScope;pro240FftReads++;}
+ else pro240FftReuses++;
+ target.set(entry.data);
+}
+
 function v5Dpr(){return Math.min(3,Math.max(1,window.devicePixelRatio||1));}
 function paintSpectrum(draw,id){
  const status=$(id);
@@ -4657,6 +4680,10 @@ function paintSpectrum(draw,id){
 function spectrumFrame(now){
  requestAnimationFrame(spectrumFrame);
  if(document.hidden){proGeqRelease();return;}
+ pro240FftScope=++pro240FftSerial;
+ try{pro240SpectrumFrame(now);}finally{pro240FftScope=0;}
+}
+function pro240SpectrumFrame(now){
  proGeqFrame(now);
  try{v71Frame();}catch(e){v71Text(proPcVisible()?'proPcStatus':'v71PlotLegend','Grafik analyzer gagal: '+e.message);}
  if(proPcVisible())return;
@@ -4729,8 +4756,10 @@ const v63YD=(py,p)=>(p.range||15)*(1-2*clamp((py-p.t)/p.h,0,1));
 // Each column is a peak of the actual FFT bins covered by its logarithmic
 // interval. No random/synthetic data in the application; -Infinity = silence.
 const v668BinMaps=new Map();
-function v63Columns(data,fs,fft,count){
- const a=new Float32Array(count);a.fill(-Infinity);
+const pro240Cols=new Map();
+function pro240ColumnBuffer(id,count){let a=pro240Cols.get(id);if(!a||a.length!==count){a=new Float32Array(count);pro240Cols.set(id,a);}return a;}
+function v63Columns(data,fs,fft,count,out=null){
+ const a=out&&out.length===count?out:new Float32Array(count);a.fill(-Infinity);
  if(!data||!Number.isFinite(fs)||fs<=0||!Number.isFinite(fft)||fft<2)return a;
  const n=Math.min(data.length,Math.floor(fft/2));
  const key=[fs,fft,count,n].join('|');let bins=v668BinMaps.get(key);
@@ -4817,10 +4846,10 @@ function v63Grid(g,p,w,h,master=false){
 }
 const v668GridLayers=new Map();
 function v668Grid(g,p,w,h,d,master=false){
- if(typeof OffscreenCanvas==='function'&&w*h*d*d<=4000000){
+ if(w*h*d*d<=4000000){
   try{
    const key=[w,h,d,master,master?0:p.range].join('|'),id=master?'sum':'eq';let item=v668GridLayers.get(id);
-   if(!item||item.key!==key){const layer=new OffscreenCanvas(Math.round(w*d),Math.round(h*d)),lg=layer.getContext('2d');
+   if(!item||item.key!==key){const layer=typeof OffscreenCanvas==='function'?new OffscreenCanvas(Math.round(w*d),Math.round(h*d)):document.createElement('canvas');layer.width=Math.round(w*d);layer.height=Math.round(h*d);const lg=layer.getContext('2d');if(!lg)throw Error('grid cache unavailable');
     lg.setTransform(d,0,0,d,0,0);v63Grid(lg,p,w,h,master);item={key,layer};v668GridLayers.set(id,item);}
    g.drawImage(item.layer,0,0,w,h);return;
   }catch(_){/* no OffscreenCanvas graphics support: unchanged direct renderer */}
@@ -4929,7 +4958,7 @@ $('v960AllOn').onclick=()=>v960ChangeBands(ch,Array.from({length:15},(_,i)=>i),t
 $('v960AllOff').onclick=()=>v960ChangeBands(ch,Array.from({length:15},(_,i)=>i),false);
 $('v63PeqToggle').onclick=()=>{v666SetBandFocus(false);if(v3Locked)return;wsEditF(ch,PEQ_ON,cfg[ch][PEQ_ON]?0:1);changed('peq-enable:'+ch);render();};
 function v63LiveState(live){
- const e=$('v63RtaState');if(e){const state=!v63RtaEnabled?'RTA NONAKTIF':live?'RTA LIVE':'RTA SIAP';v5Text(e,state);e.setAttribute('data-live',String(live&&v63RtaEnabled));}
+ const e=$('v63RtaState');if(e){const state=!v63RtaEnabled?'RTA NONAKTIF':live?'RTA LIVE':'RTA SIAP';v5Text(e,state);v668Attr(e,'data-live',live&&v63RtaEnabled);}
 }
 function sumGraph(){
  const cs=$('sum'),d=v5Dpr(),w=cs.clientWidth,h=cs.clientHeight;if($('spectrumDetails')?.open===false||w<74||h<48)return;
@@ -4939,9 +4968,9 @@ function sumGraph(){
  const channels=proSpectrumChannels();if(!running||ctx?.state!=='running'||channels.some(c=>!an[c]))return;
  g.save();g.beginPath();g.rect(p.l,p.t,p.w,p.h);g.clip();
  const data=spectrumBuffers,count=Math.max(24,Math.min(144,Math.floor(p.w/3)));
- for(let i=0;i<channels.length;i++)an[channels[i]].getFloatFrequencyData(data[i]);
+ for(let i=0;i<channels.length;i++)pro240ReadFFT(an[channels[i]],data[i]);
  for(let i=0;i<channels.length;i++){const c=channels[i];
-  const cols=v63Columns(data[i],FS,fftFrames,count),step=p.w/count;g.beginPath();let open=false;
+  const cols=v63Columns(data[i],FS,fftFrames,count,pro240ColumnBuffer("sum"+i,count)),step=p.w/count;g.beginPath();let open=false;
   for(let j=0;j<count;j++){const db=cols[j];if(!Number.isFinite(db)||db<=-100){open=false;continue;}
    const px=p.l+(j+.5)*step,py=p.b-clamp((db+100)/100,0,1)*p.h;
    if(open)g.lineTo(px,py);else{g.moveTo(px,py);open=true;}}
@@ -5020,21 +5049,27 @@ function v66FilterFills(g,p,v,w,h){
  }
 }
 
-function graph(){
- const w=W(),h=H();if(w<74||h<64)return;
- const d=v5Dpr(),p=v63PlotBox(w,h);
- const rangeButton=$('v962Range');if(rangeButton){v5Text(rangeButton,'±'+p.range+' dB');v668Attr(rangeButton,'aria-pressed',p.range===24);const needWide=v962NeedsWide();if(rangeButton.disabled!==needWide)rangeButton.disabled=needWide;}
- if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);}
- const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
- v668Grid(g,p,w,h,d);
- const live=!!(running&&ctx?.state==='running'&&an[ch]&&spec);
- v63LiveState(live);
- g.save();g.beginPath();g.rect(p.l,p.t,p.w,p.h);g.clip();
- if(live&&v63RtaEnabled){
-  an[ch].getFloatFrequencyData(spec);
-  const n=Math.max(24,Math.min(150,Math.floor(p.w/3.5)));
-  const cols=v63Columns(spec,FS,fftFrames,n),now=performance.now(),key=[ch,FS,fftFrames,n,sourceRevision].join("|");v63RtaBars(g,p,cols,key,now);v66PeakDraw(g,p,v66PeakUpdate(cols,now,key));
- }else v66PeakReset();
+// Rebuild only when response or selection changes, never for FFT motion alone.
+let pro240Overlay=null;
+function pro240EqKey(p,w,h,d){
+ return [FS,ch,w,h,d,p.range,v666BandFocused?band:-1,cfg[ch].join(','),cfg[ch^1].join(','),v960MaskKey(ch),v960MaskKey(ch^1),JSON.stringify(phaseSettings[ch]),JSON.stringify(phaseSettings[ch^1])].join('|');
+}
+function pro240EqOverlay(g,p,w,h,d){
+ const key=pro240EqKey(p,w,h,d),px=Math.round(w*d),py=Math.round(h*d);
+ if(px*py>4000000){pro240Overlay=null;pro240DrawOverlay(g,p,w,h);return;}
+ try{
+  if(!pro240Overlay||pro240Overlay.key!==key){
+   let layer=pro240Overlay?.layer;
+   if(!layer||layer.width!==px||layer.height!==py){layer=typeof OffscreenCanvas==='function'?new OffscreenCanvas(px,py):document.createElement('canvas');layer.width=px;layer.height=py;}
+   const lg=layer.getContext('2d');if(!lg)throw Error('overlay unavailable');
+   lg.setTransform(d,0,0,d,0,0);lg.clearRect(0,0,w,h);lg.save();lg.beginPath();lg.rect(p.l,p.t,p.w,p.h);lg.clip();
+   try{pro240DrawOverlay(lg,p,w,h);}finally{lg.restore();}
+   pro240Overlay={key,layer};pro240EqBuilds++;
+  }else pro240EqReuses++;
+  g.drawImage(pro240Overlay.layer,0,0,w,h);
+ }catch(_){pro240Overlay=null;pro240DrawOverlay(g,p,w,h);}
+}
+function pro240DrawOverlay(g,p,w,h){
  const v=cfg[ch],o=6+band*4;
  v66FilterFills(g,p,v,w,h);
  const curve=(c,color,width,dash)=>{
@@ -5067,14 +5102,34 @@ function graph(){
  }
  if(v666BandFocused&&v960BandOn(ch,band)){
  const [px,py]=dot(band,p),col=v63BandColor(band);
+ g.beginPath();g.arc(px,py,15,0,2*Math.PI);g.strokeStyle=col+'75';g.lineWidth=3;g.stroke();
  g.beginPath();g.arc(px,py,10,0,2*Math.PI);g.fillStyle=v[PEQ_ON]?col:'#243745';g.fill();g.strokeStyle=col;g.lineWidth=2;g.stroke();
  g.font='700 9px system-ui,sans-serif';g.textAlign='center';g.fillStyle=v[PEQ_ON]?'#071922':'#f0f6fa';g.fillText(String(band+1),px,py+3);
- g.font='700 11px system-ui,sans-serif';const label=v63BandName(band)+'  '+v63Signed(v[o+2]);
- const tw=(g.measureText?.(label)?.width||label.length*6)+16,bw=Math.min(tw,p.w-6);
- const bx=clamp(px-bw/2,p.l+3,p.r-bw-3),by=py-p.t>34?py-33:py+14;
- g.strokeStyle=col;g.lineWidth=1;g.beginPath();g.moveTo(px,py+(by<py?-10:10));g.lineTo(clamp(px,bx+4,bx+bw-4),by<py?by+19:by);g.stroke();
- v63Pill(g,bx,by,bw,20,'#112c39',col);g.textAlign='center';g.fillStyle=col;g.fillText(label,bx+bw/2,by+13);
+ if(p.w>=125&&p.h>=62){
+  g.font='700 11px system-ui,sans-serif';const label=v63BandName(band)+' · '+v63Freq(v[o+1]),detail=v63Signed(v[o+2])+' · Q '+v[o+3].toFixed(2);
+  const tw=Math.max(g.measureText?.(label)?.width||label.length*6,g.measureText?.(detail)?.width||detail.length*6)+18,bw=Math.min(tw,p.w-6);
+  const bx=clamp(px-bw/2,p.l+3,p.r-bw-3),bh=35,by=clamp(py-p.t>55?py-52:py+17,p.t+2,p.b-bh-2);
+  g.strokeStyle=col;g.lineWidth=1;g.beginPath();g.moveTo(px,py+(by<py?-15:15));g.lineTo(clamp(px,bx+4,bx+bw-4),by<py?by+bh:by);g.stroke();
+  v63Pill(g,bx,by,bw,bh,'#13171d',col);g.textAlign='center';g.fillStyle=col;g.fillText(label,bx+bw/2,by+13,bw-6);g.fillStyle='#f0f2f4';g.fillText(detail,bx+bw/2,by+27,bw-6);
  }
+ }
+ }
+function graph(){
+ const w=W(),h=H();if(w<74||h<64)return;
+ const d=v5Dpr(),p=v63PlotBox(w,h);
+ const rangeButton=$('v962Range');if(rangeButton){v5Text(rangeButton,'±'+p.range+' dB');v668Attr(rangeButton,'aria-pressed',p.range===24);const needWide=v962NeedsWide();if(rangeButton.disabled!==needWide)rangeButton.disabled=needWide;}
+ if(cv.width!==Math.round(w*d)||cv.height!==Math.round(h*d)){cv.width=Math.round(w*d);cv.height=Math.round(h*d);}
+ const g=cv.getContext('2d');g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+ v668Grid(g,p,w,h,d);
+ const live=!!(running&&ctx?.state==='running'&&an[ch]&&spec);
+ v63LiveState(live);
+ g.save();g.beginPath();g.rect(p.l,p.t,p.w,p.h);g.clip();
+ if(live&&v63RtaEnabled){
+  pro240ReadFFT(an[ch],spec);
+  const n=Math.max(24,Math.min(150,Math.floor(p.w/3.5)));
+  const cols=v63Columns(spec,FS,fftFrames,n,pro240ColumnBuffer("eq",n)),now=performance.now(),key=[ch,FS,fftFrames,n,sourceRevision].join("|");v63RtaBars(g,p,cols,key,now);v66PeakDraw(g,p,v66PeakUpdate(cols,now,key));
+ }else v66PeakReset();
+ pro240EqOverlay(g,p,w,h,d);
  g.restore();g.textAlign='left';
 }
 const dot=(b,p=v63PlotBox(W(),H()))=>[v63X(effectiveFreq(cfg[ch][7+b*4]),p),v63Y(cfg[ch][8+b*4],p)];
@@ -6811,7 +6866,7 @@ function proRtaAverage(rows,c,now){
 }
 function proRtaProcess(rows,now){
  const result=proRtaAverage(rows,ch,now);proRtaLines=[];
- for(const c of proRtaMask){if(c===ch||!an[c])continue;try{let db=proRtaBuffers.get(c);if(!db||db.length!==an[c].frequencyBinCount){db=new Float32Array(an[c].frequencyBinCount);proRtaBuffers.set(c,db);}an[c].getFloatFrequencyData(db);proRtaLines.push({c,rows:proRtaAverage(v3OctaveBands(db,FS,v3RtaDiv,v3RtaBass),c,now)});}catch(_){}}
+ for(const c of proRtaMask){if(c===ch||!an[c])continue;try{let db=proRtaBuffers.get(c);if(!db||db.length!==an[c].frequencyBinCount){db=new Float32Array(an[c].frequencyBinCount);proRtaBuffers.set(c,db);}pro240ReadFFT(an[c],db);proRtaLines.push({c,rows:proRtaAverage(v3OctaveBands(db,FS,v3RtaDiv,v3RtaBass),c,now)});}catch(_){}}
  proRtaStamp=proRtaKey();return result;
 }
 function proRtaDrawLines(lines=proRtaLines){
@@ -6900,7 +6955,7 @@ function v3UpdateRta(force=false){
  v3RtaLast=now;v3RtaCache=node;
  if(proRtaFreezeFrame(now,node,status,chart,list,force))return;
  if(!running||ctx?.state!=='running'||!an[ch]){proRtaStates.clear();proRtaLines=[];v3RtaRows=[];v41RtaReset();v41RtaDraw([],now);v4SpecKey='';const sc=$('v4Spectro');if(sc)sc.getContext('2d')?.clearRect(0,0,96,90);node.replaceChildren();status.textContent='START sumber audio untuk menampilkan RTA.';$('v3RtaExport').disabled=true;return;}
- try{const a=an[ch];if(!v41RtaBuffer||v41RtaBuffer.length!==a.frequencyBinCount)v41RtaBuffer=new Float32Array(a.frequencyBinCount);const db=v41RtaBuffer;a.getFloatFrequencyData(db);try{if(force||spectro)v4Spectrogram(db,FS,sourceRevision,ch);}catch(e){$('v4SpecStatus').textContent='Spectrogram tidak tersedia: '+e.message;}v3RtaRows=proRtaProcess(v3OctaveBands(db,FS,v3RtaDiv,v3RtaBass),now);v3RtaMeta={channel:NM[ch],c:ch,rev:sourceRevision,fs:FS,fft:fftFrames,octave:v3RtaDiv,bass:v3RtaBass,time:new Date().toISOString()};if(force||chart){v41RtaDraw(v3RtaRows,now);proRtaDrawLines();}if(v41RtaList&&(force||(list&&now-proRtaTableAt>=80))){proRtaTableAt=now;v668UpdateRtaRows(node,v3RtaRows);}v5Text(status,NM[ch]+' • '+a.fftSize+' FFT • '+v3RtaRows.length+' bands');$('v3RtaExport').disabled=!v3RtaRows.some(r=>r.db!==null);}
+ try{const a=an[ch];if(!v41RtaBuffer||v41RtaBuffer.length!==a.frequencyBinCount)v41RtaBuffer=new Float32Array(a.frequencyBinCount);const db=v41RtaBuffer;pro240ReadFFT(a,db);try{if(force||spectro)v4Spectrogram(db,FS,sourceRevision,ch);}catch(e){$('v4SpecStatus').textContent='Spectrogram tidak tersedia: '+e.message;}v3RtaRows=proRtaProcess(v3OctaveBands(db,FS,v3RtaDiv,v3RtaBass),now);v3RtaMeta={channel:NM[ch],c:ch,rev:sourceRevision,fs:FS,fft:fftFrames,octave:v3RtaDiv,bass:v3RtaBass,time:new Date().toISOString()};if(force||chart){v41RtaDraw(v3RtaRows,now);proRtaDrawLines();}if(v41RtaList&&(force||(list&&now-proRtaTableAt>=80))){proRtaTableAt=now;v668UpdateRtaRows(node,v3RtaRows);}v5Text(status,NM[ch]+' • '+a.fftSize+' FFT • '+v3RtaRows.length+' bands');$('v3RtaExport').disabled=!v3RtaRows.some(r=>r.db!==null);}
  catch(e){status.textContent='RTA belum tersedia: '+e.message;v3RtaRows=[];node.replaceChildren();$('v3RtaExport').disabled=true;}
 }
 
@@ -7147,8 +7202,8 @@ function proPeqView(){
   const o=6+b*4,cap=el('button',{type:'button',className:'pro-band-cap',textContent:'B'+String(b+1).padStart(2,'0'),onclick:()=>focus(b)}),
   type=control(o,c),sl=slide(o+2,c),freq=control(o+1,c),gain=control(o+2,c),q=control(o+3,c);
   sl.id='proPeqGain'+b;freq.id='proPeqFreq'+b;gain.id='proPeqValue'+b;q.id='proPeqQ'+b;type.id='proPeqType'+b;
-  const card=el('section',{className:'pro-band-strip',style:'--band:var(--zura-theme-accent,#ff931e)'},cap,
-   field('Type',type),el('div',{className:'pro-band-fader'},el('div',{className:'pro-band-ticks'},el('span',{textContent:'+'+PD[o+2].mx}),el('span',{textContent:'0'}),el('span',{textContent:String(PD[o+2].mn).replace('-', '−')})),sl),
+  const card=el('section',{className:'pro-band-strip',style:'--band:'+v63BandColor(b)},cap,
+   field('Type',type),el('div',{className:'pro-band-fader'},el('div',{className:'pro-band-ticks'},el('span',{textContent:'+'+PD[o+2].mx}),el('span',{textContent:'0'}),el('span',{textContent:String(PD[o+2].mn).replace('-', '−')})),el('div',{className:'pro-physical-peq-slot'},el('span',{className:'pro-physical-peq-visual',ariaHidden:'true',onpointerdown:e=>sl.onpointerdown?.(e),ondblclick:e=>sl.ondblclick?.(e)}),sl)),
    field('Freq · Hz',freq),field('Gain · dB',gain),field('Q',q),v960BandSwitch(c,b,'v960RowBand'+b,''));
   card.dataset.peqBand=String(b);card.dataset.peqChannel=String(c);card.onpointerdown=()=>focus(b);card.onfocusin=()=>focus(b);card.onclick=()=>focus(b);
   return card;
@@ -7188,13 +7243,13 @@ function proDial(p,c,label){
   if(key===lastDialPaint)return;lastDialPaint=key;
   knob.style.setProperty?.('--dial-angle',String(-135+270*t)+'deg');knob.style.setProperty?.('--dial-fill',String(t*270)+'deg');v668Attr(knob,'aria-valuenow',isSlope?6*XO_ORDER[v]:displayParam(p,v));if(isSlope){v668Attr(knob,'aria-valuemin',6*XO_ORDER[allowed()[0]]);v668Attr(knob,'aria-valuemax',48);xoSyncSelect(num,p,c);num.value=String(v);}if(d.k===0)v668Attr(knob,'aria-valuetext',d.l[v]);};
  let drag=null;
- knob.onpointerdown=e=>{if(v3Locked||(e.button!==undefined&&e.button!==0))return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:norm(cfg[c][p])};knob.setPointerCapture(e.pointerId);};
- knob.onpointermove=e=>{if(drag&&drag.id===e.pointerId)write(val(drag.t+((drag.y-e.clientY)+(e.clientX-drag.x)*.6)/180));};
- knob.onpointerup=knob.onpointercancel=knob.onlostpointercapture=()=>{drag=null;};
+ knob.onpointerdown=e=>{if(v3Locked||drag||e.isPrimary===false||(e.button!==undefined&&e.button!==0))return;drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:norm(cfg[c][p]),fine:!!e.shiftKey};v668Attr(knob,'data-hw-interacting','true');knob.focus?.({preventScroll:true});try{knob.setPointerCapture(e.pointerId);}catch(_){}};
+ knob.onpointermove=e=>{if(!drag||drag.id!==e.pointerId)return;if(drag.fine!==!!e.shiftKey){drag={id:e.pointerId,x:e.clientX,y:e.clientY,t:norm(cfg[c][p]),fine:!!e.shiftKey};return;}write(val(drag.t+((drag.y-e.clientY)+(e.clientX-drag.x)*.6)/(drag.fine?720:180)));};
+ knob.onpointerup=knob.onpointercancel=knob.onlostpointercapture=e=>{if(drag&&(!e||drag.id===e.pointerId)){drag=null;v668Attr(knob,'data-hw-interacting','false');}};
  knob.onkeydown=e=>{const delta={ArrowUp:1,ArrowRight:1,ArrowDown:-1,ArrowLeft:-1}[e.key];if(delta){e.preventDefault();write(isSlope?stepSlope(delta):cfg[c][p]+delta*d.st*(e.shiftKey?10:1));}else if(e.key==='Home'||e.key==='End'){e.preventDefault();write(isSlope?val(e.key==='Home'?0:1):e.key==='Home'?d.mn:max);}};
  // Wheel affects the hovered knob only; retain the exact native parameter bounds.
  let wheelCarry=0,wheelAt=0;
- knob.title='Scroll mouse: ubah nilai · Shift: frekuensi lebih halus';
+ knob.title='Drag / scroll: ubah nilai · Shift + drag: 4× lebih halus · Shift + scroll: frekuensi presisi';
  knob.addEventListener('wheel',e=>{
   if(e.ctrlKey||e.metaKey||v3Locked||c!==ch||drag||!e.deltaY)return;
   e.preventDefault();
@@ -7278,7 +7333,7 @@ function render(){
  $('gt').textContent='PEQ / RTA · '+NM[ch];$('gt').style.color='var(--zura-theme-accent,#ff931e)';
  [0,1,2,3].forEach(n=>v802Selected($('s'+n),n,n===ch));
  [0,1,2,3,4,5,6,7,8,10].forEach(n=>$('t'+n).className=(v64View!=='overview'||(v41Mobile()&&v41Page!=='console'))&&n===tab?'on':'');
- $('bands').replaceChildren(...[...Array(15).keys()].map(b=>{const btn=el('button',{textContent:v63BandName(b),className:v666BandFocused&&b===band?'on v63-band':'v63-band',style:'--band:var(--zura-theme-accent,#ff931e)',ariaLabel:'Pilih band '+(b+1),onclick:()=>{band=b;v666BandFocused=true;render();}});btn.setAttribute('aria-pressed',String(v666BandFocused&&b===band));return btn;}));
+ $('bands').replaceChildren(...[...Array(15).keys()].map(b=>{const btn=el('button',{textContent:v63BandName(b),className:v666BandFocused&&b===band?'on v63-band':'v63-band',style:'--band:'+v63BandColor(b),ariaLabel:'Pilih band '+(b+1),onclick:()=>{band=b;v666BandFocused=true;render();}});btn.setAttribute('aria-pressed',String(v666BandFocused&&b===band));return btn;}));
  const o=6+band*4,q=m=>()=>{wsEditF(ch,o+3,cfg[ch][o+3]*m);changed("peq-q:"+ch+":"+band);};
  const v63Field=(label,p)=>el('div',{className:'v63-param'},field(label,control(p)),slide(p));
  $('bandctl').replaceChildren(el('div',{className:'v63-params'},v63Field('Freq (Hz)',o+1),v63Field('Gain (dB)',o+2),v63Field('Q',o+3)),
@@ -7336,12 +7391,7 @@ function proGeqBandDb(data,plan,output){
  return output;
 }
 function proGeqCount(db,previous){
- if(!Number.isFinite(db)||db<=PRO_GEQ_FLOOR)return 0;
- const target=clamp(Math.ceil((Math.min(0,db)-PRO_GEQ_FLOOR)/3-1e-9),0,PRO_GEQ_SEGMENTS);
- // Hysteresis only changes the visual boundary, not the band measurement.
- if(target===previous+1&&db<PRO_GEQ_FLOOR+previous*3+.28)return previous;
- if(target===previous-1&&db>PRO_GEQ_FLOOR+(previous-1)*3-.28)return previous;
- return target;
+ return proMeterStableCount(db,previous,3,PRO_GEQ_SEGMENTS,.28);
 }
 function proGeqPaint(entry,count){
  const cells=entry[6],rail=entry[7];if(!cells)return;
@@ -7447,9 +7497,9 @@ function geqView(){
  const status=el('div',{id:'geqRangeStatus',className:'mut',role:'status'});
  const set=(p,val)=>{if(v3Locked)return;const old=cfg[c][p];wsEditF(c,p,val);if(cfg[c][p]!==old)changed("geq:"+c+":"+p);};
  const cols=GF.map((f,i)=>{
-  const p=G0+i,knob=el('u',{className:'pro-geq-handle',style:'--geq-handle:var(--zura-ui-fader)'}),cells=Array.from({length:PRO_GEQ_SEGMENTS},(_,j)=>el('span',{className:'pro-geq-led '+(j<2?'red':j<6?'amber':'green')}));
+  const p=G0+i,knob=el('u',{className:'pro-geq-handle',style:'--geq-handle:var(--zura-ui-fader)'}),cells=Array.from({length:PRO_GEQ_SEGMENTS},(_,j)=>{const zone=proMeterLens(-3*j),cell=el('span',{className:'pro-geq-led '+zone});cell.setAttribute('data-led-color',zone);return cell;});
   const rail=el('div',{className:'pro-geq-rail'},...cells);rail.setAttribute('aria-hidden','true');rail.setAttribute('data-lit','0');
-  const t=el('div',{className:'gt',tabIndex:0},rail,knob);
+  const t=el('div',{className:'gt',tabIndex:0},el('span',{className:'pro-geq-slot',ariaHidden:'true'}),rail,knob);
   t.setAttribute('role','slider');t.setAttribute('aria-label',NM[c]+' EQ '+hz(f)+' Hz');
   t.setAttribute('aria-valuemin',-r);t.setAttribute('aria-valuemax',r);t.setAttribute('aria-orientation','vertical');
   proGainFader(t,()=>cfg[c][p],v=>set(p,v),()=>{wsEditF(c,p,0,true);changed("geq:"+c+":"+p);},-r,r,true,()=>proGeqSelect(i));
@@ -8397,16 +8447,16 @@ body[data-pro-page] [hidden][hidden]{display:none!important}
  // Both the original channel controls and the new rail share the same selected channel.
  function refresh(){
   const info=page==='channel'?[NM[ch],'Channel processing · '+(ch<2?'Output':'Input')]:page==='tools'?toolNames[toolModule]:names[page];
-  title.textContent=info[0];subtitle.textContent=info[1];
+  v5Text(title,info[0]);v5Text(subtitle,info[1]);
   for(const b of navs){
    const p=b.dataset.page,active=p===page&&(p!=='channel'||Number(b.dataset.channel)===ch)&&(p!=='tools'||Number(b.dataset.module)===toolModule);
-   b.setAttribute('aria-current',active?'page':'false');
-   if(p==='channel')b.textContent=NM[Number(b.dataset.channel)];
+   v668Attr(b,'aria-current',active?'page':'false');
+   if(p==='channel')v5Text(b,NM[Number(b.dataset.channel)]);
   }
   body.dataset.proModule=String(tab);
-  go.textContent=$('au').textContent;
-  go.disabled=$('au').disabled;
-  mobileStart.textContent=running?'■ STOP':'▶ START';
+  v5Text(go,$('au').textContent);
+  if(go.disabled!==$('au').disabled)go.disabled=$('au').disabled;
+  v5Text(mobileStart,running?'■ STOP':'▶ START');
   mobileStart.disabled=go.disabled;mobileStart.setAttribute('aria-label',running?'Hentikan suara':'Mulai suara');if(page==='phasecheck')proPcToolbar();
   $('proMobilePage').textContent=page==='home'?'Overview':info[0];
   quick.value=String(ch);
@@ -8415,7 +8465,7 @@ body[data-pro-page] [hidden][hidden]{display:none!important}
  }
  function show(p,c,n){
   if(menuOpen)setMenu(false,true);
-  const previousPage=page;if(previousPage==='phasecheck'&&p!=='phasecheck')proPcLeave();page=p;body.dataset.proPage=p==='phasecheck'?'tools':p;body.dataset.proTool=p==='phasecheck'?'phasecheck':'';
+  const previousPage=page,previousChannel=ch,previousTool=toolModule;if(previousPage==='phasecheck'&&p!=='phasecheck')proPcLeave();page=p;body.dataset.proPage=p==='phasecheck'?'tools':p;body.dataset.proTool=p==='phasecheck'?'phasecheck':'';
   if(p==='channel'){if(v3Mode==='basic'&&selectedModule>=6)selectedModule=0;if(Number.isInteger(c))previousPick(c);$('t'+selectedModule).onclick();}
   else if(p==='phasecheck'){toolModule=7;if(v3Mode==='basic'){$('v3Mode').value='advanced';$('v3Mode').onchange();}$('t7').onclick();proPcRefresh();void proPcDevices(true);}
   else if(p==='tools'){toolModule=n;if(v3Mode==='basic'&&n!==5){$('v3Mode').value='advanced';$('v3Mode').onchange();}$('t'+n).onclick();}
@@ -8423,7 +8473,13 @@ body[data-pro-page] [hidden][hidden]{display:none!important}
   else {v41SetPage('source',false);if(p==='system'||p==='workspace'){if(v3Mode==='basic'){$('v3Mode').value='advanced';$('v3Mode').onchange();} if(p==='system')$('systemPanel').open=true;else{$('wsPanel').open=true;wsRefresh();}}}
   refresh();
   window.scrollTo?.(0,0);
-  if(previousPage!==page){pro220Enter(title,200);if(page==='source')pro220Enter($('v701SourcePrimary'),190);else if(page==='tools'&&p!=='phasecheck')pro220Enter($('ed'),190);}
+  if(previousPage!==page||previousChannel!==ch||previousTool!==toolModule){pro220Enter(title,200);
+   if(page==='source')pro220Enter($('v701SourcePrimary'),190);
+   else if(page==='home')pro220Enter($('proOverviewPlots'),190);
+   else if(page==='workspace')pro220Enter($('wsPanel'),190);
+   else if(page==='system')pro220Enter($('systemPanel'),190);
+   else if(page==='channel'||page==='tools'||page==='phasecheck')pro220Enter($('ed'),190);
+  }
   requestAnimationFrame(()=>{draw();v8XRefresh(true);});
  }
  v8Navigate=function(p){
@@ -8758,7 +8814,7 @@ body[data-pro-tool="phasecheck"] #proMobileStart:disabled,body[data-pro-tool="ph
 @media(max-width:360px){#proMeasurement .v71-controls{grid-template-columns:1fr!important}#proPcRoot .pro-pc-level{flex-wrap:wrap}#proPcRoot .pro-pc-level input{min-width:120px}}
 @media(prefers-reduced-motion:reduce){#proMeasurement .pro-m-mode,#proPcRoot .pro-pc-main-result,.proNav,#ed>button{transition:none!important}}
 </style><script id="proRelease200">/* Release evaluation: no preset, personal identifiers, media names or raw audio. */
-const PRO_RELEASE=Object.freeze({version:'2.2.0',stage:'RELEASE',build:1,token:'V2.2.0',core:'9.8.0'});
+const PRO_RELEASE=Object.freeze({version:'2.4.2',stage:'RELEASE',build:1,token:'V2.4.2',core:'9.8.0'});
 function proDevReport(){
  const safe=v=>Number.isFinite(v)?v:null;
  const s=proPcSession;const c=ctx?.state;
@@ -8766,7 +8822,7 @@ function proDevReport(){
   schema:'zura-pro-evaluation-v1',release:{...PRO_RELEASE},time:new Date().toISOString(),
   environment:{viewport:[safe(window.innerWidth),safe(window.innerHeight)],dpr:safe(window.devicePixelRatio),secure:window.isSecureContext===true,webAudio:!!(window.AudioContext||window.webkitAudioContext),worklet:typeof AudioWorkletNode==='function',worker:typeof Worker==='function',mic:!!navigator.mediaDevices?.getUserMedia,tabCapture:!!navigator.mediaDevices?.getDisplayMedia,serviceWorker:!!navigator.serviceWorker,standalone:!!window.matchMedia?.('(display-mode: standalone)')?.matches},
   engine:{running,engine:engineMode,context:c||'none',sampleRate:ctx?safe(FS):null,requestedRate:safe(requestedRate),block:safe(stats.block),baseLatencyMs:ctx?safe(ctx.baseLatency*1000):null,outputLatencyMs:ctx?safe(ctx.outputLatency*1000):null,fft:safe(fftFrames),faults:safe(stats.faults),rejected:safe(stats.rejected),clips:safe(stats.clips),frames:safe(stats.frames),configPending:v4Seq>v4Applied,configAckMs:safe(v5AckRoundTrip),renderPeriodMs:ctx&&stats.block?safe(stats.block/FS*1000):null,dspBudget:pTiming?{avgPercent:safe(pTiming.avg),peakPercent:safe(pTiming.peak),samples:safe(pTiming.samples),overTotal:safe(pTiming.overTotal)}:null,recoveryRequired:!!recoveryReason},
-  visual:{mode:'native-rAF',cadence:v8FrameRead?{fps:safe(v8FrameRead.fps),p95Ms:safe(v8FrameRead.p95),long:safe(v8FrameRead.long),count:safe(v8FrameRead.count)}:null},
+  visual:{mode:'native-rAF',fftReads:pro240FftReads,fftReuses:pro240FftReuses,eqLayerBuilds:pro240EqBuilds,eqLayerReuses:pro240EqReuses,cadence:v8FrameRead?{fps:safe(v8FrameRead.fps),p95Ms:safe(v8FrameRead.p95),long:safe(v8FrameRead.long),count:safe(v8FrameRead.count)}:null},
   phaseChecker:{state:s?.phase||'stopped',range:proPcRange,side:proPcSide,levelDb:proPcDb,sign:proPcLast?.sign||0,updates:s?.results||0,inputProcessingOff:s?.phase==='capture'?!!s.raw:null},
   measurement:{active:!!v71Session||!!mSession,mode:proMeasurePurpose,dropped:v71Session?.drops??null},
   healthCounters:Object.fromEntries(Object.entries(healthCounts).filter(([k,v])=>/^[A-Z0-9_]+$/.test(k)&&Number.isFinite(v))),
@@ -8775,7 +8831,7 @@ function proDevReport(){
 }
 function proDevReportInit(){
  const b=$('proDiagnosticsExport');if(!b)return;
- b.onclick=()=>{try{pDownload('ZURA-PRO-V2.2.0-diagnostics.json',proDevReport());v71Text('proDiagnosticsResult','Laporan dibuat. Kirim bersama deskripsi kendala dan screenshot bila diperlukan.');}catch(e){v71Text('proDiagnosticsResult','Laporan gagal dibuat: '+e.message);}};
+ b.onclick=()=>{try{pDownload('ZURA-PRO-V2.4.2-diagnostics.json',proDevReport());v71Text('proDiagnosticsResult','Laporan dibuat. Kirim bersama deskripsi kendala dan screenshot bila diperlukan.');}catch(e){v71Text('proDiagnosticsResult','Laporan gagal dibuat: '+e.message);}};
 }
 proDevReportInit();
 </script><style id="proB005">#proRail .proNav[data-module="7"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M3%2012h3l2-7%204%2014%204-11%202%204h3%22%2F%3E%3Cpath%20d%3D%22M3%203v18h18%22%2F%3E%3C%2Fsvg%3E")}#proRail .proNav[data-page="phasecheck"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%2212%22%20r%3D%229%22%2F%3E%3Cpath%20d%3D%22M6%2012h4m-2-2v4m6-2h4%22%2F%3E%3C%2Fsvg%3E")}#proRail .proNav[data-page="workspace"]{--nav-icon:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20viewBox%3D%220%200%2024%2024%22%20fill%3D%22none%22%20stroke%3D%22black%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Crect%20x%3D%223%22%20y%3D%223%22%20width%3D%2218%22%20height%3D%2218%22%20rx%3D%222%22%2F%3E%3Cpath%20d%3D%22M3%209h18M10%209v12%22%2F%3E%3C%2Fsvg%3E")}/* Larger typography for operator controls, not global page enlargement. */
@@ -8951,7 +9007,7 @@ body[data-pro-page] .module-tabs button:focus-visible,body[data-pro-page] .pro-s
 @media(prefers-reduced-motion:reduce){body[data-pro-page] button.pro-m-mode,body[data-pro-page] .module-tabs button,body[data-pro-page] .pro-subtabs button,body[data-pro-page] #proRail .proNav{transition:none}}
 </style>
 <style id="proUnifiedTheme211">
-/* V2.2.0 · Theme owns controls; chart/measurement palettes and audio status do not inherit this accent. */
+/* V2.4.2 · Theme owns controls; chart/measurement palettes and audio status do not inherit this accent. */
 body[data-pro-page]{
  --pro-accent:var(--zura-theme-accent,#ff931e);
  --v802-ch:var(--pro-accent);
@@ -9010,16 +9066,15 @@ body[data-pro-page] button[data-v802-select][aria-pressed="true"]:not([data-v802
 body[data-pro-page] .v801-x-card button[data-v802-select][aria-pressed="false"]{
  color:#f4f6f8!important;
 }
-/* Theme-filter control decorations; band differentiation belongs in the plot. */
-body[data-pro-page] #ed .pro-band-strip{--band:var(--pro-accent)}
+/* Band identity stays constant in every theme, matching the PEQ graph. */
 body[data-pro-page="channel"] #ed .pro-band-strip .pro-band-cap{
- border-top-color:var(--pro-panel-edge,#747b83)!important;
+ border-top:3px solid var(--band)!important;
 }
-body[data-pro-page="channel"] #ed .pro-band-strip[data-selected="true"] .pro-band-cap{
- border-top-color:var(--pro-accent)!important;
+body[data-pro-page] #bands .v63-band[data-v960-state="on"]{
+ color:var(--band)!important;border-color:var(--band)!important;
 }
-body[data-pro-page] #bands .v63-band[aria-pressed="true"]:not([data-v802-state]){
- background:var(--pro-accent)!important;border-color:var(--pro-accent)!important;color:#151517!important;
+body[data-pro-page] #bands .v63-band[aria-pressed="true"][data-v960-state="on"]{
+ background:var(--band)!important;border-color:var(--band)!important;color:#151517!important;
 }
 body[data-pro-page] #ed .pro-band-fader input[type=range]::-webkit-slider-runnable-track{
  background:linear-gradient(to top,var(--zura-ui-fader) var(--gain-pos,50%),#171a1e var(--gain-pos,50%))!important;
@@ -9063,6 +9118,343 @@ body[data-pro-page] .pro-dial:active{outline:2px solid var(--zura-theme-accent,#
 body[data-pro-page] .pro-dial{touch-action:none}
 @media(prefers-reduced-motion:reduce){body[data-pro-page] .module-tabs button,body[data-pro-page] .pro-subtabs button,body[data-pro-page] #proRail .proNav,body[data-pro-page] button.pro-m-mode,body[data-pro-page] .pro-theme-choice{transition:none!important;transform:none!important}}
 </style>
+<style id="pro240Hardware">
+/* ZURA Hardware UI: matte rack enclosure + raised controls. Theme and safety states own their color. */
+body[data-pro-page]{
+ --hw-edge:var(--pro-panel-edge,#747b83);--hw-accent:var(--pro-accent,#ff931e);
+ --hw-panel:var(--pro-panel,#555a61);--hw-section:var(--pro-section,#42474e);
+ --hw-control:var(--pro-control,#202329);
+ --hw-raised:inset 0 1px 0 #ffffff26,inset 0 -1px 0 #0005,0 3px 5px #0005;
+ --hw-inset:inset 0 2px 5px #000b,inset 0 -1px 0 #ffffff18;
+}
+body[data-pro-page] #proRail{box-shadow:inset -1px 0 #ffffff14,4px 0 12px #0005}
+body[data-pro-page] .wrap>header,body[data-pro-page] #ed,body[data-pro-page] #eqCard,
+body[data-pro-page] #proMixerCard,body[data-pro-page] #proOverviewPlots,body[data-pro-page] .v61-routing-card,
+body[data-pro-page] #v701Transport,body[data-pro-page] #v701Engine,body[data-pro-page] #linePanel,
+body[data-pro-page] #playlistPanel,body[data-pro-page] #systemPanel,body[data-pro-page] #wsPanel{
+ border-color:var(--hw-edge)!important;
+ box-shadow:inset 0 1px 0 #ffffff30,inset 0 -2px 0 #0003,0 3px 6px #0005!important;
+ border-radius:9px!important;
+}
+body[data-pro-page] #ed .pro-module-block,body[data-pro-page] #ed .pro-phase-pane .grid2>div,
+body[data-pro-page] #ed .pro-section,body[data-pro-page] #ed .preset-section,
+body[data-pro-page] #ed .v8-section,body[data-pro-page] #wsPanel .ws-link-pair,
+body[data-pro-page] #proAppearance .pro-theme-choice,body[data-pro-page] .v970-group,
+body[data-pro-page] #proMeasurement .pro-m-mode,body[data-pro-page] #proPcRoot .pro-pc-reference{
+ box-shadow:var(--hw-raised)!important;
+}
+body[data-pro-page] #ed .pro-dsp-head,body[data-pro-page] #ed .pro-block-title,body[data-pro-page] #ed .pro-ch-head{
+ padding-bottom:10px;border-bottom:1px solid #ffffff28;box-shadow:0 1px 0 #0003;
+}
+body[data-pro-page] .strip{
+ box-shadow:inset 0 1px 0 #ffffff2b,inset 0 -1px 0 #0008,0 2px 4px #0006!important;
+ background-image:linear-gradient(110deg,#ffffff08,transparent 26%,#0000000b 85%)!important;
+}
+body[data-pro-page] .strip.sel{
+ box-shadow:inset 0 0 0 1px var(--hw-accent),0 2px 4px #0009!important;
+}
+body[data-pro-page] #ed .pro-band-strip,body[data-pro-page] #ed #proGeqRack .gc{
+ box-shadow:inset 0 1px 0 #ffffff26,inset 0 -2px 0 #0004,0 2px 3px #0005!important;
+}
+body[data-pro-page] #ed .pro-band-strip[data-selected="true"],body[data-pro-page] #ed #proGeqRack .gc.geq-selected{
+ box-shadow:inset 0 0 0 1px var(--hw-accent),inset 0 1px 0 #ffffff26,0 2px 4px #0008!important;
+}
+/* A rack-style frame around screens — keep canvas coordinate system/box sizing unchanged. */
+body[data-pro-page] #cv,body[data-pro-page] #sum,body[data-pro-page] #v8XCanvas,
+body[data-pro-page] #v41RtaCanvas,body[data-pro-page] #v4Spectro,body[data-pro-page] #v71Canvas,
+body[data-pro-page] #ed canvas,body[data-pro-page] #proPcRoot canvas{
+ border-radius:6px!important;
+ outline:1px solid #080a0c;outline-offset:0;
+ box-shadow:0 0 0 2px #ffffff20,0 2px 3px #0009!important;
+}
+/* Displays / number readouts: recessed, legible, no color wash. */
+body[data-pro-page] input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]),
+body[data-pro-page] select{
+ box-shadow:var(--hw-inset)!important;
+ font-variant-numeric:tabular-nums;
+}
+body[data-pro-page] .v62-focus>div,body[data-pro-page] #proDiagnosticsResult,
+body[data-pro-page] #ed .pro-geq-legend{
+ box-shadow:inset 0 1px 3px #0005;
+}
+body[data-pro-page] button:not(:disabled){
+ /* Overlay uses current solid background color; no override of green/red/status color. */
+ box-shadow:var(--hw-raised)!important;
+}
+body[data-pro-page] button:not(:disabled):active{
+ box-shadow:inset 0 2px 4px #0009,inset 0 -1px 0 #ffffff20!important;
+}
+body[data-pro-page] button[data-v802-state="on"]{box-shadow:inset 0 1px 0 #ffffff42,0 2px 3px #0008!important}
+body[data-pro-page] button[data-v802-state="off"]{box-shadow:inset 0 1px 0 #ffffff35,0 2px 3px #0008!important}
+body[data-pro-page] button:disabled{box-shadow:inset 0 1px 1px #0003!important}
+body[data-pro-page] #proRail .proNav[aria-current="page"],body[data-pro-page] .module-tabs button.on,body[data-pro-page] .pro-subtabs button.on,body[data-pro-page] .pro-plot-head button.on{
+ box-shadow:inset 0 1px 0 #ffffff35,inset 0 -3px 0 #0004,0 2px 4px #0009!important;
+}
+body[data-pro-page] #proRail .proNav[aria-current="page"]{border-color:var(--hw-accent)!important}
+body[data-pro-page] .module-tabs,body[data-pro-page] .pro-subtabs{
+ box-shadow:inset 0 1px 3px #0007;
+ border-radius:7px;
+}
+body[data-pro-page] .pro-subtabs{padding:5px}
+body[data-pro-page] .pro-dial{
+ border-color:var(--hw-edge)!important;
+ background:radial-gradient(circle at 35% 27%,#555960 0%,#41454c 42%,#282b30 69%,#16181c 79%,#41464c 100%)!important;
+ box-shadow:inset 0 2px 3px #0009,inset 0 -1px 0 #ffffff30,0 3px 5px #0009!important;
+}
+body[data-pro-page] .pro-dial::before{
+ background:radial-gradient(circle at 34% 24%,#60656c 0%,#40454c 27%,#2d3137 64%,#1a1e23 100%)!important;
+ border-color:#14171a!important;box-shadow:inset 0 1px 1px #ffffff55,inset 0 -2px 3px #0008,0 3px 4px #000c!important;
+}
+body[data-pro-page] .pro-dial i::after{
+ box-shadow:0 0 4px var(--zura-ui-knob),inset 0 1px 0 #ffffff50;
+}
+body[data-pro-page] .pro-dial[data-hw-interacting="true"]{
+ outline:2px solid var(--zura-ui-knob)!important;outline-offset:3px;box-shadow:inset 0 3px 6px #000b,0 0 0 2px #0008!important;
+}
+body[data-pro-page] .pro-dial-card{min-width:0}
+body[data-pro-page] .pro-dial-card label{max-width:100%;overflow-wrap:break-word}
+body[data-pro-page] .strip .fader{
+ box-shadow:inset 0 1px 3px #0008;border-radius:5px;
+}
+body[data-pro-page] .strip .knob,
+body[data-pro-page] #ed #proGeqRack .gt .pro-geq-handle{
+ background:linear-gradient(to bottom,#f0f2f4,#c9ced4 10%,#929aa3 36%,#575e67 44%,var(--zura-ui-fader) 44%,var(--zura-ui-fader) 55%,#555c65 55%,#c2c8cf 88%,#727981 100%)!important;
+ border-color:#a8aeb5!important;
+ box-shadow:inset 0 1px 0 #ffffff90,inset 0 -1px 0 #0005,0 3px 4px #000c!important;
+}
+body[data-pro-page] #ed #proGeqRack .gt[data-outside="true"] .pro-geq-handle{background:linear-gradient(#f0c77d,#a15d08)!important}
+body[data-pro-page] #ed .pro-band-fader input[type=range]::-webkit-slider-thumb{
+ background:linear-gradient(to bottom,#f0f2f4,#c9ced4 10%,#929aa3 36%,#575e67 44%,var(--zura-ui-fader) 44%,var(--zura-ui-fader) 55%,#555c65 55%,#c2c8cf 88%,#727981 100%)!important;
+ box-shadow:inset 0 1px 0 #ffffff90,0 3px 4px #000b!important;
+}
+body[data-pro-page] #ed .pro-band-fader input[type=range]::-moz-range-thumb{
+ background:linear-gradient(to bottom,#f0f2f4,#c9ced4 10%,#929aa3 36%,#575e67 44%,var(--zura-ui-fader) 44%,var(--zura-ui-fader) 55%,#555c65 55%,#c2c8cf 88%,#727981 100%)!important;
+ box-shadow:inset 0 1px 0 #ffffff90,0 3px 4px #000b!important;
+}
+body[data-pro-page] [data-hw-interacting="true"]:not(.pro-dial){
+ outline:1px solid var(--zura-ui-fader);outline-offset:2px;
+}
+body[data-pro-page] .strip .led,body[data-pro-page] #ed #proGeqRack .pro-geq-rail{
+ box-shadow:var(--hw-inset)!important;
+}
+/* Signals remain saturated, discrete, and immediate. No transition on their geometry/colors. */
+body[data-pro-page] .strip .led i,body[data-pro-page] #ed #proGeqRack .pro-geq-led{transition:none!important}
+@media (hover:hover) and (pointer:fine){
+ body[data-pro-page] button:not(:disabled):hover{box-shadow:inset 0 1px 0 #ffffff42,inset 0 -1px 0 #0006,0 3px 5px #0008!important}
+ body[data-pro-page] button:not(:disabled):active:hover{box-shadow:inset 0 2px 4px #0009,inset 0 -1px 0 #ffffff20!important}
+}
+/* Compact devices: fit labels and settings. Keep DSP tabs visible in a wrapped grid. */
+@media(max-width:800px){
+ body[data-pro-page] #ed .pro-dial-row{grid-template-columns:repeat(auto-fit,minmax(min(102px,100%),1fr))!important;gap:12px!important}
+ body[data-pro-page] #ed .pro-dial-card{max-width:100%}
+ body[data-pro-page] #ed .pro-dial-card input,body[data-pro-page] #ed .pro-dial-card select{min-height:44px!important;max-width:134px!important}
+ body[data-pro-page] #ed .pro-subtabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));width:100%}
+ body[data-pro-page] #ed .pro-subtabs button{min-height:44px!important;white-space:normal!important;word-break:normal!important}
+ body[data-pro-page] #ed .pro-type-switch{flex-wrap:wrap}
+ body[data-pro-page] #ed .pro-type-switch button{flex:1 1 98px;min-width:0}
+ body[data-pro-page] #ed .pro-band-strip{flex-basis:140px!important}
+ body[data-pro-page] #ed .pro-band-strip .v960-row-band{min-height:38px!important}
+ body[data-pro-page] #proOverviewPlots .pro-plot-head{gap:7px}
+ body[data-pro-page] #proOverviewPlots .pro-plot-head button{min-height:44px!important;white-space:normal!important}
+ body[data-pro-page] #ed .pro-dsp-head h3,body[data-pro-page] #ed .pro-block-title h3,body[data-pro-page] #ed .pro-ch-head h3{overflow-wrap:normal!important;word-break:normal!important}
+}
+@media(max-width:360px){
+ body[data-pro-page] #ed .pro-dial-row{grid-template-columns:repeat(2,minmax(0,1fr))!important}
+ body[data-pro-page] #ed .pro-band-strip{flex-basis:132px!important}
+}
+@media (max-width:1024px) and (orientation:landscape) and (max-height:600px){
+ body[data-pro-page="channel"] #eqCard #cv{height:clamp(215px,52dvh,360px)!important}
+ body[data-pro-page="channel"] #eqCard.expanded #cv{height:clamp(235px,72dvh,440px)!important}
+ body[data-pro-page="channel"] .v62-screen>.module-tabs{display:grid!important;grid-template-columns:repeat(auto-fit,minmax(125px,1fr))!important;overflow:visible!important}
+ body[data-pro-page="home"] #proOverviewPlots #sum,body[data-pro-page="home"] #proOverviewPlots #v8XCanvas{height:clamp(210px,52dvh,340px)!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-pro-page] button,body[data-pro-page] .pro-dial,body[data-pro-page] .pro-band-strip{transition:none!important}
+}
+
+</style>
+<style id="pro241Hardware3D">
+/* V2.4.2 — physical ZURA rack: original rendered hardware, offline embedded.
+   Changes to paint and control geometry only; no DSP/meter timing changes. */
+body[data-pro-page]{
+ --zura-metal-cap:url("data:image/webp;base64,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");
+ --zura-rotary-body:url("data:image/webp;base64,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");
+ --hw-lip:inset 0 1px 0 #ffffff32,inset 1px 0 0 #ffffff12,inset -1px -1px 0 #0006,0 2px 4px #0005;
+ --hw-recess:inset 0 2px 4px #0009,inset 1px 0 2px #0005,inset 0 -1px 0 #ffffff23;
+ --hw-button-top:linear-gradient(180deg,#ffffff28 0%,#ffffff10 24%,transparent 58%,#00000018 100%);
+ --hw-button-raised:inset 0 1px 0 #ffffff48,inset 1px 0 0 #ffffff1c,inset -1px -1px 0 #0007,0 1px 0 #111317,0 2px 3px #0006;
+ --hw-button-down:inset 0 2px 3px #0008,inset 0 -1px 0 #ffffff25;
+}
+/* Cast front panels: raised lips and engraved horizontal dividers. */
+body[data-pro-page] :is(.wrap>header,#ed,#eqCard,#proMixerCard,#proOverviewPlots,.v61-routing-card,#v701Transport,#v701Engine,#linePanel,#playlistPanel,#systemPanel,#wsPanel,.card,.pro-module-block,.pro-section,.v8-section,.preset-section,.v970-group,.ws-link-pair,.pro-band-strip,.strip,.matrix-cell,#proGeqRack .gc,.v801-x-card){
+ box-shadow:var(--hw-lip)!important;
+}
+body[data-pro-page] #proRail{box-shadow:inset -1px 0 0 #090a0c,inset -2px 0 0 #ffffff1c,2px 0 5px #0005!important}
+body[data-pro-page] :is(#ed .pro-dsp-head,#ed .pro-block-title,#ed .pro-ch-head,.pro-plot-head){border-bottom:1px solid #171a1e!important;box-shadow:0 1px 0 #ffffff25!important}
+body[data-pro-page] :is(.module-tabs,.pro-subtabs,.pro-geq-board,.strip .col){
+ box-shadow:var(--hw-recess)!important;
+}
+body[data-pro-page] :is(#ed .pro-band-strip[data-selected="true"],#ed #proGeqRack .gc.geq-selected,.strip.sel){
+ box-shadow:inset 0 0 0 1px var(--hw-accent),inset 0 1px 0 #ffffff25,0 2px 4px #0006!important;
+}
+/* Real clickable keys: extruded base, lit face, tactile depression.
+   Keep existing bg-color/semantic state, including the emergency stop. */
+body[data-pro-page]:is(body,#zuraHighPriority) :is(button,#zuraHighPriority):not(:disabled),
+body[data-pro-page] :is(#proRail .proNav,#ed button,#proAppearance button,#proMobileBar button,#v701Transport button,.module-tabs button,.pro-subtabs button,.pro-plot-head button):not(:disabled){
+ background-image:var(--hw-button-top)!important;
+ box-shadow:var(--hw-button-raised)!important;
+ border-radius:6px!important;
+ transition:transform 85ms ease-out,box-shadow 85ms ease-out,background-color 125ms ease-out!important;
+}
+body[data-pro-page] :is(#proRail .proNav[aria-current="page"],.module-tabs button.on,.pro-subtabs button.on,.pro-plot-head button.on,button[data-v802-select][aria-pressed="true"],#proAppearance .pro-theme-choice[aria-pressed="true"]):not(:disabled){
+ box-shadow:inset 0 1px 0 #ffffff50,inset 0 -1px 0 #0006,0 2px 3px #0006,0 0 0 1px var(--hw-accent)!important;
+}
+body[data-pro-page]:is(body,#zuraHighPriority) :is(button,#zuraHighPriority):not(:disabled):active,
+body[data-pro-page] :is(#proRail .proNav,#ed button,#proAppearance button,#proMobileBar button,#v701Transport button,.module-tabs button,.pro-subtabs button,.pro-plot-head button):not(:disabled):active{
+ transform:translateY(1px)!important;box-shadow:var(--hw-button-down)!important;
+}
+body[data-pro-page] button:disabled{box-shadow:inset 0 1px 2px #0006,0 1px 0 #17191c!important}
+body[data-pro-page] :is(details>summary,select){border-radius:6px;box-shadow:var(--hw-button-raised)!important;background-image:var(--hw-button-top)!important}
+body[data-pro-page] details>summary{padding-block:7px;cursor:pointer}
+body[data-pro-page] :is(details>summary,select):active{box-shadow:var(--hw-button-down)!important}
+body[data-pro-page] input:is([type=checkbox],[type=radio]){filter:drop-shadow(0 2px 1px #0009)}
+/* Deep screen bezel; no changes to the canvas coordinate system. */
+body[data-pro-page] :is(#cv,#sum,#v8XCanvas,#v41RtaCanvas,#v4Spectro,#v71Canvas,#ed canvas,#proPcRoot canvas){
+ outline:1px solid #0b0d0f!important;box-shadow:0 0 0 2px #ffffff24,0 2px 3px #0006!important;
+}
+body[data-pro-page] input:not([type=range]):not([type=checkbox]):not([type=radio]):not([type=color]):not([type=file]){box-shadow:var(--hw-recess)!important}
+/* Machined rotary (rendered model), independent segmented LED halo. */
+body[data-pro-page] .pro-dial{
+ width:112px!important;height:112px!important;
+ border:1px solid #737980!important;
+ background:radial-gradient(circle,#0b0c0d 0 57%,#26292d 66%,#111316 78%,#4c5055 88%,#131517 100%)!important;
+ box-shadow:0 2px 4px #0009,inset 0 2px 3px #0008,inset 0 -1px 0 #ffffff30!important;
+}
+body[data-pro-page] .pro-dial::before{
+ inset:12%!important;border:0!important;border-radius:0!important;
+ background:var(--zura-rotary-body) center/contain no-repeat!important;
+ box-shadow:none!important;filter:drop-shadow(0 3px 2px #000c);
+}
+body[data-pro-page] .pro-dial::after{
+ inset:3px!important;
+ background:conic-gradient(from 225deg,var(--zura-ui-knob) 0deg var(--dial-fill,135deg),#5d6269 var(--dial-fill,135deg) 270deg,transparent 270deg 360deg)!important;
+ mask-image:radial-gradient(circle closest-side,transparent 77%,#000 78% 96%,transparent 97%),repeating-conic-gradient(from 225deg,#000 0deg 3.4deg,transparent 3.4deg 6deg)!important;
+ mask-composite:intersect!important;
+ -webkit-mask-image:radial-gradient(circle closest-side,transparent 77%,#000 78% 96%,transparent 97%),repeating-conic-gradient(from 225deg,#000 0deg 3.4deg,transparent 3.4deg 6deg)!important;
+ -webkit-mask-composite:source-in!important;
+ filter:drop-shadow(0 0 2px var(--zura-ui-knob));
+}
+body[data-pro-page] .pro-dial i{inset:15%!important}
+body[data-pro-page] .pro-dial i::after{width:5px!important;height:15px!important;left:calc(50% - 2.5px)!important;top:5px!important;border-radius:3px;box-shadow:0 0 5px var(--zura-ui-knob),0 1px 1px #000c!important}
+/* Master faders: keep the 214px metering run intact (36 fixed LED cells). */
+body[data-pro-page] .strip .col{
+ height:258px!important;min-height:258px!important;max-height:258px!important;padding-block:21px!important;
+}
+body[data-pro-page] .strip .fader{
+ background:repeating-linear-gradient(to top,transparent 0 calc(8.3333% - 1px),#b6b7b875 calc(8.3333% - 1px) 8.3333%),linear-gradient(90deg,#22262a,#393e43 15%,#17191b 47%,#17191b 53%,#373b40 85%,#22262a)!important;
+ box-shadow:var(--hw-recess)!important;
+}
+body[data-pro-page] .strip .fader::before{
+ width:9px!important;border-radius:4px!important;
+ background:linear-gradient(to top,var(--zura-ui-fader) var(--pro-fader-fill,0%),#08090b var(--pro-fader-fill,0%))!important;
+ border:1px solid #090a0b!important;box-shadow:0 0 0 1px #777b81,inset 0 1px 2px #000c!important;
+}
+body[data-pro-page] .strip .knob{
+ left:50%!important;transform:translateX(-50%);width:min(100%,36px)!important;height:42px!important;margin-bottom:-21px!important;
+ border:0!important;border-radius:0!important;box-shadow:none!important;
+ background:var(--zura-metal-cap) center/100% 100% no-repeat!important;filter:drop-shadow(0 2px 2px #0009);pointer-events:auto;
+}
+body[data-pro-page] .strip .knob::after,body[data-pro-page] #ed #proGeqRack .pro-geq-handle::after{
+ content:"";position:absolute;left:15%;right:15%;height:3px;top:calc(50% - 1.5px);border-radius:1px;background:var(--zura-ui-fader)!important;box-shadow:0 1px 1px #000a;
+}
+/* PEQ: same physical chrome cap; native input remains focusable and interactive. */
+body[data-pro-page="channel"] #ed .pro-band-fader{
+ height:172px!important;box-sizing:border-box;padding:22px 5px;gap:6px;background:#202327!important;border-radius:6px;border:1px solid #747a80;box-shadow:var(--hw-recess)!important;
+}
+body[data-pro-page="channel"] #ed .pro-band-fader .pro-band-ticks{height:100%!important;justify-content:space-between}
+body[data-pro-page="channel"] #ed .pro-band-fader .pro-physical-peq-slot{
+ position:relative;isolation:isolate;width:43px;max-width:100%;height:100%;flex:none;
+ background:repeating-linear-gradient(to bottom,transparent 0 calc(12.5% - 1px),#93989c80 calc(12.5% - 1px) 12.5%);
+}
+body[data-pro-page="channel"] #ed .pro-band-fader .pro-physical-peq-visual{position:absolute;inset:0;pointer-events:none}
+body[data-pro-page="channel"] #ed .pro-band-fader .pro-physical-peq-visual::before{
+ content:"";position:absolute;left:50%;transform:translateX(-50%);width:9px;top:0;bottom:0;border:1px solid #050607;border-radius:4px;
+ background:linear-gradient(to top,var(--zura-ui-fader) var(--gain-pos,50%),#090b0d var(--gain-pos,50%));box-shadow:0 0 0 1px #777b81,inset 0 2px 3px #0009;
+}
+body[data-pro-page="channel"] #ed .pro-band-fader .pro-physical-peq-visual::after{
+ content:"";position:absolute;left:50%;bottom:var(--gain-pos,50%);transform:translateX(-50%);width:31px;height:38px;margin-bottom:-19px;
+ background:linear-gradient(var(--zura-ui-fader),var(--zura-ui-fader)) center/65% 3px no-repeat,var(--zura-metal-cap) center/100% 100% no-repeat;filter:drop-shadow(0 2px 2px #0009);pointer-events:auto;cursor:ns-resize;
+}
+body[data-pro-page="channel"] #ed .pro-band-fader .pro-physical-peq-slot input[type=range]{
+ position:absolute;inset:0!important;z-index:5;opacity:0!important;width:100%!important;height:100%!important;inline-size:100%!important;block-size:100%!important;margin:0!important;touch-action:none!important;
+}
+body[data-pro-page="channel"] #ed .pro-band-fader .pro-physical-peq-slot:focus-within{outline:2px solid var(--hw-accent);outline-offset:3px}
+body[data-pro-page="channel"] #ed .pro-band-fader .pro-physical-peq-slot:has(input:disabled){opacity:.65}
+/* GEQ: a distinct fader slot + the original real FFT LED rail in EVERY band. */
+body[data-pro-page] #ed .pro-geq-board{--geq-height:238px}
+body[data-pro-page] #ed #proGeqRack .gc{flex:1 0 69px;min-width:69px;max-width:84px;gap:24px;padding:2px 4px 4px}
+body[data-pro-page] #ed .pro-geq-axis{gap:24px}
+body[data-pro-page] #ed #proGeqRack .gt .pro-geq-slot{position:absolute;top:0;bottom:0;left:36%;transform:translateX(-50%);width:8px;border:1px solid #080a0c;border-radius:4px;background:#0a0c0e;box-shadow:0 0 0 1px #7a8087,inset 0 2px 2px #0008;pointer-events:none}
+body[data-pro-page] #ed #proGeqRack .gt .pro-geq-rail{left:auto;right:1px;transform:none;width:13px!important;box-shadow:0 0 0 1px #85898d,inset 0 2px 4px #000b!important}
+body[data-pro-page] #ed #proGeqRack .gt .pro-geq-handle,
+body[data-pro-page] #ed #proGeqRack .gt[data-outside="true"] .pro-geq-handle{
+ left:36%;width:31px;height:40px;margin-bottom:-20px;box-shadow:none!important;border:0!important;border-radius:0!important;
+ background:var(--zura-metal-cap) center/100% 100% no-repeat!important;filter:drop-shadow(0 2px 2px #0009);pointer-events:auto;
+}
+@media(max-width:800px){
+ body[data-pro-page] .pro-dial{width:91px!important;height:91px!important}
+ body[data-pro-page] #ed .pro-geq-board{--geq-height:212px}
+ body[data-pro-page] #ed #proGeqRack .gc{flex-basis:64px;min-width:64px;max-width:78px}
+}
+@media(max-width:360px){
+ body[data-pro-page] .pro-dial{width:84px!important;height:84px!important}
+ body[data-pro-page] .strip .knob{height:40px!important;margin-bottom:-20px!important}
+}
+@media(prefers-reduced-motion:reduce){
+ body[data-pro-page] button,body[data-pro-page] .pro-dial{transition:none!important}
+}
+
+</style>
+<style id="pro242Refinement">
+/* V2.4.2: satin rack depth, restored band identity, fixed colored LED lenses. */
+body[data-pro-page] #ed .pro-band-strip:not([data-selected="true"]){
+ border-width:1px!important;
+}
+body[data-pro-page="channel"] #ed .pro-band-strip .pro-band-cap{
+ border-top:3px solid var(--band)!important;
+}
+body[data-pro-page] #bands .v63-band[data-v960-state="off"]{
+ color:#e6a3a3!important;border-color:#744346!important;
+}
+body[data-pro-page] #bands .v63-band[data-v960-state="off"][aria-pressed="true"]{
+ background:#542d33!important;border-color:#ee7479!important;color:#fff!important;
+}
+/* Physical lens colors never move with signal. 
+   Only luminance changes; no opacity/layout/width animations. */
+body[data-pro-page] [data-led-color="green"]{--led-idle:#193a18;--led-face:#69ec36;--led-glow:#63d62955}
+body[data-pro-page] [data-led-color="yellow"]{--led-idle:#4e3e16;--led-face:#ffd83d;--led-glow:#ffcd3655}
+body[data-pro-page] [data-led-color="orange"]{--led-idle:#4f2816;--led-face:#ff9433;--led-glow:#ff8b3355}
+body[data-pro-page] [data-led-color="red"]{--led-idle:#501e23;--led-face:#ff454e;--led-glow:#ff3e4955}
+body[data-pro-page] .strip .led.v971-meter>i[data-led-color][data-zone="off"],
+body[data-pro-page] #ed #proGeqRack .pro-geq-led[data-led-color]:not(.lit){
+ background:var(--led-idle)!important;
+ box-shadow:inset 0 1px 0 #ffffff13,inset 0 -1px 0 #0006!important;
+}
+body[data-pro-page] .strip .led.v971-meter>i[data-led-color][data-lit="true"],
+body[data-pro-page] #ed #proGeqRack .pro-geq-led[data-led-color].lit{
+ background:var(--led-face)!important;
+ box-shadow:inset 0 1px 0 #ffffff43,0 0 2px var(--led-glow)!important;
+}
+body[data-pro-page] .strip .led.v971-meter>i[data-led-color][data-peak="true"]{
+ background:var(--led-face)!important;
+ box-shadow:inset 0 0 0 1px #f0f4f7,0 0 2px var(--led-glow)!important;
+}
+body[data-pro-page] .strip .led.v971-meter>i[data-led-color],
+body[data-pro-page] #ed #proGeqRack .pro-geq-led[data-led-color]{
+ transition:none!important;
+}
+
+</style>
 <script>
 (function(){
  const status=document.getElementById('proPwaStatus'),install=document.getElementById('proInstallPwa'),check=document.getElementById('proCheckPwa'),update=document.getElementById('proUpdatePwa');
@@ -9090,7 +9482,7 @@ body[data-pro-page] .pro-dial{touch-action:none}
     channel.port1.onmessage=e=>{clearTimeout(timer);resolve(e.data);channel.port1.close();};
     navigator.serviceWorker.controller.postMessage({type:'ZURA_OFFLINE_CHECK'},[channel.port2]);
    });
-   msg(result?.ready&&result?.release==='V2.2.0'?'OFFLINE SIAP · V2.2.0'+(installed()?' · terinstal':''):result?.ready&&result.release?'Build cache berbeda. STOP suara lalu buka ulang aplikasi.':'Offline belum terverifikasi; buka ulang saat suara berhenti.');
+   msg(result?.ready&&result?.release==='V2.4.2'?'OFFLINE SIAP · V2.4.2'+(installed()?' · terinstal':''):result?.ready&&result.release?'Build cache berbeda. STOP suara lalu buka ulang aplikasi.':'Offline belum terverifikasi; buka ulang saat suara berhenti.');
   }catch(e){msg('Status offline tidak dapat diverifikasi.');}
  }
  check.addEventListener('click',verifyOffline);
