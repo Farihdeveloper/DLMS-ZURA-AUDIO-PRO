@@ -1,13 +1,13 @@
-// ZURA AUDIO PRO V2.4.2 — complete offline shell only.
+// ZURA AUDIO PRO V2.4.3 — complete offline shell only.
 // Never cache user audio files, tab content, media streams, or third-party URLs.
 // No reload, audio interruption, or forced navigation during service-worker update.
-const RELEASE='V2.4.2';
+const RELEASE='V2.4.3';
 const scope=new URL(self.registration.scope);
 const PREFIX='zura-audio-pro:'+self.registration.scope+':';
 const CACHE=PREFIX+RELEASE;
 const EXPECTED={
-  "index.html": "a00a668ac0c96fdb3350ea1b86b77e88891d6965435448cb44a13b4ce267f963",
-  "manifest.webmanifest": "7b313e456e0769aa4698067a32e3693610865bb2a8c79460503c9cd5c1c7bb9d",
+  "index.html": "b07a0fc4af96869eee0444c1b0537b0cce626530157306931f9c4cbfa1599082",
+  "manifest.webmanifest": "f80862445a53f5d20454af624bb579ed96df718333d3423604dd8f70f33089da",
   "icon-192.png": "b45289ef43485a4412ad5f78879cd582f9afb8fc1f8d92f83ac6c565f2e012ed",
   "icon-512.png": "2e373a42013b8c8f3aa771f175f3566ff3b925401bd002b026451f474e941f06",
   "icon-maskable-512.png": "2e373a42013b8c8f3aa771f175f3566ff3b925401bd002b026451f474e941f06",
